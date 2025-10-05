@@ -19,11 +19,11 @@ export default function SignupCaptchaInput() {
 
   return (
     <ThemedView style={styles.container}>
-      <ThemedText style={styles.label}>Enter number shown in image</ThemedText>
+      <ThemedText style={styles.label}>Enter number shown in image below </ThemedText>
 
       <ThemedInput
         style={styles.input}
-        placeholder=""
+        placeholder="xxxx"
         value={numberInput}
         onChangeText={setNumberInput}
         keyboardType="numeric"
@@ -44,22 +44,22 @@ export default function SignupCaptchaInput() {
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: scaleHeight(30),
+    // marginTop: scaleHeight(30),
     width: '100%',
     alignItems: 'flex-start', // ✅ stays at left
   },
   label: {
-    fontSize: scaleFont(16),
-    fontWeight: '600',
+    fontSize: scaleFont(13),
+    fontWeight: '700',
     color: '#1F1F1F',
     width: '100%',
     textAlign: 'left',
   },
   input: {
     borderBottomWidth: 1,
-    borderBottomColor: '#ccc',
+    borderBottomColor: '#141313',
     fontSize: scaleFont(16),
-    paddingVertical: scaleHeight(6),
+    paddingVertical: scaleHeight(19),
     color: '#1F1F1F',
     width: '100%',
   },
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   refreshButton: {
-    padding: scaleWidth(8),
+    // padding: scaleWidth(8),
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: scaleWidth(6),

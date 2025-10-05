@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StyleSheet, TextInput, TouchableOpacity } from 'react-native';
+import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 import { ThemedText, ThemedView } from '@/components/layout/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
 import { Icon } from 'react-native-paper';
@@ -48,7 +48,7 @@ export default function FormSection() {
       <SignupCaptchaInput />
 
       {/* Terms & Conditions */}
-      <TouchableOpacity style={styles.terms}
+      <TouchableOpacity
         style={styles.termsWrapper}
         onPress={() => setAgreed(!agreed)}
         activeOpacity={0.7}
@@ -58,10 +58,12 @@ export default function FormSection() {
           size={26}
           color={agreed ? '#FFD966' : '#999'}
         />
-        <ThemedText style={styles.termsText}>
-          I agree to the Terms & Conditions of this service and
-        </ThemedText>
-        <ThemedText style={styles.termsText2}>Cancellation Policy</ThemedText>
+        <View style={styles.termsRow}>
+          <ThemedText style={styles.termsText}>
+            I agree to the Terms & Conditions of this service and
+          </ThemedText>
+          <ThemedText style={styles.policyText}> Cancellation Policy</ThemedText>
+        </View>
       </TouchableOpacity>
     </ThemedView>
   );
@@ -89,45 +91,47 @@ const styles = StyleSheet.create({
   labelRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: scaleHeight(12), // bit more breathing space
+    marginBottom: scaleHeight(12),
   },
   label: {
-    fontSize: scaleFont(16),
-    fontWeight: '600',
+    fontSize: scaleFont(13),
+    fontWeight: '700',
     color: '#333',
   },
   required: {
     fontSize: scaleFont(16),
-    color: '#E63946',
+    color: '#000000',
     marginLeft: 4,
     marginTop: -2,
   },
   input: {
     borderBottomWidth: 1,
-    borderBottomColor: '#CCC',
-    fontSize: scaleFont(16),
-    paddingVertical: scaleHeight(10), // ⬅️ Increased padding to create visible gap
+    borderBottomColor: '#141313',
+    fontSize: scaleFont(12),
+    paddingVertical: scaleHeight(19),
     color: '#000',
   },
   termsWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    flexWrap: 'wrap',
     marginTop: scaleHeight(20),
+    flexWrap: 'wrap',
+  },
+  termsRow: {
+    flexDirection: 'row',
+    flexShrink: 1,
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    marginLeft: 10,
   },
   termsText: {
-    marginLeft: 10,
     fontSize: scaleFont(15),
     color: '#555',
   },
-  terms:{
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  termsText2: {
-    marginLeft: 4,
+  policyText: {
     fontSize: scaleFont(15),
-    color: '#010001',
+    color: '#800080', // 💜 Purple color for "Cancellation Policy"
     fontWeight: '600',
+    marginLeft: 4,
   },
 });
