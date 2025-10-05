@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, View, TextInput, TouchableOpacity, ScrollView, ImageBackground } from 'react-native';
 import { ThemedText, ThemedView } from '@/components/layout/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
-import { Ionicons } from '@expo/vector-icons';
+import {  Feather} from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import otppage from '@/assets/otppage.jpeg';
 import LoginButton from '../component/otp/loginbutton';
@@ -24,7 +24,7 @@ export default function OtpScreen() {
         >
           {/* Back Arrow */}
           <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-            <Ionicons name="arrow-back" size={scaleFont(24)} color="#1F1F1F" />
+              <Feather name="arrow-left-circle" size={scaleFont(30)} color="#000000"  />
           </TouchableOpacity>
 
           {/* Top Center Content */}
@@ -35,7 +35,7 @@ export default function OtpScreen() {
 
           {/* OTP Input */}
           <OTPInput />
-          <LoginButton navigateTo=''/>
+          <LoginButton navigateTo='Signup'/>
         </ScrollView>
       </ThemedView>
     </ImageBackground>

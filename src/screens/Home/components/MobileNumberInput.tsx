@@ -15,7 +15,7 @@ import countriesDetails from '@/components/utils/countries.utils';
 import { Entypo, MaterialIcons } from '@expo/vector-icons';
 
 export default function MobileNumberInput() {
-  const [selectedCountry, setSelectedCountry] = useState(countriesDetails[0]);
+  const [selectedCountry, setSelectedCountry] = useState(countriesDetails[1]);
   const [showCountryList, setShowCountryList] = useState(false);
   const [mobileNumber, setMobileNumber] = useState('');
 
