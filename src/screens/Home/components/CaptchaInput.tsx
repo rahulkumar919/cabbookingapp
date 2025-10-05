@@ -5,7 +5,7 @@ import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant
 
 export default function CaptchaInput() {
   const [numberInput, setNumberInput] = useState('');
-  const [captchaCode, setCaptchaCode] = useState('A7B9'); // Initial captcha
+  const [captchaCode, setCaptchaCode] = useState('A7B9');
 
   const refreshCaptcha = () => {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -19,19 +19,16 @@ export default function CaptchaInput() {
 
   return (
     <ThemedView style={styles.container}>
-      {/* Top label */}
       <ThemedText style={styles.label}>Enter number shown in image</ThemedText>
 
-      {/* Underlined input */}
       <ThemedInput
         style={styles.input}
-        placeholder="Enter number here"
+        placeholder=""
         value={numberInput}
         onChangeText={setNumberInput}
         keyboardType="numeric"
       />
 
-      {/* Captcha Box + Refresh */}
       <ThemedView style={styles.captchaContainer}>
         <ThemedView style={styles.captchaBox}>
           <ThemedText style={styles.captchaText}>{captchaCode}</ThemedText>
@@ -46,13 +43,16 @@ export default function CaptchaInput() {
 
 const styles = StyleSheet.create({
   container: {
-    gap: scaleHeight(12),
-    paddingHorizontal: scaleWidth(20),
+    marginTop: scaleHeight(50),
+    width: '100%',
+    alignItems: 'center',
   },
   label: {
     fontSize: scaleFont(16),
     fontWeight: '600',
     color: '#1F1F1F',
+    width: '100%',
+    textAlign: 'left',
   },
   input: {
     borderBottomWidth: 1,
@@ -60,36 +60,34 @@ const styles = StyleSheet.create({
     fontSize: scaleFont(16),
     paddingVertical: scaleHeight(6),
     color: '#1F1F1F',
+    width: '100%',
   },
   captchaContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: scaleHeight(10),
-    gap: scaleWidth(10),
+    marginTop: scaleHeight(30),
+    width: '100%',
   },
   captchaBox: {
-    backgroundColor: '#FFD700', // yellow
-    borderRadius: scaleWidth(8),
-    paddingHorizontal: scaleWidth(40),
-    paddingVertical: scaleHeight(12),
+    backgroundColor: '#fdb813',
+    paddingHorizontal: scaleWidth(30),
+    paddingVertical: scaleHeight(2),
     justifyContent: 'center',
     alignItems: 'center',
   },
   captchaText: {
-    fontSize: scaleFont(18),
-    fontWeight: '700',
-    color: '#000',
+    fontSize: scaleFont(30),
+    color: '#000000',
   },
   refreshButton: {
     padding: scaleWidth(8),
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#eee',
     borderRadius: scaleWidth(6),
   },
   refreshText: {
-    fontSize: scaleFont(18),
+    fontSize: scaleFont(30),
     fontWeight: '700',
   },
 });

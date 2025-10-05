@@ -12,7 +12,7 @@ import {
 import { ThemedText, ThemedInput, ThemedTouchable, ThemedView } from '@/components/layout/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
 import countriesDetails from '@/components/utils/countries.utils';
-import { AntDesign, Entypo, MaterialIcons } from '@expo/vector-icons';
+import { Entypo, MaterialIcons } from '@expo/vector-icons';
 
 export default function MobileNumberInput() {
   const [selectedCountry, setSelectedCountry] = useState(countriesDetails[0]);
@@ -24,13 +24,11 @@ export default function MobileNumberInput() {
       <ThemedView style={styles.container}>
         <ThemedText style={styles.label}>Enter your mobile number</ThemedText>
 
-        {/* Row: Verified icon + Country + Mobile */}
         <ThemedView style={styles.inputRow}>
-          {/* Verified Icon + Country */}
           <ThemedView style={styles.leftRow}>
             <MaterialIcons
               name="verified-user"
-              size={scaleFont(24)}
+              size={scaleFont(22)}
               color="#000"
               style={styles.verifiedIcon}
             />
@@ -40,21 +38,20 @@ export default function MobileNumberInput() {
             >
               <Image source={{ uri: selectedCountry.flag }} style={styles.flagImage} />
               <ThemedText style={styles.dialCode}>{selectedCountry.dialCode}</ThemedText>
-              <Entypo name="chevron-small-down" size={scaleFont(24)} color="#000000" />
+              <Entypo name="chevron-small-down" size={scaleFont(20)} color="#000000" />
             </ThemedTouchable>
           </ThemedView>
 
-          {/* Mobile Number Input */}
           <ThemedInput
             style={styles.input}
             keyboardType="phone-pad"
-            placeholder="Enter mobile number"
+            placeholder="XXXXXXXXXX"
             value={mobileNumber}
             onChangeText={setMobileNumber}
           />
         </ThemedView>
 
-        {/* Modal for Country List */}
+        {/* Modal */}
         <Modal visible={showCountryList} animationType="slide" transparent={true}>
           <TouchableWithoutFeedback onPress={() => setShowCountryList(false)}>
             <View style={styles.modalBackground}>
@@ -62,7 +59,6 @@ export default function MobileNumberInput() {
                 <FlatList
                   data={countriesDetails}
                   keyExtractor={(item) => item.code}
-                  showsVerticalScrollIndicator={true}
                   renderItem={({ item }) => (
                     <Pressable
                       style={({ pressed }) => [
@@ -91,39 +87,41 @@ export default function MobileNumberInput() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: scaleWidth(20),
-    marginTop: scaleHeight(30),
+    alignSelf: 'stretch',
+    alignItems: 'flex-start',
+    width: '100%',
   },
   label: {
     fontSize: scaleFont(16),
     fontWeight: '600',
     color: '#1F1F1F',
-    marginBottom: scaleHeight(12),
+    marginBottom: scaleHeight(10),
+    width: '100%',
   },
   inputRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    width: '100%',
   },
   leftRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginRight: scaleWidth(12), // gap between leftRow and mobile input
+    marginRight: scaleWidth(10),
   },
   verifiedIcon: {
-    marginRight: scaleWidth(6), // gap between verified icon and country selector
+    marginRight: scaleWidth(6),
   },
   countrySelector: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingRight: scaleWidth(6),
   },
   flagImage: {
-    width: scaleWidth(24),
-    height: scaleHeight(18),
+    width: scaleWidth(22),
+    height: scaleHeight(16),
     borderRadius: 3,
   },
   dialCode: {
-    fontSize: scaleFont(16),
+    fontSize: scaleFont(15),
     color: '#000',
     marginLeft: scaleWidth(6),
   },
@@ -131,9 +129,10 @@ const styles = StyleSheet.create({
     flex: 1,
     borderBottomWidth: 1,
     borderBottomColor: '#ccc',
-    fontSize: scaleFont(16),
+    fontSize: scaleFont(15),
     paddingVertical: scaleHeight(6),
     color: '#1F1F1F',
+    width: '100%',
   },
   modalBackground: {
     flex: 1,
@@ -146,6 +145,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: scaleWidth(8),
     paddingVertical: scaleHeight(8),
+    width: '100%',
   },
   dropdownItem: {
     flexDirection: 'row',
@@ -154,6 +154,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: scaleWidth(14),
     borderBottomWidth: 1,
     borderBottomColor: '#eee',
+    width: '100%',
   },
   dropdownItemPressed: {
     backgroundColor: '#e0f0ff',
