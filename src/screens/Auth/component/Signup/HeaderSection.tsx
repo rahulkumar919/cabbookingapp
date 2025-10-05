@@ -1,33 +1,65 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, TouchableOpacity } from 'react-native';
 import { ThemedText } from '@/components/layout/themed';
-import { scaleFont, scaleHeight } from '@/constants/scaling.constant';
+import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
+import { Feather } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 
 export default function HeaderSection() {
+  const navigation = useNavigation<any>();
+
   return (
     <View style={styles.headerContainer}>
-      <ThemedText style={styles.heading}>Build your profile</ThemedText>
-      <ThemedText style={styles.subText}>It will take only 2 mins</ThemedText>
+      {/* Top Row: Back arrow + "Build Your" */}
+      <View style={styles.topRow}>
+        <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+          <Feather name="arrow-left-circle" size={scaleFont(30)} color="#000000" />
+        </TouchableOpacity>
+        <ThemedText style={styles.headingTop}>Build Your</ThemedText>
+      </View>
+
+      {/* Profile */}
+      <ThemedText style={styles.headingBottom}>Profile</ThemedText>
+
+      {/* Subtext */}
+      <ThemedText style={styles.subText}>It will take 2 mins</ThemedText>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   headerContainer: {
-    height: scaleHeight(220),
+   paddingTop: scaleHeight(30),     // reduced top space
+    paddingBottom: scaleHeight(80),  // increased bottom space
+    paddingHorizontal: scaleWidth(20),
     backgroundColor: '#fdb813',
+
     justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 20,
   },
-  heading: {
-    fontSize: scaleFont(28),
-    fontWeight: '700',
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    // marginBottom: scaleHeight(8),
+  },
+  backButton: {
+    marginRight: scaleWidth(12),
+  },
+  headingTop: {
+    fontSize: scaleFont(32),
+    fontWeight: '300',
     color: '#333333',
   },
+  headingBottom: {
+    fontSize: scaleFont(32),
+    fontWeight: '100',
+    color: '#333333',
+    // textAlign: 'left',
+    marginLeft:scaleWidth(40)
+  },
   subText: {
-    fontSize: scaleFont(16),
-    color: '#555555',
-    marginTop: 8,
+    fontSize: scaleFont(18),
+      color: '#333333',
+    textAlign: 'center',
+    // marginTop: scaleHeight(20),
   },
 });

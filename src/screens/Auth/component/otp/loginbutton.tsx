@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { ThemedTouchable, ThemedText, ThemedView } from '@/components/layout/themed';
+import { ThemedTouchable, ThemedText} from '@/components/layout/themed';
 import { EvilIcons } from '@expo/vector-icons';
 import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
 import { useNavigation } from '@react-navigation/native';
