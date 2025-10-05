@@ -43,7 +43,7 @@ export default function CaptchaInput() {
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: scaleHeight(50),
+    marginTop: scaleHeight(40),
     width: '100%',
     alignItems: 'center',
   },

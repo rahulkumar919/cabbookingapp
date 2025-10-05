@@ -33,10 +33,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#fdb813',
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(10),
-    paddingHorizontal: scaleWidth(20),
+    paddingHorizontal: scaleWidth(15),
     alignSelf: 'center',
     marginTop: scaleHeight(30),
-    width: '100%',
+    // width: '100%',
   },
   text: {
     color: '#000000',

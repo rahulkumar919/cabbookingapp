@@ -1,3 +1,5 @@
+import OtpScreen from '@/screens/Auth/screens/OtpScreen';
+import SignupScreen from '@/screens/Auth/screens/Signup';
 import HomeScreen from '@/screens/Home/HomeScreen';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
@@ -14,7 +16,16 @@ export default function AppNavigator() {
   component={HomeScreen} 
   options={{ headerShown: false }} 
 />
-
+<Stack.Screen 
+  name="Signup" 
+  component={SignupScreen} 
+  options={{ headerShown: false }} 
+/>
+<Stack.Screen 
+  name="Otp" 
+  component={OtpScreen} 
+  options={{ headerShown: false }} 
+/>
       </Stack.Navigator>
     </NavigationContainer>
   );

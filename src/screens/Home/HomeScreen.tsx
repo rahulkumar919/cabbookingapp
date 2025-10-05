@@ -1,36 +1,29 @@
-import React from 'react';
-import {
-  StyleSheet,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  TouchableWithoutFeedback,
-  Keyboard,
-} from 'react-native';
-import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
+import { StatusBar, Platform, KeyboardAvoidingView, ScrollView, ImageBackground, TouchableWithoutFeedback, Keyboard, StyleSheet } from 'react-native';
 import SafeAreaWrapper from '@/components/layout/container/SafeAreaWrapper';
 import { ThemedText, ThemedView } from '@/components/layout/themed';
-
 import MobileNumberInput from './components/MobileNumberInput';
 import CaptchaInput from './components/CaptchaInput';
 import StartButton from './components/StartButton';
+import loginpage from '@/assets/loginpage.jpeg';
+import { scaleHeight, scaleWidth, scaleFont } from '@/constants/scaling.constant';
 
 export default function HomeScreen() {
   return (
-    <SafeAreaWrapper>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={styles.container}
-        keyboardVerticalOffset={scaleHeight(40)}
-      >
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-          <ThemedView style={styles.innerContainer}>
+    <SafeAreaWrapper style={{ flex: 1 }}>
+      <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
+      <ImageBackground source={loginpage} style={styles.background} resizeMode="cover">
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.container}
+          keyboardVerticalOffset={scaleHeight(40)}
+        >
+          <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
             <ScrollView
               contentContainerStyle={styles.scrollContent}
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
             >
-              {/* Header Section */}
+              {/* Header */}
               <ThemedView style={styles.headerContainer}>
                 <ThemedText style={styles.title}>For a one-way</ThemedText>
                 <ThemedText style={styles.title}>outstation trip</ThemedText>
@@ -38,20 +31,18 @@ export default function HomeScreen() {
                 <ThemedText style={styles.title}>one way only.</ThemedText>
               </ThemedView>
 
-              {/* Form Section */}
+              {/* Form */}
               <ThemedView style={styles.formContainer}>
                 <MobileNumberInput />
-
-                {/* Center Captcha and Button */}
                 <ThemedView style={styles.centeredSection}>
                   <CaptchaInput />
-                  <StartButton navigateTo="NextScreen" />
+                  <StartButton navigateTo="Otp" />
                 </ThemedView>
               </ThemedView>
             </ScrollView>
-          </ThemedView>
-        </TouchableWithoutFeedback>
-      </KeyboardAvoidingView>
+          </TouchableWithoutFeedback>
+        </KeyboardAvoidingView>
+      </ImageBackground>
     </SafeAreaWrapper>
   );
 }
@@ -59,15 +50,16 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
   },
-  innerContainer: {
+  background: {
     flex: 1,
+    width: '100%',
+    height: '100%',
   },
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'flex-start',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     paddingHorizontal: scaleWidth(24),
     paddingVertical: scaleHeight(40),
   },
@@ -79,10 +71,9 @@ const styles = StyleSheet.create({
   title: {
     color: '#595353',
     fontFamily: 'DM Sans',
-    fontSize: scaleFont(42),
+    fontSize: scaleFont(48),
     fontWeight: '500',
     textAlign: 'left',
-    lineHeight: scaleHeight(46),
     width: '100%',
   },
   formContainer: {
