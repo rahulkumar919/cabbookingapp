@@ -9,8 +9,17 @@ import {
   Keyboard,
   Pressable,
 } from 'react-native';
-import { ThemedText, ThemedInput, ThemedTouchable, ThemedView } from '@/components/layout/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
+import {
+  ThemedText,
+  ThemedInput,
+  ThemedTouchable,
+  ThemedView,
+} from '@/components/layout/themed';
+import {
+  scaleFont,
+  scaleHeight,
+  scaleWidth,
+} from '@/constants/scaling.constant';
 import countriesDetails from '@/components/utils/countries.utils';
 import { Entypo, MaterialIcons } from '@expo/vector-icons';
 
@@ -25,30 +34,61 @@ export default function MobileNumberInput() {
         <ThemedText style={styles.label}>Enter your mobile number</ThemedText>
 
         <ThemedView style={styles.inputRow}>
+          {/* Left Section: Verified icon + Country Selector */}
           <ThemedView style={styles.leftRow}>
-            <MaterialIcons
-              name="verified-user"
-              size={scaleFont(22)}
-              color="#000"
-              style={styles.verifiedIcon}
-            />
+            <ThemedTouchable onPress={() => setShowCountryList(true)}>
+              <MaterialIcons
+                name="verified-user"
+                size={scaleFont(22)}
+                color="#000"
+                style={styles.verifiedIcon}
+              />
+            </ThemedTouchable>
+
             <ThemedTouchable
-              style={styles.countrySelector}
+              style={styles.countrySelectorWrapper}
               onPress={() => setShowCountryList(true)}
             >
-              <Image source={{ uri: selectedCountry.flag }} style={styles.flagImage} />
-              <ThemedText style={styles.dialCode}>{selectedCountry.dialCode}</ThemedText>
-              <Entypo name="chevron-small-down" size={scaleFont(20)} color="#000000" />
+              <ThemedView style={styles.countryColumn}>
+                {/* Row: Flag + Dial Code */}
+                <ThemedView style={styles.flagDialRow}>
+                  <Image
+                    source={{ uri: selectedCountry.flag }}
+                    style={styles.flagImage}
+                  />
+                  <ThemedText style={styles.dialCode}>
+                    {selectedCountry.dialCode}
+                  </ThemedText>
+                </ThemedView>
+
+                {/* Country name below */}
+                <ThemedText style={styles.countryNameBelow}>
+                  {selectedCountry.name}
+                </ThemedText>
+              </ThemedView>
             </ThemedTouchable>
           </ThemedView>
 
-          <ThemedInput
-            style={styles.input}
-            keyboardType="phone-pad"
-            placeholder="XXXXXXXXXX"
-            value={mobileNumber}
-            onChangeText={setMobileNumber}
-          />
+          {/* Right Section: Phone input */}
+          <ThemedView style={styles.number}>
+            <ThemedTouchable onPress={() => setShowCountryList(true)}>
+              <Entypo
+                name="chevron-small-down"
+                size={scaleFont(20)}
+                color="#000000"
+              />
+            </ThemedTouchable>
+
+            <ThemedView style={styles.inputWrapper}>
+              <ThemedInput
+                style={styles.input}
+                keyboardType="phone-pad"
+                placeholder="XXXXXXXXXX"
+                value={mobileNumber}
+                onChangeText={setMobileNumber}
+              />
+            </ThemedView>
+          </ThemedView>
         </ThemedView>
 
         {/* Modal */}
@@ -95,7 +135,7 @@ const styles = StyleSheet.create({
     fontSize: scaleFont(16),
     fontWeight: '600',
     color: '#1F1F1F',
-    marginBottom: scaleHeight(10),
+    marginBottom: scaleHeight(40),
     width: '100%',
   },
   inputRow: {
@@ -105,13 +145,25 @@ const styles = StyleSheet.create({
   },
   leftRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     marginRight: scaleWidth(10),
+  },
+  number: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1, // input fills remaining space
   },
   verifiedIcon: {
     marginRight: scaleWidth(6),
   },
-  countrySelector: {
+  countrySelectorWrapper: {
+    marginLeft: scaleWidth(6),
+  },
+  countryColumn: {
+    flexDirection: 'column',
+    alignItems: 'center',
+  },
+  flagDialRow: {
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -125,14 +177,22 @@ const styles = StyleSheet.create({
     color: '#000',
     marginLeft: scaleWidth(6),
   },
-  input: {
+  countryNameBelow: {
+    fontSize: scaleFont(13),
+    color: '#333',
+    marginTop: scaleHeight(4),
+    textAlign: 'center',
+  },
+  inputWrapper: {
     flex: 1,
     borderBottomWidth: 1,
     borderBottomColor: '#ccc',
-    fontSize: scaleFont(15),
     paddingVertical: scaleHeight(6),
+    marginLeft: scaleWidth(8),
+  },
+  input: {
+    fontSize: scaleFont(15),
     color: '#1F1F1F',
-    width: '100%',
   },
   modalBackground: {
     flex: 1,
