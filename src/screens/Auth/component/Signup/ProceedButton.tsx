@@ -1,8 +1,15 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { ThemedTouchable, ThemedText } from '@/components/layout/themed';
+import {
+  ThemedText,
+  ThemedTouchable,
+} from '../../../../components/themed';
+import {
+  scaleFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../../../theme/scaling.constant';
 import { EvilIcons } from '@expo/vector-icons';
-import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
 import { useNavigation } from '@react-navigation/native';
 
 interface ProceedButtonProps {

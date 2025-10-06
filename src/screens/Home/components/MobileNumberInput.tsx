@@ -14,13 +14,13 @@ import {
   ThemedInput,
   ThemedTouchable,
   ThemedView,
-} from '@/components/layout/themed';
+} from '@/components/themed';
 import {
   scaleFont,
   scaleHeight,
   scaleWidth,
-} from '@/constants/scaling.constant';
-import countriesDetails from '@/components/utils/countries.utils';
+} from '@/theme/scaling.constant';
+import countriesDetails from '@/utils/countries.utils';
 import { Entypo, MaterialIcons } from '@expo/vector-icons';
 
 export default function MobileNumberInput() {
@@ -92,7 +92,11 @@ export default function MobileNumberInput() {
         </ThemedView>
 
         {/* Modal */}
-        <Modal visible={showCountryList} animationType="slide" transparent={true}>
+        <Modal
+          visible={showCountryList}
+          animationType="slide"
+          transparent={true}
+        >
           <TouchableWithoutFeedback onPress={() => setShowCountryList(false)}>
             <View style={styles.modalBackground}>
               <View style={styles.dropdownContainer}>
@@ -110,9 +114,16 @@ export default function MobileNumberInput() {
                         setShowCountryList(false);
                       }}
                     >
-                      <Image source={{ uri: item.flag }} style={styles.flagImage} />
-                      <ThemedText style={styles.countryName}>{item.name}</ThemedText>
-                      <ThemedText style={styles.countryDial}>{item.dialCode}</ThemedText>
+                      <Image
+                        source={{ uri: item.flag }}
+                        style={styles.flagImage}
+                      />
+                      <ThemedText style={styles.countryName}>
+                        {item.name}
+                      </ThemedText>
+                      <ThemedText style={styles.countryDial}>
+                        {item.dialCode}
+                      </ThemedText>
                     </Pressable>
                   )}
                 />

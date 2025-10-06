@@ -1,6 +1,6 @@
-import OtpScreen from '@/screens/Auth/screens/OtpScreen';
-import SignupScreen from '@/screens/Auth/screens/Signup';
-import HomeScreen from '@/screens/Home/HomeScreen';
+import OtpScreen from '../screens/OtpScreen';
+import SignupScreen from '../screens/Signup';
+import HomeScreen from '../screens/HomeScreen';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 
@@ -30,3 +30,4 @@ export default function AppNavigator() {
     </NavigationContainer>
   );
 }
+
