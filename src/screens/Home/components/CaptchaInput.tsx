@@ -76,10 +76,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  captchaText: {
-    fontSize: scaleFont(30),
-    color: '#000000',
-  },
+captchaText: {
+  fontFamily: 'DM Sans',
+  fontSize: scaleFont(32),
+  fontWeight: '700',
+  color: '#595858',
+  letterSpacing: 4,
+  textShadowColor: 'rgba(0, 0, 0, 0.4)',
+  textShadowOffset: { width: 1, height: 1 },
+  textShadowRadius: 3,
+  transform: [
+    { rotate: '-3deg' },
+    { skewX: '3deg' },
+    { skewY: '1deg' },
+  ],
+  opacity: 0.85,
+},
+
+
   refreshButton: {
     padding: scaleWidth(8),
     justifyContent: 'center',

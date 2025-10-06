@@ -50,6 +50,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    margin: scaleWidth(16),
   },
   background: {
     flex: 1,
@@ -71,7 +72,7 @@ const styles = StyleSheet.create({
   title: {
     color: '#595353',
     fontFamily: 'DM Sans',
-    fontSize: scaleFont(48),
+    fontSize: scaleFont(38),
     fontWeight: '500',
     textAlign: 'left',
     width: '100%',
