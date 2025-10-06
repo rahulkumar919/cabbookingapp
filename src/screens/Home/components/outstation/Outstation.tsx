@@ -6,25 +6,41 @@ export default function OutstationTabs({
   activeSubTab,
   setActiveSubTab,
 }: {
-  activeSubTab: string;
+  activeSubTab: 'RoundTrip' | 'OneWay';
   setActiveSubTab: (tab: 'RoundTrip' | 'OneWay') => void;
 }) {
   return (
     <View style={styles.subTabContainer}>
       <TouchableOpacity
-        style={[styles.subTab, activeSubTab === 'RoundTrip' && styles.activeSubTab]}
+        style={[
+          styles.subTab,
+          activeSubTab === 'RoundTrip' && styles.activeSubTab,
+        ]}
         onPress={() => setActiveSubTab('RoundTrip')}
       >
-        <Text style={[styles.subText, activeSubTab === 'RoundTrip' && styles.activeText]}>
+        <Text
+          style={[
+            styles.subText,
+            activeSubTab === 'RoundTrip' ? styles.activeText : styles.inactiveText,
+          ]}
+        >
           Round Trip
         </Text>
       </TouchableOpacity>
 
       <TouchableOpacity
-        style={[styles.subTab, activeSubTab === 'OneWay' && styles.activeSubTab]}
+        style={[
+          styles.subTab,
+          activeSubTab === 'OneWay' && styles.activeSubTab,
+        ]}
         onPress={() => setActiveSubTab('OneWay')}
       >
-        <Text style={[styles.subText, activeSubTab === 'OneWay' && styles.activeText]}>
+        <Text
+          style={[
+            styles.subText,
+            activeSubTab === 'OneWay' ? styles.activeText : styles.inactiveText,
+          ]}
+        >
           One Way Trip
         </Text>
       </TouchableOpacity>
@@ -37,21 +53,28 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     marginBottom: scaleHeight(20),
+    backgroundColor: '#e0e0e0', // grey background covering whole tabs
+    borderRadius: scaleHeight(30),
+    padding: scaleHeight(4),
   },
   subTab: {
-    paddingVertical: scaleHeight(10),
-    paddingHorizontal: scaleWidth(25),
-    backgroundColor: '#ddd',
-    borderRadius: 8,
-    marginHorizontal: scaleWidth(10),
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: scaleHeight(12),
+    borderRadius: scaleHeight(30),
   },
   activeSubTab: {
-    backgroundColor: '#FFD700',
+    backgroundColor: '#000',
   },
   subText: {
     fontSize: scaleFont(16),
+    fontWeight: '500',
   },
   activeText: {
+    color: '#fdb813',
     fontWeight: '600',
+  },
+  inactiveText: {
+    color: '#000',
   },
 });

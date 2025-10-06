@@ -6,25 +6,41 @@ export default function MainTabs({
   activeTab,
   setActiveTab,
 }: {
-  activeTab: string;
+  activeTab: 'Outstation' | 'Local/Airport';
   setActiveTab: (tab: 'Outstation' | 'Local/Airport') => void;
 }) {
   return (
     <View style={styles.tabContainer}>
       <TouchableOpacity
-        style={[styles.tab, activeTab === 'Outstation' && styles.activeTab]}
+        style={[
+          styles.tab,
+          activeTab === 'Outstation' ? styles.activeTab : styles.inactiveTab,
+        ]}
         onPress={() => setActiveTab('Outstation')}
       >
-        <Text style={[styles.tabText, activeTab === 'Outstation' && styles.activeText]}>
+        <Text
+          style={[
+            styles.tabText,
+            activeTab === 'Outstation' ? styles.activeText : styles.inactiveText,
+          ]}
+        >
           Outstation
         </Text>
       </TouchableOpacity>
 
       <TouchableOpacity
-        style={[styles.tab, activeTab === 'Local/Airport' && styles.activeTab]}
+        style={[
+          styles.tab,
+          activeTab === 'Local/Airport' ? styles.activeTab : styles.inactiveTab,
+        ]}
         onPress={() => setActiveTab('Local/Airport')}
       >
-        <Text style={[styles.tabText, activeTab === 'Local/Airport' && styles.activeText]}>
+        <Text
+          style={[
+            styles.tabText,
+            activeTab === 'Local/Airport' ? styles.activeText : styles.inactiveText,
+          ]}
+        >
           Local / Airport
         </Text>
       </TouchableOpacity>
@@ -36,23 +52,34 @@ const styles = StyleSheet.create({
   tabContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginVertical: scaleHeight(20),
+    marginVertical: scaleHeight(10),
+      paddingHorizontal: scaleWidth(16), 
   },
   tab: {
     paddingVertical: scaleHeight(12),
-    paddingHorizontal: scaleWidth(30),
-    borderRadius: 8,
-    marginHorizontal: scaleWidth(10),
-    backgroundColor: '#ddd',
+    paddingHorizontal: scaleWidth(32),
+    borderRadius: scaleWidth(30),
+    borderWidth: 1, // black border width
+    borderColor: '#000', // black border color
+    marginHorizontal: scaleWidth(1),
+    alignItems: 'center',
   },
   activeTab: {
-    backgroundColor: '#FFD700',
+    backgroundColor: '#fdb813',
+  },
+  inactiveTab: {
+    backgroundColor: '#fff',
   },
   tabText: {
     fontSize: scaleFont(18),
-    color: '#333',
+    // fontWeight: '500',
   },
   activeText: {
-    fontWeight: '600',
+    color: '#000',
+    // fontWeight: '600',
+  },
+  inactiveText: {
+    color: '#000',
+    // fontWeight: '500',
   },
 });

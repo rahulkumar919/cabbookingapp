@@ -16,7 +16,11 @@ export default function LocalAirportTabs({
         onPress={() => setActiveSubTab('LocalRental')}
       >
         <Text
-          style={[styles.subText, activeSubTab === 'LocalRental' && styles.activeText]}>
+          style={[
+            styles.subText,
+            activeSubTab === 'LocalRental' ? styles.activeText : styles.inactiveText,
+          ]}
+        >
           Local Rental
         </Text>
       </TouchableOpacity>
@@ -26,7 +30,11 @@ export default function LocalAirportTabs({
         onPress={() => setActiveSubTab('AirportTransfer')}
       >
         <Text
-          style={[styles.subText, activeSubTab === 'AirportTransfer' && styles.activeText]}>
+          style={[
+            styles.subText,
+            activeSubTab === 'AirportTransfer' ? styles.activeText : styles.inactiveText,
+          ]}
+        >
           Airport Transfer
         </Text>
       </TouchableOpacity>
@@ -39,21 +47,28 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     marginBottom: scaleHeight(20),
+    backgroundColor: '#e0e0e0', // grey background
+    borderRadius: scaleHeight(30),
+    padding: scaleHeight(4),
   },
   subTab: {
-    paddingVertical: scaleHeight(10),
-    paddingHorizontal: scaleWidth(25),
-    backgroundColor: '#ddd',
-    borderRadius: 8,
-    marginHorizontal: scaleWidth(10),
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: scaleHeight(12),
+    borderRadius: scaleHeight(30),
   },
   activeSubTab: {
-    backgroundColor: '#FFD700',
+    backgroundColor: '#000',
   },
   subText: {
     fontSize: scaleFont(16),
+    fontWeight: '500',
   },
   activeText: {
+    color: '#fdb813',
     fontWeight: '600',
+  },
+  inactiveText: {
+    color: '#000',
   },
 });

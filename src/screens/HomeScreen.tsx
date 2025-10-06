@@ -15,13 +15,13 @@ import loginpage from '@/assets/images/loginpage.jpeg';
 
 import HeaderBar from './Home/components/Headerbar';
 import MainTabs from './Home/components/Maintab';
-import OutstationTabs from './Home/components/Outstation';
-import LocalAirportTabs from './Home/components/LocalAirportab';
-import LocalRentalForm from './Home/components/LocalRentalForm';
-import AirportTransferForm from './Home/components/Airporttransferform';
+import OutstationTabs from './Home/components/outstation/Outstation';
+import LocalAirportTabs from './Home/components/localairport/LocalAirportab';
+import LocalRentalForm from './Home/components/localairport/LocalRentalForm';
+import AirportTransferForm from './Home/components/localairport/Airporttransferform';
 import DrawerMenu from './Home/components/Sidebar';
-import RoundTripForm from './Home/components/Roundtripform';
-import OneWayForm from './Home/components/Onewayform';
+import RoundTripForm from './Home/components/outstation/Roundtripform';
+import OneWayForm from './Home/components/outstation/Onewayform';
 
 const { width } = Dimensions.get('window');
 
