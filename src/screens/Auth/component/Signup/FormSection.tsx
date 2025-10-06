@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
 import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
-import { ThemedText, ThemedView } from '@/components/layout/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
+import { ThemedText, ThemedView } from '../../../../components/themed';
+import {
+  scaleFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../../../theme/scaling.constant';
 import { Icon } from 'react-native-paper';
 import SignupCaptchaInput from './Signupcaptcha';
 import ProceedButton from './ProceedButton';
@@ -65,9 +69,8 @@ export default function FormSection() {
           </ThemedText>
           <ThemedText style={styles.policyText}> Cancellation Policy</ThemedText>
         </View>
-            
       </TouchableOpacity>
-       <ProceedButton navigateTo="NextScreen" />
+      <ProceedButton navigateTo="NextScreen" />
     </ThemedView>
   );
 }
@@ -135,10 +138,10 @@ const styles = StyleSheet.create({
     color: '#555',
   },
   policyText: {
-    marginTop:scaleHeight(5),
+    marginTop: scaleHeight(5),
     fontSize: scaleFont(14),
     color: '#800080', // 💜 Purple for "Cancellation Policy"
     fontWeight: '600',
-
   },
 });
+

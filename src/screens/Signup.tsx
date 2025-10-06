@@ -1,9 +1,9 @@
 import React from 'react';
 import { StyleSheet, ScrollView } from 'react-native';
-import HeaderSection from '../component/Signup/HeaderSection';
-import FormSection from '../component/Signup/FormSection';
-import SafeAreaWrapper from '@/components/layout/container/SafeAreaWrapper';
-import { ThemedView } from '@/components/layout/themed';
+import HeaderSection from './Auth/component/Signup/HeaderSection';
+import FormSection from './Auth/component/Signup/FormSection';
+import SafeAreaWrapper from '../components/SafeAreaWrapper';
+import { ThemedView } from '../components/themed';
 
 export default function SignupScreen() {
   return (
@@ -31,3 +31,4 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
 });
+

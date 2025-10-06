@@ -1,8 +1,15 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { ThemedTouchable, ThemedText } from '@/components/layout/themed';
+import {
+  ThemedTouchable,
+  ThemedText,
+} from '../../../components/themed';
 import { EvilIcons } from '@expo/vector-icons';
-import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
+import {
+  scaleFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../../theme/scaling.constant';
 import { useNavigation } from '@react-navigation/native';
 
 interface StartButtonProps {
@@ -10,7 +17,10 @@ interface StartButtonProps {
   navigateTo: string;
 }
 
-export default function StartButton({ text = "Let's Get Started", navigateTo }: StartButtonProps) {
+export default function StartButton({
+  text = "Let's Get Started",
+  navigateTo,
+}: StartButtonProps) {
   const navigation = useNavigation<any>();
 
   const handlePress = () => {
@@ -20,7 +30,12 @@ export default function StartButton({ text = "Let's Get Started", navigateTo }: 
   return (
     <ThemedTouchable style={styles.button} onPress={handlePress}>
       <ThemedText style={styles.text}>{text}</ThemedText>
-      <EvilIcons name="arrow-right" size={scaleFont(30)} color="#000000" style={styles.icon} />
+      <EvilIcons
+        name="arrow-right"
+        size={scaleFont(30)}
+        color="#000000"
+        style={styles.icon}
+      />
     </ThemedTouchable>
   );
 }
@@ -48,3 +63,4 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(2),
   },
 });
+

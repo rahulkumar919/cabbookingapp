@@ -1,4 +1,4 @@
-import customColors from '@/constants/style.constant';
+import customColors from '../../theme/style.constant';
 import React from 'react';
 import {
   TextInput,
