@@ -70,7 +70,7 @@ export default function FormSection() {
           <ThemedText style={styles.policyText}> Cancellation Policy</ThemedText>
         </View>
       </TouchableOpacity>
-      <ProceedButton navigateTo="NextScreen" />
+      <ProceedButton navigateTo="Home" />
     </ThemedView>
   );
 }

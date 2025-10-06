@@ -1,115 +1,131 @@
+import React, { useState, useRef, useEffect } from 'react';
 import {
+  View,
   StatusBar,
-  Platform,
-  KeyboardAvoidingView,
-  ScrollView,
   ImageBackground,
+  StyleSheet,
   TouchableWithoutFeedback,
   Keyboard,
-  StyleSheet,
+  Animated,
+  Dimensions,
 } from 'react-native';
-import SafeAreaWrapper from '../components/SafeAreaWrapper';
-import { ThemedText, ThemedView } from '../components/themed';
-import MobileNumberInput from './Home/components/MobileNumberInput';
-import CaptchaInput from './Home/components/CaptchaInput';
-import StartButton from './Home/components/StartButton';
-import loginpage from '../assets/images/loginpage.jpeg';
-import {
-  scaleHeight,
-  scaleWidth,
-  scaleFont,
-} from '../theme/scaling.constant';
+import SafeAreaWrapper from '@/components/SafeAreaWrapper';
+import { scaleWidth } from '@/theme/scaling.constant';
+import loginpage from '@/assets/images/loginpage.jpeg';
+
+import HeaderBar from './Home/components/Headerbar';
+import MainTabs from './Home/components/Maintab';
+import OutstationTabs from './Home/components/Outstation';
+import LocalAirportTabs from './Home/components/LocalAirportab';
+import LocalRentalForm from './Home/components/LocalRentalForm';
+import AirportTransferForm from './Home/components/Airporttransferform';
+import DrawerMenu from './Home/components/Sidebar';
+import RoundTripForm from './Home/components/Roundtripform';
+import OneWayForm from './Home/components/Onewayform';
+
+const { width } = Dimensions.get('window');
 
 export default function HomeScreen() {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [mainTab, setMainTab] = useState<'Outstation' | 'Local/Airport'>('Outstation');
+  const [outstationSubTab, setOutstationSubTab] = useState<'RoundTrip' | 'OneWay'>('RoundTrip');
+  const [localSubTab, setLocalSubTab] = useState<'LocalRental' | 'AirportTransfer'>('LocalRental');
+
+const slideAnim = useRef(new Animated.Value(-width * 0.8 - 10)).current;
+
+
+  useEffect(() => {
+  Animated.timing(slideAnim, {
+  toValue: drawerOpen ? 0 : -width * 0.8 - 10,
+  duration: 300,
+  useNativeDriver: false,
+}).start();
+
+  }, [drawerOpen]);
+
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>
-      <StatusBar
-        translucent
-        backgroundColor="transparent"
-        barStyle="dark-content"
-      />
-      <ImageBackground
-        source={loginpage}
-        style={styles.background}
-        resizeMode="cover"
-      >
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          style={styles.container}
-          keyboardVerticalOffset={scaleHeight(40)}
-        >
-          <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-            <ScrollView
-              contentContainerStyle={styles.scrollContent}
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={false}
-            >
-              {/* Header */}
-              <ThemedView style={styles.headerContainer}>
-                <ThemedText style={styles.title}>For a one-way</ThemedText>
-                <ThemedText style={styles.title}>outstation trip</ThemedText>
-                <ThemedText style={styles.title}>pay for</ThemedText>
-                <ThemedText style={styles.title}>one way only.</ThemedText>
-              </ThemedView>
+      <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
 
-              {/* Form */}
-              <ThemedView style={styles.formContainer}>
-                <MobileNumberInput />
-                <ThemedView style={styles.centeredSection}>
-                  <CaptchaInput />
-                  <StartButton navigateTo="Otp" />
-                </ThemedView>
-              </ThemedView>
-            </ScrollView>
-          </TouchableWithoutFeedback>
-        </KeyboardAvoidingView>
+      <ImageBackground source={loginpage} style={styles.background} resizeMode="cover">
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View style={styles.container}>
+            {/* Header Bar */}
+            <HeaderBar onMenuPress={() => setDrawerOpen(true)} />
+
+            {/* Main Tab (Outstation / Local-Airport) */}
+            <MainTabs activeTab={mainTab} setActiveTab={setMainTab} />
+
+            {/* Conditional rendering based on Main Tab */}
+            {mainTab === 'Outstation' ? (
+              <>
+                <OutstationTabs
+                  activeSubTab={outstationSubTab}
+                  setActiveSubTab={setOutstationSubTab}
+                />
+                {outstationSubTab === 'RoundTrip' ? <RoundTripForm /> : <OneWayForm />}
+              </>
+            ) : (
+              <>
+                <LocalAirportTabs
+                  activeSubTab={localSubTab}
+                  setActiveSubTab={setLocalSubTab}
+                />
+                {localSubTab === 'LocalRental' ? (
+                  <LocalRentalForm />
+                ) : (
+                  <AirportTransferForm />
+                )}
+              </>
+            )}
+
+            {/* Drawer overlay (closes when tapped) */}
+            {drawerOpen && (
+              <TouchableWithoutFeedback onPress={() => setDrawerOpen(false)}>
+                <View style={styles.overlay} />
+              </TouchableWithoutFeedback>
+            )}
+
+            {/* Animated Drawer */}
+            <Animated.View style={[styles.drawer, { left: slideAnim }]}>
+              <DrawerMenu onClose={() => setDrawerOpen(false)} />
+            </Animated.View>
+          </View>
+        </TouchableWithoutFeedback>
       </ImageBackground>
     </SafeAreaWrapper>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    margin: scaleWidth(16),
-  },
+container: {
+  flex: 1,
+  position: 'relative',
+  paddingHorizontal: scaleWidth(16), // padding inside, not margin
+},
+
   background: {
     flex: 1,
     width: '100%',
     height: '100%',
   },
-  scrollContent: {
-    flexGrow: 1,
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-    paddingHorizontal: scaleWidth(24),
-    paddingVertical: scaleHeight(40),
-  },
-  headerContainer: {
-    alignItems: 'flex-start',
-    width: '100%',
-    marginBottom: scaleHeight(30),
-    backgroundColor: 'transparent',
-  },
-  title: {
-    color: '#595353',
-    fontFamily: 'DM Sans',
-    fontSize: scaleFont(38),
-    fontWeight: '500',
-    textAlign: 'left',
-    width: '100%',
-  },
-  formContainer: {
-    width: '100%',
-    alignItems: 'flex-start',
-    gap: scaleHeight(28),
-    backgroundColor: 'transparent',
-  },
-  centeredSection: {
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'transparent',
+  drawer: {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  bottom: 0,
+  width: width * 0.8,
+  height: '100%',
+  zIndex: 20,
+},
+
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: width * 0.8,
+    width: width * 0.2,
+    height: '100%',
+    backgroundColor: 'rgba(0,0,0,0.3)',
+    zIndex: 15,
   },
 });
-

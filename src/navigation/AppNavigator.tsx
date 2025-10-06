@@ -3,6 +3,7 @@ import SignupScreen from '../screens/Signup';
 import HomeScreen from '../screens/HomeScreen';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
+import LoginScreen from '@/screens/LoginScreen';
 
 
 const Stack = createStackNavigator();
@@ -10,7 +11,12 @@ const Stack = createStackNavigator();
 export default function AppNavigator() {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Home">
+      <Stack.Navigator initialRouteName="Login">
+        <Stack.Screen 
+  name="Login" 
+  component={LoginScreen} 
+  options={{ headerShown: false }} 
+/>
 <Stack.Screen 
   name="Home" 
   component={HomeScreen} 
