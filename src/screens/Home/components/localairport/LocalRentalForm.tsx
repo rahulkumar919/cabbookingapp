@@ -2,12 +2,12 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { ThemedView, ThemedText } from '@/components/themed';
 import { scaleHeight, scaleFont, scaleWidth } from '@/theme/scaling.constant';
+import PickupDateTime from '../Pickupdatetime';
 
 export default function LocalRentalForm() {
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText style={styles.title}>Local Rental Input Form</ThemedText>
-      <ThemedText style={styles.subText}>Coming soon...</ThemedText>
+    <ThemedView >
+<PickupDateTime/>
     </ThemedView>
   );
 }

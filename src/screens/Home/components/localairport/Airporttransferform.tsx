@@ -2,12 +2,14 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { ThemedView, ThemedText } from '@/components/themed';
 import { scaleHeight, scaleFont, scaleWidth } from '@/theme/scaling.constant';
+import PickupDateTime from '../Pickupdatetime';
 
 export default function AirportTransferForm() {
   return (
     <ThemedView style={styles.container}>
-      <ThemedText style={styles.title}>Airport Transfer Input Form</ThemedText>
-      <ThemedText style={styles.subText}>Coming soon...</ThemedText>
+      <PickupDateTime/>
+      {/* <ThemedText style={styles.title}>Airport Transfer Input Form</ThemedText>
+      <ThemedText style={styles.subText}>Coming soon...</ThemedText> */}
     </ThemedView>
   );
 }
@@ -15,7 +17,7 @@ export default function AirportTransferForm() {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    backgroundColor: '#fdb813',
+    // backgroundColor: '#fdb813',
     padding: scaleHeight(16),
     borderRadius: scaleHeight(12),
     alignItems: 'center',

@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     marginVertical: scaleHeight(10),
-      paddingHorizontal: scaleWidth(16), 
+  paddingHorizontal: scaleWidth(16), // padding inside, not margin
   },
   tab: {
     paddingVertical: scaleHeight(12),

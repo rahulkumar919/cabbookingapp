@@ -2,16 +2,13 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { ThemedView, ThemedText } from '@/components/themed';
 import { scaleHeight, scaleFont, scaleWidth } from '@/theme/scaling.constant';
+import PickupDateTime from '../Pickupdatetime';
 
 const OneWayForm = () => {
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText style={styles.title}>One Way Trip Booking</ThemedText>
-
-      <ThemedText style={styles.label}>Pickup Location</ThemedText>
-      <ThemedText style={styles.label}>Destination</ThemedText>
-      <ThemedText style={styles.label}>Departure Date</ThemedText>
-    </ThemedView>
+       <ThemedView >
+   <PickupDateTime/>
+       </ThemedView>
   );
 };
 
