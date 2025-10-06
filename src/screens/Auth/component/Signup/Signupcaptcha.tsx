@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
 import { StyleSheet } from 'react-native';
-import { ThemedText, ThemedInput, ThemedTouchable, ThemedView } from '@/components/layout/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
+import {
+  ThemedText,
+  ThemedInput,
+  ThemedTouchable,
+  ThemedView,
+} from '../../../../components/themed';
+import {
+  scaleFont,
+  scaleHeight,
+  scaleWidth,
+} from '../../../../theme/scaling.constant';
 
 export default function SignupCaptchaInput() {
   const [numberInput, setNumberInput] = useState('');

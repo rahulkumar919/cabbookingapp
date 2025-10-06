@@ -9,9 +9,18 @@ import {
   Keyboard,
   Pressable,
 } from 'react-native';
-import { ThemedText, ThemedInput, ThemedTouchable, ThemedView } from '@/components/layout/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
-import countriesDetails from '@/components/utils/countries.utils';
+import {
+  ThemedText,
+  ThemedInput,
+  ThemedTouchable,
+  ThemedView,
+} from '@/components/themed';
+import {
+  scaleFont,
+  scaleHeight,
+  scaleWidth,
+} from '@/theme/scaling.constant';
+import countriesDetails from '@/utils/countries.utils';
 import { Entypo, MaterialIcons } from '@expo/vector-icons';
 
 export default function MobileNumberInput() {
@@ -36,9 +45,18 @@ export default function MobileNumberInput() {
               style={styles.countrySelector}
               onPress={() => setShowCountryList(true)}
             >
-              <Image source={{ uri: selectedCountry.flag }} style={styles.flagImage} />
-              <ThemedText style={styles.dialCode}>{selectedCountry.dialCode}</ThemedText>
-              <Entypo name="chevron-small-down" size={scaleFont(20)} color="#000000" />
+              <Image
+                source={{ uri: selectedCountry.flag }}
+                style={styles.flagImage}
+              />
+              <ThemedText style={styles.dialCode}>
+                {selectedCountry.dialCode}
+              </ThemedText>
+              <Entypo
+                name="chevron-small-down"
+                size={scaleFont(20)}
+                color="#000000"
+              />
             </ThemedTouchable>
           </ThemedView>
 
@@ -52,7 +70,11 @@ export default function MobileNumberInput() {
         </ThemedView>
 
         {/* Modal */}
-        <Modal visible={showCountryList} animationType="slide" transparent={true}>
+        <Modal
+          visible={showCountryList}
+          animationType="slide"
+          transparent={true}
+        >
           <TouchableWithoutFeedback onPress={() => setShowCountryList(false)}>
             <View style={styles.modalBackground}>
               <View style={styles.dropdownContainer}>
@@ -70,9 +92,16 @@ export default function MobileNumberInput() {
                         setShowCountryList(false);
                       }}
                     >
-                      <Image source={{ uri: item.flag }} style={styles.flagImage} />
-                      <ThemedText style={styles.countryName}>{item.name}</ThemedText>
-                      <ThemedText style={styles.countryDial}>{item.dialCode}</ThemedText>
+                      <Image
+                        source={{ uri: item.flag }}
+                        style={styles.flagImage}
+                      />
+                      <ThemedText style={styles.countryName}>
+                        {item.name}
+                      </ThemedText>
+                      <ThemedText style={styles.countryDial}>
+                        {item.dialCode}
+                      </ThemedText>
                     </Pressable>
                   )}
                 />
@@ -170,3 +199,4 @@ const styles = StyleSheet.create({
     color: '#777',
   },
 });
+

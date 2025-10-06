@@ -1,7 +1,11 @@
 import React from 'react';
 import { StyleSheet, View, TouchableOpacity } from 'react-native';
-import { ThemedText } from '@/components/layout/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
+import { ThemedText } from '@/components/themed';
+import {
+  scaleFont,
+  scaleHeight,
+  scaleWidth,
+} from '@/theme/scaling.constant';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 
@@ -12,7 +16,10 @@ export default function HeaderSection() {
     <View style={styles.headerContainer}>
       {/* Top Row: Back arrow + "Build Your" */}
       <View style={styles.topRow}>
-        <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}
+        >
           <Feather name="arrow-left-circle" size={scaleFont(30)} color="#000000" />
         </TouchableOpacity>
         <ThemedText style={styles.headingTop}>Build Your</ThemedText>
@@ -29,8 +36,8 @@ export default function HeaderSection() {
 
 const styles = StyleSheet.create({
   headerContainer: {
-   paddingTop: scaleHeight(30),     // reduced top space
-    paddingBottom: scaleHeight(80),  // increased bottom space
+    paddingTop: scaleHeight(30), // reduced top space
+    paddingBottom: scaleHeight(80), // increased bottom space
     paddingHorizontal: scaleWidth(20),
     backgroundColor: '#fdb813',
 
@@ -54,12 +61,13 @@ const styles = StyleSheet.create({
     fontWeight: '100',
     color: '#333333',
     // textAlign: 'left',
-    marginLeft:scaleWidth(40)
+    marginLeft: scaleWidth(40),
   },
   subText: {
     fontSize: scaleFont(18),
-      color: '#333333',
+    color: '#333333',
     textAlign: 'center',
     // marginTop: scaleHeight(20),
   },
 });
+

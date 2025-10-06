@@ -1,11 +1,22 @@
 import React from 'react';
-import { StyleSheet, View, TextInput, TouchableOpacity, ScrollView, ImageBackground } from 'react-native';
-import { ThemedText, ThemedView } from '@/components/layout/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/constants/scaling.constant';
-import {  Feather} from '@expo/vector-icons';
+import {
+  StyleSheet,
+  View,
+  TextInput,
+  TouchableOpacity,
+  ScrollView,
+  ImageBackground,
+} from 'react-native';
+import { ThemedText, ThemedView } from '../components/themed';
+import {
+  scaleFont,
+  scaleHeight,
+  scaleWidth,
+} from '../theme/scaling.constant';
+import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import otppage from '@/assets/otppage.jpeg';
-import LoginButton from '../component/otp/loginbutton';
+import otppage from '../assets/images/otppage.jpeg';
+import LoginButton from './Auth/component/otp/loginbutton';
 
 export default function OtpScreen() {
   const navigation = useNavigation();
@@ -23,8 +34,15 @@ export default function OtpScreen() {
           keyboardShouldPersistTaps="handled"
         >
           {/* Back Arrow */}
-          <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-              <Feather name="arrow-left-circle" size={scaleFont(30)} color="#000000"  />
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={() => navigation.goBack()}
+          >
+            <Feather
+              name="arrow-left-circle"
+              size={scaleFont(30)}
+              color="#000000"
+            />
           </TouchableOpacity>
 
           {/* Top Center Content */}
@@ -35,7 +53,7 @@ export default function OtpScreen() {
 
           {/* OTP Input */}
           <OTPInput />
-          <LoginButton navigateTo='Signup'/>
+          <LoginButton navigateTo="Signup" />
         </ScrollView>
       </ThemedView>
     </ImageBackground>
@@ -87,6 +105,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: scaleHeight(50),
     marginTop: scaleHeight(40), // extra spacing from top
+    backgroundColor: 'transparent',
   },
   title: {
     fontFamily: 'Roboto',
@@ -108,6 +127,7 @@ const styles = StyleSheet.create({
   otpContainer: {
     width: '100%',
     alignItems: 'flex-start',
+    backgroundColor: 'transparent',
   },
   otpLabel: {
     fontFamily: 'Roboto',
@@ -128,3 +148,4 @@ const styles = StyleSheet.create({
     textAlign: 'left',
   },
 });
+

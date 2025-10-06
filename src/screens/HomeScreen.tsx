@@ -1,17 +1,38 @@
-import { StatusBar, Platform, KeyboardAvoidingView, ScrollView, ImageBackground, TouchableWithoutFeedback, Keyboard, StyleSheet } from 'react-native';
-import SafeAreaWrapper from '@/components/layout/container/SafeAreaWrapper';
-import { ThemedText, ThemedView } from '@/components/layout/themed';
-import MobileNumberInput from './components/MobileNumberInput';
-import CaptchaInput from './components/CaptchaInput';
-import StartButton from './components/StartButton';
-import loginpage from '@/assets/loginpage.jpeg';
-import { scaleHeight, scaleWidth, scaleFont } from '@/constants/scaling.constant';
+import {
+  StatusBar,
+  Platform,
+  KeyboardAvoidingView,
+  ScrollView,
+  ImageBackground,
+  TouchableWithoutFeedback,
+  Keyboard,
+  StyleSheet,
+} from 'react-native';
+import SafeAreaWrapper from '../components/SafeAreaWrapper';
+import { ThemedText, ThemedView } from '../components/themed';
+import MobileNumberInput from './Home/components/MobileNumberInput';
+import CaptchaInput from './Home/components/CaptchaInput';
+import StartButton from './Home/components/StartButton';
+import loginpage from '../assets/images/loginpage.jpeg';
+import {
+  scaleHeight,
+  scaleWidth,
+  scaleFont,
+} from '../theme/scaling.constant';
 
 export default function HomeScreen() {
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>
-      <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
-      <ImageBackground source={loginpage} style={styles.background} resizeMode="cover">
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="dark-content"
+      />
+      <ImageBackground
+        source={loginpage}
+        style={styles.background}
+        resizeMode="cover"
+      >
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           style={styles.container}
@@ -67,6 +88,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     width: '100%',
     marginBottom: scaleHeight(30),
+    backgroundColor: 'transparent',
   },
   title: {
     color: '#595353',
@@ -80,10 +102,13 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'flex-start',
     gap: scaleHeight(28),
+    backgroundColor: 'transparent',
   },
   centeredSection: {
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'transparent',
   },
 });
+
