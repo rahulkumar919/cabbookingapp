@@ -1,10 +1,10 @@
-import React from 'react';
-import { StyleSheet, ScrollView } from 'react-native';
 import { ThemedView } from '@/components/themed';
 import { scaleHeight } from '@/theme/scaling.constant';
+import React from 'react';
+import { ScrollView, StyleSheet } from 'react-native';
 import PickupDateTime from '../Pickupdatetime';
 import ReturnDate from '../Returndate';
-import CitySelector from '../CitySelector';
+import CitySelector from './CitySelector';
 
 const RoundTripForm = () => {
   return (

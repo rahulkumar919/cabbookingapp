@@ -1,25 +1,39 @@
-import React from 'react';
-import { StyleSheet } from 'react-native';
-import { ThemedView,} from '@/components/themed';
+import { ThemedView, } from '@/components/themed';
 import { scaleHeight, } from '@/theme/scaling.constant';
+import React from 'react';
+import { ScrollView, StyleSheet } from 'react-native';
 import PickupDateTime from '../Pickupdatetime';
+import CitySelector from './CitySelector';
+
 
 
 const OneWayForm = () => {
   return (
-       <ThemedView style={styles.container}>
-   <PickupDateTime/>
-   {/* <ReturnDate/> */}
-       </ThemedView>
+    <ScrollView
+      contentContainerStyle={styles.scrollContainer}
+      showsVerticalScrollIndicator={false}
+    >
+      <ThemedView style={styles.container}>
+        {/* Pickup and Return */}
+        <PickupDateTime />
+
+
+        {/* City selector section */}
+        <CitySelector />
+      </ThemedView>
+    </ScrollView>
   );
 };
 const styles = StyleSheet.create({
+  scrollContainer: {
+    flexGrow: 1,
+    paddingBottom: scaleHeight(60),
+  },
   container: {
     width: '100%',
-
     padding: scaleHeight(16),
     borderRadius: scaleHeight(12),
-    gap: scaleHeight(40), // adds space between children
+    gap: scaleHeight(40), // adds space between each section
   },
 });
 

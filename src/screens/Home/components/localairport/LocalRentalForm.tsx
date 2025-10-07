@@ -1,13 +1,40 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { ThemedView, ThemedText } from '@/components/themed';
 import { scaleHeight, scaleFont, scaleWidth } from '@/theme/scaling.constant';
 import PickupDateTime from '../Pickupdatetime';
 
+
+import { InlineSingleSelect } from '../SingleSelect';
+
+import { items } from '@/utils/singleselectinline.utils';
+import { SingleInputSelector } from './SIngleInputSelector';
+import { cities } from '@/utils/cities.utils';
+
 export default function LocalRentalForm() {
+  const [selected, setSelected] = useState('');
+
+  const [pickup, setPickup] = useState('');
   return (
     <ThemedView >
-<PickupDateTime/>
+<PickupDateTime />
+      <SingleInputSelector
+        label="From"
+        cities={cities}
+        selectedCity={pickup}
+        onSelect={setPickup}
+        dotColor="#2E86DE"
+        placeholder="Pickup City"
+      />
+
+
+        <InlineSingleSelect
+        label="Select Package:"
+        items={items}
+        selectedItem={selected}
+        onSelect={setSelected}
+        
+      />
     </ThemedView>
   );
 }

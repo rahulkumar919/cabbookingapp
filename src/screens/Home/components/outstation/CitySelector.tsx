@@ -9,7 +9,7 @@ import {
   TextInput,
   ScrollView,
 } from 'react-native';
-import { AntDesign, Ionicons,MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
+import { AntDesign, Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import { ThemedText, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/theme/scaling.constant';
 
@@ -23,6 +23,10 @@ export default function CitySelector() {
 
   const cities = [
     { id: '1', name: 'Bangalore', state: 'Karnataka', pincode: '560001' },
+    { id: '2', name: 'Mumbai', state: 'Maharashtra', pincode: '400001' },
+    { id: '3', name: 'Delhi', state: 'Delhi', pincode: '110001' },
+    { id: '4', name: 'Jaipur', state: 'Rajasthan', pincode: '302001' },
+       { id: '1', name: 'Bangalore', state: 'Karnataka', pincode: '560001' },
     { id: '2', name: 'Mumbai', state: 'Maharashtra', pincode: '400001' },
     { id: '3', name: 'Delhi', state: 'Delhi', pincode: '110001' },
     { id: '4', name: 'Jaipur', state: 'Rajasthan', pincode: '302001' },
@@ -68,12 +72,9 @@ export default function CitySelector() {
   ) => (
     <View style={styles.inputRow}>
       <View style={styles.dotContainer}>
-        {/* Dot */}
         <View style={[styles.dot, { backgroundColor: dotColor }]} />
-        {/* Dotted line starts BELOW dot */}
         <View style={styles.dottedLineBelow} />
       </View>
-
       <View style={styles.textContainer}>
         <ThemedText style={styles.label}>{label}:</ThemedText>
         <TouchableOpacity
@@ -101,16 +102,15 @@ export default function CitySelector() {
       {(fromCity || toCity || viaCities.length > 0) && (
         <ThemedText style={styles.itineraryText}>Your Itinerary:</ThemedText>
       )}
-
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={true} // Enable scroll indicator for visibility
+        // contentContainerStyle={styles.scrollContent}
+      >
         {renderCityInput('From', 'from', fromCity, '#000')}
-
         {viaCities.map((city, index) =>
           renderCityInput('Via', 'via', city, '#999', index)
         )}
-
         {renderCityInput('To', 'to', toCity, '#999')}
-
         {fromCity && (
           <TouchableOpacity
             style={styles.addCityButton}
@@ -121,8 +121,6 @@ export default function CitySelector() {
           </TouchableOpacity>
         )}
       </ScrollView>
-
-      {/* Modal */}
       <Modal visible={showModal} animationType="slide" transparent>
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
@@ -137,7 +135,6 @@ export default function CitySelector() {
                 <Text style={styles.cancelText}>Cancel</Text>
               </TouchableOpacity>
             </View>
-
             <FlatList
               data={cities.filter((item) =>
                 item.name.toLowerCase().includes(search.toLowerCase())
@@ -165,14 +162,17 @@ export default function CitySelector() {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    marginVertical: scaleHeight(12),
-    maxHeight: scaleHeight(500),
+    // marginVertical: scaleHeight(12),
+    flex: 1, // Allow container to grow with content
   },
   itineraryText: {
     fontSize: scaleFont(16),
     fontWeight: '600',
     marginBottom: scaleHeight(8),
   },
+//   scrollContent: {
+//     paddingBottom: scaleHeight(20), // Add padding to ensure content is not cut off
+//   },
   inputRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
     borderWidth: 1,
     borderColor: '#aaa',
-    marginTop: scaleHeight(4), // 👈 starts below dot
+    marginTop: scaleHeight(4),
   },
   textContainer: {
     flex: 1,
@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginTop: scaleHeight(14),
     borderWidth: 2,
-    borderColor:  '#fdb813',
+    borderColor: '#fdb813',
     backgroundColor: '#000',
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(12),
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(6),
     fontSize: scaleFont(15),
     fontWeight: '500',
-    color:  '#fdb813',
+    color: '#fdb813',
   },
   modalOverlay: {
     flex: 1,

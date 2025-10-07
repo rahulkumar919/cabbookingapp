@@ -1,13 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { ThemedView, ThemedText } from '@/components/themed';
 import { scaleHeight, scaleFont, scaleWidth } from '@/theme/scaling.constant';
 import PickupDateTime from '../Pickupdatetime';
+import { InlineSingleSelect } from '../SingleSelect';
+import { items2 } from '@/utils/singleselectinline.utils';
 
 export default function AirportTransferForm() {
+    const [selected, setSelected] = useState('');
   return (
     <ThemedView style={styles.container}>
       <PickupDateTime/>
+          <InlineSingleSelect
+              label="Select To/From:"
+              items={items2}
+              selectedItem={selected}
+              onSelect={setSelected}
+              
+            />
       {/* <ThemedText style={styles.title}>Airport Transfer Input Form</ThemedText>
       <ThemedText style={styles.subText}>Coming soon...</ThemedText> */}
     </ThemedView>
