@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import { StyleSheet, View, ScrollView } from 'react-native';
-import { scaleHeight, scaleFont, scaleWidth } from '@/theme/scaling.constant';
-import PickupDateTime from '../Pickupdatetime';
-import { InlineSingleSelect } from '../SingleSelect';
-import { items2 } from '@/utils/singleselectinline.utils';
+import { scaleFont, scaleHeight, scaleWidth } from '@/theme/scaling.constant';
 import { cities } from '@/utils/cities.utils';
-import { SingleInputSelector } from './SIngleInputSelector';
-import GetPrices from '../GetPrices';
+import { items2 } from '@/utils/singleselectinline.utils';
+import React, { useState } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import GetPrices from '../../utils/GetPrices';
+import PickupDateTime from '../../utils/Pickupdatetime';
+import { SingleInputSelector } from '../../utils/SIngleInputSelector';
+import { InlineSingleSelect } from '../../utils/SingleSelect';
 
 export default function AirportTransferForm() {
   const [selected, setSelected] = useState('');

@@ -1,13 +1,14 @@
-import { ThemedView } from '@/components/themed';
-import { scaleHeight } from '@/theme/scaling.constant';
+import { ThemedView, } from '@/components/themed';
+import { scaleHeight, } from '@/theme/scaling.constant';
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import PickupDateTime from '../Pickupdatetime';
-import ReturnDate from '../Returndate';
+import GetPrices from '../../utils/GetPrices';
+import PickupDateTime from '../../utils/Pickupdatetime';
 import CitySelector from './CitySelector';
-import GetPrices from '../GetPrices';
 
-const RoundTripForm = () => {
+
+
+const OneWayForm = () => {
   return (
     <ScrollView
       contentContainerStyle={styles.scrollContainer}
@@ -16,16 +17,17 @@ const RoundTripForm = () => {
       <ThemedView style={styles.container}>
         {/* Pickup and Return */}
         <PickupDateTime />
-        <ReturnDate />
+
 
         {/* City selector section */}
         <CitySelector />
-        <GetPrices navigateTo=''/>
+
+              <GetPrices navigateTo=''/>
       </ThemedView>
+
     </ScrollView>
   );
 };
-
 const styles = StyleSheet.create({
   scrollContainer: {
     flexGrow: 1,
@@ -39,4 +41,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default RoundTripForm;
+export default OneWayForm;

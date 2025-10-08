@@ -1,13 +1,12 @@
-import React, { useState } from 'react';
-import { StyleSheet, View, ScrollView } from 'react-native';
-import { ThemedView, ThemedText } from '@/components/themed';
-import { scaleHeight, scaleFont, scaleWidth } from '@/theme/scaling.constant';
-import PickupDateTime from '../Pickupdatetime';
-import { InlineSingleSelect } from '../SingleSelect';
-import { items, items3 } from '@/utils/singleselectinline.utils';
-import { SingleInputSelector } from './SIngleInputSelector';
+import { scaleFont, scaleHeight, scaleWidth } from '@/theme/scaling.constant';
 import { cities } from '@/utils/cities.utils';
-import GetPrices from '../GetPrices';
+import { items3 } from '@/utils/singleselectinline.utils';
+import React, { useState } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import GetPrices from '../../utils/GetPrices';
+import PickupDateTime from '../../utils/Pickupdatetime';
+import { SingleInputSelector } from '../../utils/SIngleInputSelector';
+import { InlineSingleSelect } from '../../utils/SingleSelect';
 
 export default function LocalRentalForm() {
   const [selected, setSelected] = useState('');

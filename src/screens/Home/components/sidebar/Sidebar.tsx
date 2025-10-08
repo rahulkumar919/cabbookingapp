@@ -1,18 +1,18 @@
+import { scaleFont, scaleHeight, scaleWidth } from '@/theme/scaling.constant';
+import { useNavigation } from '@react-navigation/native';
 import React from 'react';
 import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
   FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { scaleHeight, scaleWidth, scaleFont } from '@/theme/scaling.constant';
-import LogOutButton from './LogoutButton';
+import LogOutButton from '../../utils/LogoutButton';
 
 const menuItems = [
-  { title: 'Home', route: 'DashboardScreen' },
-  { title: 'Profile', route: 'MyTripsScreen' },
+  { title: 'Home', route: 'Home' },
+  { title: 'Profile', route: 'Profile' },
   { title: 'Your Trips', route: 'PaymentsScreen' },
   { title: 'Trip Planner', route: 'WalletScreen' },
   { title: 'FAQ', route: 'NotificationsScreen' },
