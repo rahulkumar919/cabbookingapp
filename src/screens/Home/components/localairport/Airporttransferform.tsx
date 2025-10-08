@@ -1,46 +1,87 @@
 import React, { useState } from 'react';
-import { StyleSheet } from 'react-native';
-import { ThemedView, ThemedText } from '@/components/themed';
+import { StyleSheet, View, ScrollView } from 'react-native';
 import { scaleHeight, scaleFont, scaleWidth } from '@/theme/scaling.constant';
 import PickupDateTime from '../Pickupdatetime';
 import { InlineSingleSelect } from '../SingleSelect';
 import { items2 } from '@/utils/singleselectinline.utils';
+import { cities } from '@/utils/cities.utils';
+import { SingleInputSelector } from './SIngleInputSelector';
+import GetPrices from '../GetPrices';
 
 export default function AirportTransferForm() {
-    const [selected, setSelected] = useState('');
+  const [selected, setSelected] = useState('');
+  const [airport, setAirport] = useState('');
+  const [city, setCity] = useState('');
+
   return (
-    <ThemedView style={styles.container}>
-      <PickupDateTime/>
-          <InlineSingleSelect
-              label="Select To/From:"
-              items={items2}
-              selectedItem={selected}
-              onSelect={setSelected}
-              
-            />
-      {/* <ThemedText style={styles.title}>Airport Transfer Input Form</ThemedText>
-      <ThemedText style={styles.subText}>Coming soon...</ThemedText> */}
-    </ThemedView>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.scrollContent}
+      showsVerticalScrollIndicator={false}
+    >
+      {/* Pickup Date and Time */}
+      <View style={styles.section}>
+        <PickupDateTime />
+      </View>
+
+      {/* Select To/From Airport */}
+      <View style={styles.section}>
+        <InlineSingleSelect
+          label="Select To/From:"
+          items={items2}
+          selectedItem={selected}
+          onSelect={setSelected}
+        />
+      </View>
+
+      {/* Airport Selector */}
+      <View style={styles.section}>
+        <SingleInputSelector
+          label="Select Airport"
+          cities={cities}
+          selectedCity={airport}
+          onSelect={setAirport}
+          dotColor="#000"
+          placeholder="Select Airport"
+        />
+      </View>
+
+      {/* Conditionally show Select City once Airport is selected */}
+      {airport !== '' && (
+        <View style={styles.section}>
+          <SingleInputSelector
+            label="Select City"
+            cities={cities}
+            selectedCity={city}
+            onSelect={setCity}
+            dotColor="#000"
+            placeholder="Select City"
+          />
+        </View>
+      )}
+
+      <GetPrices navigateTo=''/>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    width: '100%',
-    // backgroundColor: '#fdb813',
-    padding: scaleHeight(16),
-    borderRadius: scaleHeight(12),
-    alignItems: 'center',
-    marginVertical: scaleHeight(20),
+    flex: 1,
+    paddingHorizontal: scaleWidth(16),
+  },
+  scrollContent: {
+    paddingBottom: scaleHeight(60),
+  },
+  section: {
+    marginBottom: scaleHeight(22),
   },
   title: {
     fontSize: scaleFont(20),
-    fontWeight: '600',
-    marginBottom: scaleHeight(12),
-  },
-  subText: {
-    fontSize: scaleFont(16),
-    color: '#777',
-    marginTop: scaleHeight(8),
+    fontWeight: '700',
+    marginTop: scaleHeight(10),
+    marginBottom: scaleHeight(20),
+    color: '#111',
+    textAlign: 'center',
   },
 });

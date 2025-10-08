@@ -4,6 +4,7 @@ import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import PickupDateTime from '../Pickupdatetime';
 import CitySelector from './CitySelector';
+import GetPrices from '../GetPrices';
 
 
 
@@ -20,7 +21,10 @@ const OneWayForm = () => {
 
         {/* City selector section */}
         <CitySelector />
+
+              <GetPrices navigateTo=''/>
       </ThemedView>
+
     </ScrollView>
   );
 };

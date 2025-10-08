@@ -5,10 +5,11 @@ import {
   StyleSheet,
   FlatList,
   TextInput,
+  Modal,
 } from 'react-native';
 import { ThemedText, ThemedView } from '@/components/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/theme/scaling.constant';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { scaleFont, scaleHeight, scaleWidth } from '@/theme/scaling.constant';
 
 interface City {
   id: string;
@@ -18,12 +19,12 @@ interface City {
 }
 
 interface CitySelectorProps {
-  label: string;                     // e.g. "From", "To", "Via"
-  cities: City[];                    // Array of city data
-  selectedCity?: string;             // Currently selected city
-  onSelect: (city: string) => void;  // Callback when city selected
-  dotColor?: string;                 // Optional — change dot color per section
-  placeholder?: string;              // Optional placeholder text
+  label: string; // e.g. "From", "To", "Via"
+  cities: City[];
+  selectedCity?: string;
+  onSelect: (city: string) => void;
+  dotColor?: string;
+  placeholder?: string;
 }
 
 export const SingleInputSelector: React.FC<CitySelectorProps> = ({
@@ -31,15 +32,15 @@ export const SingleInputSelector: React.FC<CitySelectorProps> = ({
   cities,
   selectedCity = '',
   onSelect,
-  dotColor = '#000',
+  dotColor = '#060000',
   placeholder = 'Select City',
 }) => {
-  const [showList, setShowList] = useState(false);
+  const [showModal, setShowModal] = useState(false);
   const [search, setSearch] = useState('');
 
   const handleSelect = (cityName: string) => {
     onSelect(cityName);
-    setShowList(false);
+    setShowModal(false);
     setSearch('');
   };
 
@@ -48,98 +49,123 @@ export const SingleInputSelector: React.FC<CitySelectorProps> = ({
   );
 
   return (
-    <ThemedView style={styles.container}>
-      {/* Label Row */}
-      <View style={styles.labelRow}>
+    <View style={styles.inputRow}>
+      {/* Dot and dotted line */}
+      <View style={styles.dotContainer}>
         <View style={[styles.dot, { backgroundColor: dotColor }]} />
-        <ThemedText style={styles.label}>{label}:</ThemedText>
+        <View style={styles.dottedLineBelow} />
       </View>
 
-      {/* Input */}
-      <TouchableOpacity
-        style={styles.inputBox}
-        onPress={() => setShowList((prev) => !prev)}
-        activeOpacity={0.8}
-      >
-        <ThemedText style={styles.inputText}>
-          {selectedCity || placeholder}
-        </ThemedText>
+      {/* Text and Input */}
+      <View style={styles.textContainer}>
+        <ThemedText style={styles.label}>{label}:</ThemedText>
+        <TouchableOpacity
+          style={styles.inputBox}
+          onPress={() => setShowModal(true)}
+          activeOpacity={0.8}
+        >
+          <ThemedText style={styles.inputText}>
+            {selectedCity || placeholder}
+          </ThemedText>
 
-        {selectedCity ? (
-          <TouchableOpacity onPress={() => onSelect('')}>
+          {selectedCity ? (
+            <TouchableOpacity
+              onPress={() => onSelect('')}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
+              <MaterialCommunityIcons
+                name="close-circle-outline"
+                size={26}
+                color="#333"
+              />
+            </TouchableOpacity>
+          ) : (
             <MaterialCommunityIcons
-              name="close-circle-outline"
-              size={24}
-              color="#333"
+              name="chevron-down"
+              size={26}
+              color="#555"
             />
-          </TouchableOpacity>
-        ) : (
-          <MaterialCommunityIcons
-            name={showList ? 'chevron-up' : 'chevron-down'}
-            size={26}
-            color="#555"
-          />
-        )}
-      </TouchableOpacity>
+          )}
+        </TouchableOpacity>
+      </View>
 
-      {/* City List */}
-      {showList && (
-        <View style={styles.listContainer}>
-          <TextInput
-            placeholder="Search city..."
-            value={search}
-            onChangeText={setSearch}
-            style={styles.searchInput}
-            placeholderTextColor="#888"
-          />
-          <FlatList
-            data={filteredCities}
-            keyExtractor={(item) => item.id}
-            nestedScrollEnabled
-            renderItem={({ item }) => (
-              <TouchableOpacity
-                style={styles.cityItem}
-                onPress={() => handleSelect(item.name)}
-              >
-                <ThemedText style={styles.cityName}>{item.name}</ThemedText>
-                <ThemedText style={styles.cityDetails}>
-                  {item.state} • {item.pincode}
-                </ThemedText>
+      {/* City Picker Modal */}
+      <Modal visible={showModal} animationType="slide" transparent>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            {/* Search Bar */}
+            <View style={styles.searchRow}>
+              <TextInput
+                placeholder="Search city..."
+                value={search}
+                onChangeText={setSearch}
+                style={styles.searchInput}
+                placeholderTextColor="#888"
+              />
+              <TouchableOpacity onPress={() => setShowModal(false)}>
+                <ThemedText style={styles.cancelText}>Cancel</ThemedText>
               </TouchableOpacity>
-            )}
-          />
+            </View>
+
+            {/* City List */}
+            <FlatList
+              data={filteredCities}
+              keyExtractor={(item) => item.id}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={styles.cityItem}
+                  onPress={() => handleSelect(item.name)}
+                >
+                  <ThemedText style={styles.cityName}>{item.name}</ThemedText>
+                  <ThemedText style={styles.cityDetails}>
+                    {item.state} • {item.pincode}
+                  </ThemedText>
+                </TouchableOpacity>
+              )}
+            />
+          </View>
         </View>
-      )}
-    </ThemedView>
+      </Modal>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    width: '100%',
-    marginVertical: scaleHeight(12),
-  },
-  labelRow: {
+  inputRow: {
     flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: scaleHeight(16),
+  },
+  dotContainer: {
     alignItems: 'center',
-    marginBottom: scaleHeight(6),
+    marginRight: scaleWidth(12),
   },
   dot: {
-    width: scaleWidth(10),
-    height: scaleWidth(10),
-    borderRadius: scaleWidth(5),
-    marginRight: scaleWidth(8),
+    width: scaleWidth(16),
+    height: scaleWidth(16),
+    borderRadius: scaleWidth(8),
+  },
+  dottedLineBelow: {
+    // width: 1,
+    // height: scaleHeight(50),
+    // // borderStyle: 'dashed',
+    // borderWidth: 1,
+    // borderColor: '#aaa',
+    // marginTop: scaleHeight(4),
+  },
+  textContainer: {
+    flex: 1,
   },
   label: {
     fontSize: scaleFont(17),
     fontWeight: '500',
-    color: '#222',
+    marginBottom: scaleHeight(6),
   },
   inputBox: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottomWidth: 1.5,
+    borderBottomWidth: 1,
     borderColor: '#999',
     paddingVertical: scaleHeight(8),
   },
@@ -148,38 +174,49 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#333',
   },
-  listContainer: {
-    marginTop: scaleHeight(10),
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 10,
-    maxHeight: scaleHeight(220),
+  modalOverlay: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0,0,0,0.3)',
+  },
+  modalContainer: {
     backgroundColor: '#fff',
-    paddingVertical: scaleHeight(6),
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    padding: scaleWidth(16),
+    height: '60%',
+  },
+  searchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: scaleHeight(12),
   },
   searchInput: {
+    flex: 1,
     borderWidth: 1,
     borderColor: '#ccc',
     borderRadius: 8,
-    marginHorizontal: scaleWidth(10),
-    marginBottom: scaleHeight(6),
     paddingHorizontal: scaleWidth(10),
-    paddingVertical: scaleHeight(6),
+    paddingVertical: scaleHeight(8),
     fontSize: scaleFont(15),
   },
+  cancelText: {
+    fontSize: scaleFont(15),
+    fontWeight: '500',
+    marginLeft: scaleWidth(12),
+    color: 'red',
+  },
   cityItem: {
-    paddingVertical: scaleHeight(10),
-    paddingHorizontal: scaleWidth(14),
+    paddingVertical: scaleHeight(12),
     borderBottomWidth: 1,
     borderBottomColor: '#eee',
   },
   cityName: {
     fontSize: scaleFont(16),
     fontWeight: '600',
-    color: '#111',
   },
   cityDetails: {
     fontSize: scaleFont(14),
-    color: '#666',
+    color: '#555',
   },
 });

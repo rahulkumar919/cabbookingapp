@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet } from 'react-native';
 import PickupDateTime from '../Pickupdatetime';
 import ReturnDate from '../Returndate';
 import CitySelector from './CitySelector';
+import GetPrices from '../GetPrices';
 
 const RoundTripForm = () => {
   return (
@@ -19,6 +20,7 @@ const RoundTripForm = () => {
 
         {/* City selector section */}
         <CitySelector />
+        <GetPrices navigateTo=''/>
       </ThemedView>
     </ScrollView>
   );
