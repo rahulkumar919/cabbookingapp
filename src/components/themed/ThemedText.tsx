@@ -1,6 +1,6 @@
-import customColors from '../../theme/style.constant';
 import React from 'react';
-import {Text, TextProps, TextStyle} from 'react-native';
+import { Text, TextProps, TextStyle } from 'react-native';
+import customColors from '../../shared/theme/style.constant';
 
 
 // Extend TextProps to include all native Text component props

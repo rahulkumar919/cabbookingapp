@@ -1,12 +1,12 @@
-import customColors from '../../theme/style.constant';
 import React from 'react';
 import {
+  StyleProp,
+  StyleSheet,
   TextInput,
   TextInputProps,
-  StyleSheet,
-  StyleProp,
   ViewStyle,
 } from 'react-native';
+import customColors from '../../shared/theme/style.constant';
 
 
 export interface ThemedInputProps extends TextInputProps {

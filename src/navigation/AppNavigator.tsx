@@ -1,10 +1,14 @@
-import OtpScreen from '../screens/OtpScreen';
-import SignupScreen from '../screens/Signup';
-import HomeScreen from '../screens/HomeScreen';
+
+
+import LoginScreen from '@/features/Auth/Login/screen/LoginScreen';
+import OtpScreen from '@/features/Auth/otp/screen/OtpScreen';
+import SignupScreen from '@/features/Auth/Signup/screen/Signup';
+import HomeScreen from '@/features/Home/Maintab/screen/HomeScreen';
+import ProfileScreen from '@/features/ProfileScreen/screen/ProfileScreen';
+
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import LoginScreen from '@/screens/LoginScreen';
-import ProfileScreen from '@/screens/ProfileScreen';
+
 
 
 const Stack = createStackNavigator();
