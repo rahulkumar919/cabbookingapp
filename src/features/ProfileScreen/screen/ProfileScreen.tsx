@@ -1,9 +1,10 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { StatusBar, StyleSheet } from 'react-native';
 import { ThemedView } from '@/components/themed';
 import HeaderSection from '../component/HeaderSection';
 import ProfileImageSection from '../component/ProfileImageSection';
 import FormSection from '../component/FormSection';
+import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 
 
 
@@ -11,11 +12,18 @@ import FormSection from '../component/FormSection';
 
 export default function ProfileScreen() {
   return (
+      <SafeAreaWrapper style={{ flex: 1 }}>
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="dark-content"
+      />
     <ThemedView style={styles.container}>
       <HeaderSection />
       <ProfileImageSection/>
       <FormSection />
     </ThemedView>
+    </SafeAreaWrapper>
   );
 }
 

@@ -4,9 +4,11 @@ import React, { useState } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Icon } from 'react-native-paper';
 
+
 import LogOutButton from '@/features/Home/Maintab/utils/LogoutButton';
 import ChangePasswordButton from './ChangePassword';
 import ProfileMobileInput from './ProfileMobileInput';
+import { Entypo, Feather, FontAwesome5, MaterialIcons } from '@expo/vector-icons';
 
 
 export default function FormSection() {
@@ -59,22 +61,38 @@ export default function FormSection() {
         </View>
 
         {/* Contact Info */}
-        <View style={styles.contactWrapper}>
-          <ThemedText style={styles.contactText}>
-            <Icon source="ticket-percent-outline" size={24} color="#333" />{' '}
-            <ThemedText style={styles.contactBold}>8027812</ThemedText>
-          </ThemedText>
-          <ThemedText style={styles.contactText}>
-            📞 Contact Us: <ThemedText style={styles.contactBold}>8027812</ThemedText>
-          </ThemedText>
-          <ThemedText style={styles.contactText}>
-            ✉️ Email:{' '}
-            <ThemedText style={styles.contactBold}>support@example.com</ThemedText>
-          </ThemedText>
-        </View>
+{/* Contact Info */}
+<View style={styles.contactWrapper}>
+  {/* Rows with underline */}
+<View style={[styles.contactRow, styles.contactRowUnderline]}>
+<Icon source="ticket-percent-outline" size={24} color="#fdb813" />
+
+  <ThemedText style={styles.contactTextLabel}>Voucher</ThemedText>
+</View>
+
+
+  <View style={[styles.contactRow, styles.contactRowUnderline]}>
+    <FontAwesome5 name="headset" size={24} color="#fdb813" />
+    <ThemedText style={styles.contactTextLabel}>Contact Us:</ThemedText>
+  </View>
+
+</View>
+<View style={styles.contactWrapper1}>
+    {/* Rows without underline */}
+  <View style={styles.contactRow1}>
+    <Feather name="phone-call" size={24} color="#fdb813" />
+    <ThemedText style={styles.contactTextLabel}>7777880880</ThemedText>
+  </View>
+
+  <View style={styles.contactRow1}>
+    <Entypo name="mail" size={24} color="#fdb813" />
+    <ThemedText style={styles.contactTextLabel}>support@cabbazar.com</ThemedText>
+  </View>
+</View>
+
 
         {/* Submit Button */}
-        <LogOutButton navigateTo="" />
+        <LogOutButton navigateTo="Login" />
       </ScrollView>
     </ThemedView>
   );
@@ -109,7 +127,8 @@ const styles = StyleSheet.create({
   label: {
     fontSize: scaleFont(18),
     fontWeight: '600',
-    color: '#333',
+  color: '#000000',
+    // color: '#333',/
   },
   required: {
     fontSize: scaleFont(16),
@@ -121,22 +140,46 @@ const styles = StyleSheet.create({
     fontSize: scaleFont(13),
     paddingVertical: scaleHeight(10),
     color: '#000',
-    borderBottomWidth: 1,
-    borderBottomColor: '#141313',
+    borderBottomWidth: 0.4,
+    borderBottomColor:'#000000',
   },
   underline: {
-    height: 1,
-    backgroundColor: '#141313',
+    height: 0.4,
+    backgroundColor: '#000000',
   },
   contactWrapper: {
     marginTop: scaleHeight(30),
+    marginBottom: scaleHeight(10),
+  },
+ contactRow: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  marginBottom: scaleHeight(18),
+  paddingVertical: scaleHeight(6),
+},
+ contactWrapper1: {
+
     marginBottom: scaleHeight(20),
   },
-  contactText: {
-    fontSize: scaleFont(13),
-    color: '#555',
-    marginBottom: scaleHeight(6),
-  },
+ contactRow1: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  marginBottom: scaleHeight(12),
+  // paddingVertical: scaleHeight(6),
+},
+contactRowUnderline: {
+  borderBottomWidth: 0.4,
+  borderBottomColor: '#000000',
+  paddingBottom: scaleHeight(16),
+  
+},
+contactTextLabel: {
+  fontSize: scaleFont(18),
+  color: '#000000',
+  marginLeft: scaleWidth(8),
+  fontWeight: '600',
+},
+
   contactBold: {
     fontWeight: '700',
     color: '#000',
