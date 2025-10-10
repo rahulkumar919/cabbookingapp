@@ -1,7 +1,7 @@
 import { ThemedText } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
-import { Feather } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react';
 import { StyleSheet, TouchableOpacity, View, FlatList, TextInput } from 'react-native';
@@ -26,9 +26,9 @@ export default function HeaderSection({ screen, countries, time, subtitle = '', 
   // Config for different screens
   const config: Record<string, HeaderConfig> = {
     RoundTrip: { title: 'Trip Details', showBack: true, showShare: false },
-    OneWayTrip: { title: 'Trip Details', showBack: true, showShare: true },
-    AirportTransfer: { title: 'Trip Details', showBack: true, showShare: true },
-    LocalTrip: { title: 'Trip Details', showBack: true, showShare: true },
+    OneWayTrip: { title: 'Trip Details', showBack: true, showShare: false },
+    AirportTransfer: { title: 'Trip Details', showBack: true, showShare: false },
+    LocalTrip: { title: 'Trip Details', showBack: true, showShare: false },
   };
 
   const { title, showBack, showShare } = config[screen];
@@ -39,7 +39,7 @@ export default function HeaderSection({ screen, countries, time, subtitle = '', 
       <View style={styles.headerContainer}>
         {showBack ? (
           <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-            <Feather name="arrow-left-circle" size={scaleFont(30)} color="#ffffff" />
+            <Ionicons name="arrow-back-outline" size={scaleFont(30)} color="black" />
           </TouchableOpacity>
         ) : <View style={{ width: scaleFont(30) }} />}
 
@@ -89,7 +89,8 @@ const styles = StyleSheet.create({
     paddingBottom: scaleHeight(10),
   },
   backButton: {
-    marginRight: scaleWidth(12),
+    marginRight: scaleWidth(10),
+    marginTop:scaleWidth(-70)
   },
   shareButton: {
     marginLeft: scaleWidth(12),

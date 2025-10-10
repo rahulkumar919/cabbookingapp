@@ -27,7 +27,7 @@ export default function RoundTripMain() {
           onPress={() => setActiveTab('TollState')}
         >
           <Text style={[styles.tabText, activeTab === 'TollState' && styles.activeTabText]}>
-            Toll State
+            Toll,State Tax
           </Text>
         </TouchableOpacity>
       </View>

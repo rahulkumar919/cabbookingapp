@@ -1,6 +1,6 @@
 // CarCard.tsx
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Modal } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Modal, Image } from 'react-native';
 import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 
@@ -11,6 +11,7 @@ interface Car {
   name?: string;
   priceCurrent?: string;
   priceOld?: string;
+    image?: string; 
 }
 
 interface CarCardProps {
@@ -36,9 +37,18 @@ export default function CarCard({ car, onConfirm }: CarCardProps) {
           </View>
 
           {/* Car Icons (placeholder JSX) */}
-          <View style={styles.iconContainer}>
-            <Text style={{ color: '#000000', fontSize: 40 }}>🚗</Text>
-          </View>
+        {/* Car Icons (placeholder or actual image) */}
+<View style={styles.iconContainer}>
+  {car.image ? (
+    <Image
+      source={{ uri: car.image }}
+      style={{ width: 60, height: 60, resizeMode: 'contain' }}
+    />
+  ) : (
+    <Text style={{ color: '#000000', fontSize: 40 }}>🚗</Text>
+  )}
+</View>
+
         </View>
 
         {/* Car Info */}
@@ -121,11 +131,12 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(16),
   },
   card2: {
+    flex: 1,
+    alignSelf: 'flex-start',
     borderRadius: 12,
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(12),
     marginBottom: scaleHeight(16),
-    
   },
   discountBadge: {
     backgroundColor: customColors.main,
@@ -225,7 +236,7 @@ const styles = StyleSheet.create({
   },
   confirmButton: {
     flex: 1,
-    backgroundColor: 'yellow',
+    backgroundColor:customColors.main,
     paddingVertical: scaleHeight(12),
     borderRadius: 30,
     alignItems: 'center',
