@@ -6,7 +6,8 @@ import SignupScreen from '@/features/Auth/Signup/screen/Signup';
 import HomeScreen from '@/features/Home/Maintab/screen/HomeScreen';
 import ProfileScreen from '@/features/ProfileScreen/screen/ProfileScreen';
 import AirportTransferTripScreen from '@/features/TripDetails/screen/AirportTransferTrip';
-import LocalTripScreen from '@/features/TripDetails/screen/LocalTripDetail';
+import LocalRentalTripScreen from '@/features/TripDetails/screen/LocalTripDetail';
+
 import OneWayTripScreen from '@/features/TripDetails/screen/OneWayTrip';
 import RoundTripScreen from '@/features/TripDetails/screen/RoundTripDetail';
 
@@ -58,7 +59,7 @@ export default function AppNavigator() {
 />
 <Stack.Screen 
   name="LocalRentalTrip" 
-  component={LocalTripScreen} 
+  component={LocalRentalTripScreen} 
   options={{ headerShown: false }} 
 />
 <Stack.Screen 
