@@ -1,21 +1,68 @@
 import { ThemedText } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
-import { Feather } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
-
-import { MaterialCommunityIcons } from '@expo/vector-icons';
-
+import { Image, Modal, StyleSheet, TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
+import profileimage from "@/assets/images/profileimageupload.png";
+import { AntDesign, MaterialCommunityIcons } from '@expo/vector-icons';
 
 export default function ProfileImageSection() {
   const [modalVisible, setModalVisible] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  // 📸 Take photo from camera
+  const handleTakePhoto = async () => {
+    const permission = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permission.granted) {
+      alert('Camera permission is required!');
+      return;
+    }
+
+    const result = await ImagePicker.launchCameraAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 1,
+    });
+
+    if (!result.canceled) {
+      setSelectedImage(result.assets[0].uri);
+    }
+    setModalVisible(false);
+  };
+
+  // 🖼️ Select photo from gallery
+  const handleSelectFromLibrary = async () => {
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permission.granted) {
+      alert('Gallery permission is required!');
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 1,
+    });
+
+    if (!result.canceled) {
+      setSelectedImage(result.assets[0].uri);
+    }
+    setModalVisible(false);
+  };
 
   return (
     <View style={styles.profileImageContainer}>
       {/* Profile Icon */}
       <View style={styles.profileIconWrapper}>
-        <Feather name="user" size={scaleFont(80)} color="#333333" />
+        <Image
+          source={selectedImage ? { uri: selectedImage } : profileimage}
+          style={styles.image}
+          resizeMode="cover"
+        />
       </View>
+
       {/* Pencil Icon */}
       <TouchableOpacity
         style={styles.pencilButton}
@@ -26,40 +73,31 @@ export default function ProfileImageSection() {
 
       {/* Upload Modal */}
       <Modal
-        animationType="slide"
-        transparent={true}
+        animationType="fade"
+        transparent
         visible={modalVisible}
         onRequestClose={() => setModalVisible(false)}
       >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalContainer}>
-            <ThemedText style={styles.modalTitle}>Select file to upload</ThemedText>
-            <TouchableOpacity
-              style={styles.modalOption}
-              onPress={() => {
-                // Handle take photo
-                setModalVisible(false);
-              }}
-            >
-              <ThemedText style={styles.modalOptionText}>Take Photo</ThemedText>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.modalOption}
-              onPress={() => {
-                // Handle select photo from library
-                setModalVisible(false);
-              }}
-            >
-              <ThemedText style={styles.modalOptionText}>Select Photo from Library</ThemedText>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.modalCancel}
-              onPress={() => setModalVisible(false)}
-            >
-              <ThemedText style={styles.modalCancelText}>Cancel</ThemedText>
-            </TouchableOpacity>
+        <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
+          <View style={styles.modalOverlay}>
+            <TouchableWithoutFeedback>
+              <View style={styles.modalContainer}>
+                <ThemedText style={styles.modalTitle}>Select file to upload</ThemedText>
+
+                <TouchableOpacity style={styles.modalOption} onPress={handleTakePhoto}>
+                  <View>
+                    <AntDesign name="camera" size={24} color="#f12a2a" />
+                  </View>
+                  <ThemedText style={styles.modalOptionText}>Take Photo</ThemedText>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.modalOption} onPress={handleSelectFromLibrary}>
+                  <ThemedText style={styles.modalOptionText}>Select Photo from Library</ThemedText>
+                </TouchableOpacity>
+              </View>
+            </TouchableWithoutFeedback>
           </View>
-        </View>
+        </TouchableWithoutFeedback>
       </Modal>
     </View>
   );
@@ -67,19 +105,17 @@ export default function ProfileImageSection() {
 
 const styles = StyleSheet.create({
   profileImageContainer: {
-  
     alignItems: 'center',
-    // marginTop: -scaleHeight(20), // Half of profile icon overlaps header
-    zIndex: 2, // Ensure profile image is above header
+    marginBottom: scaleHeight(10),
+    zIndex: 2,
   },
   profileIconWrapper: {
-      borderWidth: 2,
+    borderWidth: 2,
     borderColor: '#FFFFFF',
-
     width: scaleWidth(100),
     height: scaleWidth(100),
     borderRadius: scaleWidth(60),
-    backgroundColor:'#ffb300',
+    backgroundColor: '#ffb300',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -109,10 +145,12 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: scaleFont(18),
-    fontWeight: '600',
+    fontWeight: '700',
     marginBottom: scaleHeight(20),
   },
   modalOption: {
+    display: 'flex',
+    flexDirection: 'row',
     paddingVertical: scaleHeight(15),
     width: '100%',
     alignItems: 'center',
@@ -121,11 +159,10 @@ const styles = StyleSheet.create({
     fontSize: scaleFont(16),
     color: '#333333',
   },
-  modalCancel: {
-    marginTop: scaleHeight(20),
-  },
-  modalCancelText: {
-    fontSize: scaleFont(16),
-    color: '#FF0000',
+  image: {
+    marginTop: scaleHeight(10),
+    width: scaleWidth(90),
+    height: scaleWidth(90),
+    borderRadius: scaleWidth(45),
   },
 });

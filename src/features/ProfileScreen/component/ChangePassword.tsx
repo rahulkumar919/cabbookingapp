@@ -29,12 +29,12 @@ export default function ChangePasswordButton({
     <ThemedTouchable style={styles.button} onPress={handlePress}>
       <View style={styles.inner}>
         <ThemedText style={styles.text}>{text}</ThemedText>
-        <MaterialIcons
+        {/* <MaterialIcons
           name="exit-to-app"
           size={scaleFont(24)}
           color="#000"
           style={styles.icon}
-        />
+        /> */}
       </View>
     </ThemedTouchable>
   );

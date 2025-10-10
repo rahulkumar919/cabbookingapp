@@ -1,6 +1,6 @@
 import { ThemedText, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
-import React, { useState } from 'react';
+import React from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Icon } from 'react-native-paper';
 
@@ -8,11 +8,11 @@ import { Icon } from 'react-native-paper';
 import LogOutButton from '@/features/Home/Maintab/utils/LogoutButton';
 import ChangePasswordButton from './ChangePassword';
 import ProfileMobileInput from './ProfileMobileInput';
-import { Entypo, Feather, FontAwesome5, MaterialIcons } from '@expo/vector-icons';
+import { Entypo, Feather, FontAwesome5 } from '@expo/vector-icons';
 
 
 export default function FormSection() {
-  const [agreed, setAgreed] = useState(false);
+
 
   return (
     <ThemedView style={styles.container}>
@@ -102,9 +102,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
-    marginTop: -scaleHeight(40),
+    borderTopLeftRadius: 70,
+    borderTopRightRadius: 70,
+    marginTop: -scaleHeight(50),
     shadowColor: '#000',
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
@@ -118,6 +118,7 @@ const styles = StyleSheet.create({
   },
   inputWrapper: {
     marginBottom: scaleHeight(40),
+
   },
   labelRow: {
     flexDirection: 'row',
