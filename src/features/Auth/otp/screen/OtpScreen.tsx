@@ -10,7 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import otppage from '@/assets/images/loginpage.jpeg'
+import otppage from '@/assets/images/Loginperfect.png'
 import { ThemedText, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import LoginButton from '../component/loginbutton';

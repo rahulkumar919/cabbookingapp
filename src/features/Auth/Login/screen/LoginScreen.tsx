@@ -14,7 +14,7 @@ import {
 import MobileNumberInput from '../component/MobileNumberInput';
 import CaptchaInput from '../component/CaptchaInput';
 import StartButton from '../component/StartButton';
-import loginpage from '@/assets/images/loginpage.jpeg';
+import loginpage from '@/assets/images/Loginperfect.png'
 
 
 

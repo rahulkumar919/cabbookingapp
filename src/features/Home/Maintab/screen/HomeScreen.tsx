@@ -1,5 +1,5 @@
 
-import loginpage from '@/assets/images/loginpage.jpeg';
+import loginpage from '@/assets/images/Loginperfect.png';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import { scaleWidth } from '@/shared/theme/scaling.constant';
 import React, { useEffect, useRef, useState } from 'react';
