@@ -1,7 +1,7 @@
 import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { View, Animated, Image, StyleSheet } from 'react-native';
+import { View, Animated,  StyleSheet } from 'react-native';
 import AppNavigator from '@/navigation/AppNavigator';
 
 // Prevent Expo’s default splash from auto-hiding

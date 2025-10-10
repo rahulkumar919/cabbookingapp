@@ -1,7 +1,7 @@
 // BestPrice.tsx
-import React, { useState } from 'react';
+import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import {  scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
 import { cars } from '@/shared/utils/cities.utils';
 

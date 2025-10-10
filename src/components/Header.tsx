@@ -3,7 +3,7 @@ import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.const
 import customColors from '@/shared/theme/style.constant';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import React, { useState } from 'react';
+import React  from 'react';
 import { StyleSheet, TouchableOpacity, View, FlatList, TextInput } from 'react-native';
 
 interface HeaderProps {

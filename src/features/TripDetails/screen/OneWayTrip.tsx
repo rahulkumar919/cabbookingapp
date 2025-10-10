@@ -3,7 +3,7 @@ import { StatusBar, StyleSheet } from 'react-native';
 import { ThemedView } from '@/components/themed';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
-import RoundTripMain from '../component/roundtripdetail/RoundTripMain';
+
 import OneWayTripMain from '../component/onewaytripdetail/OneWayTripMain';
 
 export default function OneWayTripScreen() {

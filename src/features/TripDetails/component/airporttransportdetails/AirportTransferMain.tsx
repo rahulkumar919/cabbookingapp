@@ -3,7 +3,7 @@ import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
-import { cars3, cars4 } from '@/shared/utils/cities.utils';
+import {  cars4 } from '@/shared/utils/cities.utils';
 
 interface Car {
   id: number;
