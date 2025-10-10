@@ -22,7 +22,7 @@ const OneWayForm = () => {
         {/* City selector section */}
         <CitySelector />
 
-              <GetPrices navigateTo=''/>
+              <GetPrices navigateTo='OneWayTrip'/>
       </ThemedView>
 
     </ScrollView>

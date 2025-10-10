@@ -1,0 +1,237 @@
+// CarCard.tsx
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Modal } from 'react-native';
+import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
+
+interface Car {
+  id?: number;
+  discount?: string;
+  type?: string;
+  name?: string;
+  priceCurrent?: string;
+  priceOld?: string;
+}
+
+interface CarCardProps {
+  car: Car;
+  onConfirm?: () => void;
+}
+
+export default function CarCard({ car, onConfirm }: CarCardProps) {
+  const [modalVisible, setModalVisible] = useState(false);
+
+  return (
+    <>
+      {/* Card */}
+      <TouchableOpacity
+        style={styles.container}
+        onPress={() => setModalVisible(true)}
+      >
+        <View style={styles.card}>
+          <View style={styles.discountBadge}>
+            <Text style={styles.discountText}>
+              {car.discount || '10% Discount'}
+            </Text>
+          </View>
+
+          {/* Car Icons (placeholder JSX) */}
+          <View style={styles.iconContainer}>
+            <Text style={{ color: '#000000', fontSize: 40 }}>🚗</Text>
+          </View>
+        </View>
+
+        {/* Car Info */}
+        <View style={styles.card2}>
+          <Text style={styles.carType}>
+            {car.type || 'HATCHBACK (AC) (4+1 seater)'}
+          </Text>
+          <Text style={styles.carName}>
+            {car.name || 'Swift / WagonR'}
+          </Text>
+
+          {/* Pricing */}
+          <View style={styles.priceContainer}>
+            <Text style={styles.priceCurrent}>
+              {car.priceCurrent || '$57,749.51'}
+            </Text>
+            <Text style={styles.priceOld}>
+              {car.priceOld || '$64,166'}
+            </Text>
+          </View>
+        </View>
+      </TouchableOpacity>
+
+      {/* Modal */}
+      <Modal
+        transparent
+        visible={modalVisible}
+        animationType="slide"
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            {/* Modal Header */}
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>
+                Please Confirm Date and Time
+              </Text>
+              <TouchableOpacity onPress={() => setModalVisible(false)}>
+                <Text style={styles.closeButton}>✕</Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Time */}
+            <Text style={styles.modalTime}>Oct 11, 2025 06:00</Text>
+
+            {/* Action Buttons */}
+            <View style={styles.modalButtons}>
+              <TouchableOpacity style={styles.modifyButton} onPress={() => {}}>
+                <Text style={styles.modifyText}>Modify</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.confirmButton}
+                onPress={() => {
+                  setModalVisible(false);
+                  onConfirm && onConfirm();
+                }}
+              >
+                <Text style={styles.confirmText}>Confirm</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderBottomWidth: scaleHeight(0.4),
+    marginBottom: scaleHeight(20),
+  },
+  card: {
+    backgroundColor: customColors.white,
+    borderRadius: scaleWidth(12),
+    borderWidth: scaleWidth(1),
+    borderColor: customColors.main,
+    marginBottom: scaleHeight(16),
+  },
+  card2: {
+    borderRadius: 12,
+    paddingVertical: scaleHeight(12),
+    paddingHorizontal: scaleWidth(12),
+    marginBottom: scaleHeight(16),
+    
+  },
+  discountBadge: {
+    backgroundColor: customColors.main,
+    alignSelf: 'flex-start',
+    paddingHorizontal: scaleWidth(11),
+    paddingVertical: scaleHeight(6),
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
+  },
+  discountText: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: 'black',
+  },
+  iconContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: scaleHeight(8),
+  },
+  carType: {
+    fontSize: 16,
+    color: '#000000',
+    textAlign: 'left',
+    flexWrap: 'wrap',
+  },
+  carName: {
+    fontSize: 18,
+    color: 'gray',
+    textAlign: 'left',
+    flexWrap: 'wrap',
+    marginBottom: scaleHeight(8),
+  },
+  priceContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    gap: scaleWidth(10),
+  },
+  priceCurrent: {
+    color: 'black',
+    fontWeight: 'bold',
+    fontSize: 20,
+  },
+  priceOld: {
+    color: customColors.main,
+    textDecorationLine: 'line-through',
+    fontSize: 20,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: scaleWidth(20),
+  },
+  modalContent: {
+    width: '100%',
+    backgroundColor: 'white',
+    borderRadius: 20,
+    padding: scaleWidth(20),
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: scaleHeight(12),
+  },
+  modalTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  closeButton: {
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+  modalTime: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: scaleHeight(20),
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: scaleWidth(12),
+  },
+  modifyButton: {
+    flex: 1,
+    backgroundColor: 'black',
+    paddingVertical: scaleHeight(12),
+    borderRadius: 30,
+    alignItems: 'center',
+  },
+  modifyText: {
+    color: 'white',
+    fontWeight: 'bold',
+  },
+  confirmButton: {
+    flex: 1,
+    backgroundColor: 'yellow',
+    paddingVertical: scaleHeight(12),
+    borderRadius: 30,
+    alignItems: 'center',
+  },
+  confirmText: {
+    color: 'black',
+    fontWeight: 'bold',
+  },
+});

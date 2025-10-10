@@ -61,7 +61,7 @@ export default function AirportTransferForm() {
         </View>
       )}
 
-      <GetPrices navigateTo=''/>
+      <GetPrices navigateTo='AirportTransferTrip'/>
     </ScrollView>
   );
 }

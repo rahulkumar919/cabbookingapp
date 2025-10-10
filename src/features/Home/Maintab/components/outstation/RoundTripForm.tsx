@@ -2,10 +2,10 @@ import { ThemedView } from '@/components/themed';
 import { scaleHeight } from '@/shared/theme/scaling.constant';
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import CitySelector from '../components/outstation/CitySelector';
-import GetPrices from './GetPrices';
-import PickupDateTime from './Pickupdatetime';
-import ReturnDate from './Returndate';
+import GetPrices from '../../utils/GetPrices';
+import PickupDateTime from '../../utils/Pickupdatetime';
+import ReturnDate from '../../utils/Returndate';
+import CitySelector from './CitySelector';
 
 const RoundTripForm = () => {
   return (
@@ -20,7 +20,7 @@ const RoundTripForm = () => {
 
         {/* City selector section */}
         <CitySelector />
-        <GetPrices navigateTo=''/>
+        <GetPrices navigateTo='RoundTrip'/>
       </ThemedView>
     </ScrollView>
   );

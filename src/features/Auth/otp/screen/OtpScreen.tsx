@@ -4,6 +4,7 @@ import React from 'react';
 import {
   ImageBackground,
   ScrollView,
+  StatusBar,
   StyleSheet,
   TextInput,
   TouchableOpacity,
@@ -13,12 +14,19 @@ import otppage from '@/assets/images/loginpage.jpeg'
 import { ThemedText, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import LoginButton from '../component/loginbutton';
+import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 
 
 export default function OtpScreen() {
   const navigation = useNavigation();
 
   return (
+     <SafeAreaWrapper style={{ flex: 1 }}>
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="dark-content"
+      />
     <ImageBackground
       source={otppage}
       style={styles.background}
@@ -54,6 +62,7 @@ export default function OtpScreen() {
         </ScrollView>
       </ThemedView>
     </ImageBackground>
+      </SafeAreaWrapper>
   );
 }
 

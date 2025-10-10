@@ -48,7 +48,7 @@ export default function LocalRentalForm() {
           onSelect={setSelected}
         />
       </View>
-      <GetPrices navigateTo=''/>
+      <GetPrices navigateTo='LocalRentalTrip'/>
     </ScrollView>
   );
 }
