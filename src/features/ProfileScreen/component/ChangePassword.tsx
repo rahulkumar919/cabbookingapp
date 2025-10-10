@@ -1,6 +1,6 @@
 import { ThemedText, ThemedTouchable } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
-import { MaterialIcons } from '@expo/vector-icons';
+
 import { useNavigation } from '@react-navigation/native';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
