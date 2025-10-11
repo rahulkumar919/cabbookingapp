@@ -33,7 +33,7 @@ export default function TripPriceCard({ oldPrice, newPrice, carImage }: TripPric
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: 'red',
+    // backgroundColor: 'red',
     borderRadius: scaleWidth(12),
     alignItems: 'center',
     paddingTop: scaleHeight(20),

@@ -3,21 +3,22 @@ import {
   StyleSheet,
   TouchableOpacity,
   View,
-  FlatList,
+
   TextInput,
   ImageBackground,
 } from 'react-native';
 import { ThemedText } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
-import customColors from '@/shared/theme/style.constant';
+
 import { Feather, Ionicons, FontAwesome5 } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import LoginImage from '@/assets/images/Loginperfect.png';
+import customColors from '@/shared/theme/style.constant';
 
 interface HeaderProps {
   screen: 'RoundTrip' | 'OneWayTrip' | 'AirportTransfer' | 'LocalTrip' | 'RoundTripBuyScreen';
-  countries: string[];
-  time: string;
+  cars: string;
+
   subtitle?: string;
   onSubtitleChange?: (text: string) => void;
 }
@@ -26,15 +27,14 @@ interface HeaderConfig {
   title: string;
   showBack: boolean;
   showShare: boolean;
-  showCountries: boolean;
+  showCars: boolean;
   showBackground: boolean;
   showCarIcon: boolean;
 }
 
 export default function BuyHeaderSection({
   screen,
-  countries,
-  time,
+  cars,
   subtitle = '',
   onSubtitleChange,
 }: HeaderProps) {
@@ -46,15 +46,15 @@ export default function BuyHeaderSection({
       title: 'Trip Details',
       showBack: true,
       showShare: false,
-      showCountries: true,
+      showCars: true,
       showBackground: true,
       showCarIcon: true,
     },
     RoundTripBuyScreen: {
-      title: 'RoundTripBuyScreen',
+      title: 'Round Trip Buy Screen Buy Screen',
       showBack: true,
       showShare: true,
-      showCountries: false,
+      showCars: true,
       showBackground: false,
       showCarIcon: false,
     },
@@ -62,7 +62,7 @@ export default function BuyHeaderSection({
       title: 'Trip Details',
       showBack: true,
       showShare: false,
-      showCountries: true,
+      showCars: true,
       showBackground: true,
       showCarIcon: true,
     },
@@ -70,7 +70,7 @@ export default function BuyHeaderSection({
       title: 'Trip Details',
       showBack: true,
       showShare: false,
-      showCountries: false,
+         showCars: false,
       showBackground: true,
       showCarIcon: true,
     },
@@ -78,13 +78,13 @@ export default function BuyHeaderSection({
       title: 'Trip Details',
       showBack: true,
       showShare: false,
-      showCountries: false,
+    showCars: false,
       showBackground: true,
       showCarIcon: true,
     },
   };
 
-  const { title, showBack, showShare, showCountries, showBackground, showCarIcon } = config[screen];
+  const { title, showBack, showShare, showCars, showBackground, showCarIcon } = config[screen];
 
   const HeaderContent = () => (
     <View style={styles.contentContainer}>
@@ -135,16 +135,16 @@ export default function BuyHeaderSection({
       )}
 
       {/* ✅ Conditional Countries List */}
-      {showCountries && (
+      {showCars && (
         <View style={styles.listContainer}>
-          <FlatList
+          {/* <FlatList
             data={countries}
             keyExtractor={(item, index) => item + index}
             renderItem={({ item }) => (
               <ThemedText style={styles.countryText}>{item}</ThemedText>
             )}
-          />
-          <ThemedText style={styles.timeText}>{time}</ThemedText>
+          /> */}
+          <ThemedText style={styles.timeText}>{cars}</ThemedText>
         </View>
       )}
     </View>
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(10),
   },
   listContainer: {
-    marginTop: scaleHeight(10),
+
     paddingHorizontal: scaleWidth(20),
   },
   countryText: {
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   timeText: {
     textAlign: 'center',
     fontSize: scaleFont(16),
-    color: '#000000',
-    marginTop: scaleHeight(10),
+    color:customColors.gray500,
+    marginTop: scaleHeight(-10),
   },
 });
