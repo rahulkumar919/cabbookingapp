@@ -57,7 +57,7 @@ export default function TermsAndDiscountSection({
             <Feather
               name={selectedOption === 'rewards' ? 'disc' : 'circle'}
               size={scaleFont(20)}
-              color="#FFD700"
+              color='#ffb300'
             />
             <Text style={styles.optionText}>Rewards Discount - ₹200</Text>
           </TouchableOpacity>
@@ -73,7 +73,7 @@ export default function TermsAndDiscountSection({
             <Feather
               name={selectedOption === 'coupon' ? 'disc' : 'circle'}
               size={scaleFont(20)}
-              color="#FFD700"
+              color='#ffb300'
             />
             <Text style={styles.optionText}>Apply Coupon</Text>
           </TouchableOpacity>
@@ -81,8 +81,8 @@ export default function TermsAndDiscountSection({
           {showCouponInput && (
             <View style={styles.couponRow}>
               <TextInput
-                placeholder="Enter coupon code"
-                placeholderTextColor="#aaa"
+                placeholder=""
+                placeholderTextColor=''
                 value={coupon}
                 onChangeText={setCoupon}
                 style={styles.couponInput}
@@ -108,11 +108,11 @@ export default function TermsAndDiscountSection({
       {showBillingInfo && (
         <View style={styles.billingContainer}>
           <Text style={styles.label}>Billing Name (if any)</Text>
-          <TextInput style={styles.input} placeholder="Enter Billing Name" />
+          <TextInput style={styles.input} placeholder="" />
           <Text style={[styles.label, { marginTop: scaleHeight(10) }]}>
             GST (if any)
           </Text>
-          <TextInput style={styles.input} placeholder="Enter GST Number" />
+          <TextInput style={styles.input} placeholder="" />
           <Text style={styles.note}>* GST cannot be modified later</Text>
         </View>
       )}
@@ -131,7 +131,7 @@ export default function TermsAndDiscountSection({
           >
             <View style={styles.checkbox}>
               {addOns.includes(item) && (
-                <Feather name="check" size={scaleFont(16)} color="#FFD700" />
+                <Feather name="check" size={scaleFont(16)} color="#ffb300" />
               )}
             </View>
             <Text style={styles.checkboxText}>{item}</Text>
@@ -211,25 +211,30 @@ const styles = StyleSheet.create({
     fontSize: scaleFont(15),
   },
   couponRow: {
+    borderWidth:scaleWidth(2),
+    borderColor:customColors.main,
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: scaleHeight(8),
+    borderRadius:scaleWidth(30)
   },
   couponInput: {
     flex: 1,
-    borderWidth: 1,
-    borderColor: '#ccc',
+
+
     borderRadius: 6,
     paddingHorizontal: scaleWidth(10),
     paddingVertical: scaleHeight(6),
     color: '#000',
   },
   applyButton: {
-    backgroundColor: '#FFD700',
-    paddingVertical: scaleHeight(6),
-    paddingHorizontal: scaleWidth(16),
-    borderRadius: 6,
+    backgroundColor: customColors.main,
+    paddingVertical: scaleHeight(10),
+    paddingHorizontal: scaleWidth(36),
+    margin:scaleHeight(4),
+    borderRadius:  scaleWidth(30),
     marginLeft: scaleWidth(10),
+    
   },
   applyText: {
     color: '#000',
@@ -263,7 +268,7 @@ const styles = StyleSheet.create({
   checkboxRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: scaleWidth(10),
+    gap: scaleWidth(30),
   },
   checkbox: {
     width: scaleWidth(20),

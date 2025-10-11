@@ -3,7 +3,7 @@ import { ImageBackground, StatusBar, StyleSheet, ScrollView, View } from 'react-
 import { ThemedView } from '@/components/themed';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 
-import loginpage from '@/assets/images/icon.png';
+import loginpage from '@/assets/images/Loginperfect.png';
 import BuyHeaderSection from '@/components/BuyHeader';
 import TripPriceCard from '../component/TripPriceCard';
 import FrequentRiderPlanCard from '../component/FrequentRiderCard';
@@ -31,10 +31,10 @@ export default function RoundTripBuyScreen() {
           {/* Scrollable Content */}
           <ScrollView
             style={styles.scrollContainer}
-            contentContainerStyle={{ paddingBottom: 40 }}
+            contentContainerStyle={{ }}
             showsVerticalScrollIndicator={false}
           >
-            <View style={{ marginTop: 180 }}>
+            <View style={{ marginTop: 120 }}>
               <TripPriceCard oldPrice="$99,244" newPrice="$89,230" />
 
               <FrequentRiderPlanCard
