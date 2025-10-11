@@ -3,7 +3,8 @@ import { StatusBar, StyleSheet, View } from 'react-native';
 import { ThemedView } from '@/components/themed';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
-import LocalRentalMain from '../component/localrentaldetail/LocalRentalMain';
+
+import AirportTransferMain from '../component/airporttransportdetails/AirportTransferMain';
 
 export default function AirportTransferTripScreen() {
   return (
@@ -24,7 +25,7 @@ export default function AirportTransferTripScreen() {
 
         {/* Wrap the car list inside a container for spacing */}
         <View style={styles.listWrapper}>
-          <LocalRentalMain />
+  <AirportTransferMain/>
         </View>
       </ThemedView>
     </SafeAreaWrapper>

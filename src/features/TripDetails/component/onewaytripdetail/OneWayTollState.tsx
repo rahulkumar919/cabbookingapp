@@ -32,14 +32,16 @@ export default function OneWayTollState() {
     >
 
       {cars2.map((car) => (
-        <CarCard
-          key={car.id}
-          car={car}
-          onConfirm={() => handleConfirm(car)}
-        />
+            <CarCard
+                           car={car}
+                           navigationTargetConfirm="OneWayBuyTripScreen"  // navigate on Confirm
+                                   navigationTargetModify="Home"       
+                             onConfirm={() => handleConfirm(car)}
+                         />
+              ))}
         
         
-      ))}
+
 
     </ScrollView>
   );

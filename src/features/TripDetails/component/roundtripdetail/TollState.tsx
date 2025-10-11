@@ -31,11 +31,12 @@ export default function TollState() {
       showsVerticalScrollIndicator={false}
     >
       {cars.map((car) => (
-        <CarCard
-          key={car.id}
-          car={car}
-          onConfirm={() => handleConfirm(car)}
-        />
+          <CarCard
+                            car={car}
+                            navigationTargetConfirm="RoundTripBuyScreen"  // navigate on Confirm
+                                    navigationTargetModify="Home"       
+                              onConfirm={() => handleConfirm(car)}
+                          />
       ))}
     </ScrollView>
   );

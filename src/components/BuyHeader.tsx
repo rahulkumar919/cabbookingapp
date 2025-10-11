@@ -14,9 +14,10 @@ import { Feather, Ionicons, FontAwesome5 } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import LoginImage from '@/assets/images/Loginperfect.png';
 import customColors from '@/shared/theme/style.constant';
+import LocalTripBuyScreen from '@/features/BuyDetails.tsx/screens/LocalTripBuyScreen';
 
 interface HeaderProps {
-  screen: 'RoundTrip' | 'OneWayTrip' | 'AirportTransfer' | 'LocalTrip' | 'RoundTripBuyScreen';
+  screen: 'RoundTrip' | 'OneWayTrip' | 'AirportTransfer' | 'LocalTrip' | 'RoundTripBuyScreen'| 'OneWayBuyTripScreen'|'LocalTripBuyScreen'|'AirportTransferBuyScreen';
   cars: string;
 
   subtitle?: string;
@@ -52,6 +53,30 @@ export default function BuyHeaderSection({
     },
     RoundTripBuyScreen: {
       title: 'Round Trip Buy Screen Buy Screen',
+      showBack: true,
+      showShare: true,
+      showCars: true,
+      showBackground: false,
+      showCarIcon: false,
+    },
+     LocalTripBuyScreen: {
+      title: 'LocalTripBuyScreen',
+      showBack: true,
+      showShare: true,
+      showCars: true,
+      showBackground: false,
+      showCarIcon: false,
+    },
+     OneWayBuyTripScreen: {
+      title: 'OneWayBuyTripScreen',
+      showBack: true,
+      showShare: true,
+      showCars: true,
+      showBackground: false,
+      showCarIcon: false,
+    },
+     AirportTransferBuyScreen: {
+      title: ' AirportTransferBuyScreen',
       showBack: true,
       showShare: true,
       showCars: true,

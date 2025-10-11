@@ -3,7 +3,12 @@
 import LoginScreen from '@/features/Auth/Login/screen/LoginScreen';
 import OtpScreen from '@/features/Auth/otp/screen/OtpScreen';
 import SignupScreen from '@/features/Auth/Signup/screen/Signup';
-import RoundTripBuyScreen from '@/features/BuyDetails.tsx/screens/RoundtripbuyScreen';
+import AirportTransferBuyScreen from '@/features/BuyDetails.tsx/screens/AirportTransferBuyScreen';
+import LocalTripBuyScreen from '@/features/BuyDetails.tsx/screens/LocalTripBuyScreen';
+import OneWayBuyTripScreen from '@/features/BuyDetails.tsx/screens/OneWayBuyTripScreen';
+import RoundTripBuyScreen from '@/features/BuyDetails.tsx/screens/RoundTripBuyScreen';
+
+
 import HomeScreen from '@/features/Home/Maintab/screen/HomeScreen';
 import ProfileScreen from '@/features/ProfileScreen/screen/ProfileScreen';
 import AirportTransferTripScreen from '@/features/TripDetails/screen/AirportTransferTrip';
@@ -22,7 +27,7 @@ const Stack = createStackNavigator();
 export default function AppNavigator() {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="RoundTripBuyScreen">
+      <Stack.Navigator initialRouteName="Home">
         <Stack.Screen 
   name="Login" 
   component={LoginScreen} 
@@ -72,6 +77,21 @@ export default function AppNavigator() {
 <Stack.Screen 
   name="RoundTripBuyScreen" 
   component={RoundTripBuyScreen} 
+  options={{ headerShown: false }} 
+/>
+<Stack.Screen 
+  name="OneWayBuyTripScreen" 
+  component={OneWayBuyTripScreen} 
+  options={{ headerShown: false }} 
+/>
+<Stack.Screen 
+  name="AirportTransferBuyScreen" 
+  component={AirportTransferBuyScreen} 
+  options={{ headerShown: false }} 
+/>
+<Stack.Screen 
+  name="LocalTripBuyScreen" 
+  component={LocalTripBuyScreen} 
   options={{ headerShown: false }} 
 />
       </Stack.Navigator>

@@ -3,7 +3,7 @@ import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
-import {  cars4 } from '@/shared/utils/cities.utils';
+import { cars4 } from '@/shared/utils/cities.utils';
 
 interface Car {
   id: number;
@@ -28,7 +28,12 @@ export default function AirportTransferMain() {
         <View style={styles.listContainer}>
           {cars4.map((car) => (
             <View key={car.id} style={styles.cardWrapper}>
-              <CarCard car={car} onConfirm={() => handleConfirm(car)} />
+              <CarCard
+                car={car}
+                navigationTargetConfirm="AirportTransferBuyScreen" // navigate on Confirm
+                navigationTargetModify="Home"
+    onConfirm={() => handleConfirm(car)}
+              />
             </View>
           ))}
         </View>

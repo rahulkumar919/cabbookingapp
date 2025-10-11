@@ -1,8 +1,15 @@
-// CarCard.tsx
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Modal, Image } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Modal,
+  Image,
+} from 'react-native';
 import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
+import { useNavigation } from '@react-navigation/native';
 
 interface Car {
   id?: number;
@@ -11,16 +18,39 @@ interface Car {
   name?: string;
   priceCurrent?: string;
   priceOld?: string;
-    image?: string; 
+  image?: string;
 }
 
 interface CarCardProps {
   car: Car;
   onConfirm?: () => void;
+  navigationTargetConfirm?: string; // screen to navigate on confirm
+  navigationTargetModify?: string; // screen to navigate on modify
 }
 
-export default function CarCard({ car, onConfirm }: CarCardProps) {
+export default function CarCard({
+  car,
+  onConfirm,
+  navigationTargetConfirm,
+  navigationTargetModify,
+}: CarCardProps) {
   const [modalVisible, setModalVisible] = useState(false);
+  const navigation = useNavigation<any>();
+
+  const handleConfirm = () => {
+    setModalVisible(false);
+    if (navigationTargetConfirm) {
+      navigation.navigate(navigationTargetConfirm, { car });
+    }
+    onConfirm && onConfirm();
+  };
+
+  const handleModify = () => {
+    setModalVisible(false);
+    if (navigationTargetModify) {
+      navigation.navigate(navigationTargetModify, { car });
+    }
+  };
 
   return (
     <>
@@ -29,45 +59,34 @@ export default function CarCard({ car, onConfirm }: CarCardProps) {
         style={styles.container}
         onPress={() => setModalVisible(true)}
       >
+        {/* Card content (discount, car icon, info, pricing) */}
         <View style={styles.card}>
           <View style={styles.discountBadge}>
             <Text style={styles.discountText}>
               {car.discount || '10% Discount'}
             </Text>
           </View>
-
-          {/* Car Icons (placeholder JSX) */}
-        {/* Car Icons (placeholder or actual image) */}
-<View style={styles.iconContainer}>
-  {car.image ? (
-    <Image
-      source={{ uri: car.image }}
-      style={{ width: 60, height: 60, resizeMode: 'contain' }}
-    />
-  ) : (
-    <Text style={{ color: '#000000', fontSize: 40 }}>🚗</Text>
-  )}
-</View>
-
+          <View style={styles.iconContainer}>
+            {car.image ? (
+              <Image
+                source={{ uri: car.image }}
+                style={{ width: 60, height: 60, resizeMode: 'contain' }}
+              />
+            ) : (
+              <Text style={{ color: '#000000', fontSize: 40 }}>🚗</Text>
+            )}
+          </View>
         </View>
-
-        {/* Car Info */}
         <View style={styles.card2}>
           <Text style={styles.carType}>
             {car.type || 'HATCHBACK (AC) (4+1 seater)'}
           </Text>
-          <Text style={styles.carName}>
-            {car.name || 'Swift / WagonR'}
-          </Text>
-
-          {/* Pricing */}
+          <Text style={styles.carName}>{car.name || 'Swift / WagonR'}</Text>
           <View style={styles.priceContainer}>
             <Text style={styles.priceCurrent}>
               {car.priceCurrent || '$57,749.51'}
             </Text>
-            <Text style={styles.priceOld}>
-              {car.priceOld || '$64,166'}
-            </Text>
+            <Text style={styles.priceOld}>{car.priceOld || '$64,166'}</Text>
           </View>
         </View>
       </TouchableOpacity>
@@ -81,7 +100,6 @@ export default function CarCard({ car, onConfirm }: CarCardProps) {
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
-            {/* Modal Header */}
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>
                 Please Confirm Date and Time
@@ -91,20 +109,18 @@ export default function CarCard({ car, onConfirm }: CarCardProps) {
               </TouchableOpacity>
             </View>
 
-            {/* Time */}
             <Text style={styles.modalTime}>Oct 11, 2025 06:00</Text>
 
-            {/* Action Buttons */}
             <View style={styles.modalButtons}>
-              <TouchableOpacity style={styles.modifyButton} onPress={() => {}}>
+              <TouchableOpacity
+                style={styles.modifyButton}
+                onPress={handleModify}
+              >
                 <Text style={styles.modifyText}>Modify</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={styles.confirmButton}
-                onPress={() => {
-                  setModalVisible(false);
-                  onConfirm && onConfirm();
-                }}
+                onPress={handleConfirm}
               >
                 <Text style={styles.confirmText}>Confirm</Text>
               </TouchableOpacity>
@@ -116,6 +132,7 @@ export default function CarCard({ car, onConfirm }: CarCardProps) {
   );
 }
 
+// Keep your existing styles unchanged
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
@@ -146,11 +163,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
   },
-  discountText: {
-    fontSize: 12,
-    fontWeight: 'bold',
-    color: 'black',
-  },
+  discountText: { fontSize: 12, fontWeight: 'bold', color: 'black' },
   iconContainer: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -175,11 +188,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: scaleWidth(10),
   },
-  priceCurrent: {
-    color: 'black',
-    fontWeight: 'bold',
-    fontSize: 20,
-  },
+  priceCurrent: { color: 'black', fontWeight: 'bold', fontSize: 20 },
   priceOld: {
     color: customColors.main,
     textDecorationLine: 'line-through',
@@ -204,14 +213,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: scaleHeight(12),
   },
-  modalTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  closeButton: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
+  modalTitle: { fontSize: 16, fontWeight: 'bold' },
+  closeButton: { fontSize: 20, fontWeight: 'bold' },
   modalTime: {
     fontSize: 18,
     fontWeight: 'bold',
@@ -230,19 +233,13 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     alignItems: 'center',
   },
-  modifyText: {
-    color: 'white',
-    fontWeight: 'bold',
-  },
+  modifyText: { color: 'white', fontWeight: 'bold' },
   confirmButton: {
     flex: 1,
-    backgroundColor:customColors.main,
+    backgroundColor: customColors.main,
     paddingVertical: scaleHeight(12),
     borderRadius: 30,
     alignItems: 'center',
   },
-  confirmText: {
-    color: 'black',
-    fontWeight: 'bold',
-  },
+  confirmText: { color: 'black', fontWeight: 'bold' },
 });

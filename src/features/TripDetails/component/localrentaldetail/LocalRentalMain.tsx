@@ -28,7 +28,12 @@ export default function LocalRentalMain() {
         <View style={styles.listContainer}>
           {cars3.map((car) => (
             <View key={car.id} style={styles.cardWrapper}>
-              <CarCard car={car} onConfirm={() => handleConfirm(car)} />
+              <CarCard
+                car={car}
+                navigationTargetConfirm="LocalTripBuyScreen" // navigate on Confirm
+                navigationTargetModify="Home"
+         onConfirm={() => handleConfirm(car)}
+              />
             </View>
           ))}
         </View>
