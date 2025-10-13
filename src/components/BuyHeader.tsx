@@ -9,12 +9,10 @@ import {
 } from 'react-native';
 import { ThemedText } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
-
 import { Feather, Ionicons, FontAwesome5 } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import LoginImage from '@/assets/images/Loginperfect.png';
 import customColors from '@/shared/theme/style.constant';
-import LocalTripBuyScreen from '@/features/BuyDetails.tsx/screens/LocalTripBuyScreen';
+
 
 interface HeaderProps {
   screen: 'RoundTrip' | 'OneWayTrip' | 'AirportTransfer' | 'LocalTrip' | 'RoundTripBuyScreen'| 'OneWayBuyTripScreen'|'LocalTripBuyScreen'|'AirportTransferBuyScreen';
@@ -22,6 +20,7 @@ interface HeaderProps {
 
   subtitle?: string;
   onSubtitleChange?: (text: string) => void;
+   backgroundImage?: any;
 }
 
 interface HeaderConfig {
@@ -38,6 +37,7 @@ export default function BuyHeaderSection({
   cars,
   subtitle = '',
   onSubtitleChange,
+    backgroundImage, 
 }: HeaderProps) {
   const navigation = useNavigation();
 
@@ -56,7 +56,7 @@ export default function BuyHeaderSection({
       showBack: true,
       showShare: true,
       showCars: true,
-      showBackground: false,
+      showBackground: true,
       showCarIcon: false,
     },
      LocalTripBuyScreen: {
@@ -141,11 +141,12 @@ export default function BuyHeaderSection({
         {/* Share Button */}
         {showShare ? (
           <TouchableOpacity style={styles.shareButton}>
-            <Feather
-              name="share-2"
-              size={scaleFont(26)}
-              color={showBackground ? '#fff' : '#000'}
-            />
+   <Feather
+  name="share-2"
+  size={scaleFont(26)}
+  color={backgroundImage ? '#fff' : '#000'} 
+/>
+
           </TouchableOpacity>
         ) : (
           <View style={{ width: scaleWidth(40) }} />
@@ -175,13 +176,14 @@ export default function BuyHeaderSection({
     </View>
   );
 
-  return showBackground ? (
-    <ImageBackground source={LoginImage} style={styles.backgroundImage} resizeMode="cover">
-      <HeaderContent />
-    </ImageBackground>
-  ) : (
+return showBackground && backgroundImage ? (
+  <ImageBackground source={backgroundImage} style={styles.backgroundImage} resizeMode="cover">
     <HeaderContent />
-  );
+  </ImageBackground>
+) : (
+  <HeaderContent />
+);
+
 }
 
 const styles = StyleSheet.create({

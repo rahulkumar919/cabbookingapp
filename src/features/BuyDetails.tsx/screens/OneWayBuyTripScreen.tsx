@@ -3,13 +3,12 @@ import { ImageBackground, StatusBar, StyleSheet, ScrollView, View } from 'react-
 import { ThemedView } from '@/components/themed';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 
-import loginpage from '@/assets/images/Loginperfect.png';
+import loginpage from '@/assets/images/confirmationpage.png';
 import BuyHeaderSection from '@/components/BuyHeader';
 import TripPriceCard from '../component/TripPriceCard';
 import FrequentRiderPlanCard from '../component/FrequentRiderCard';
 import TermsAndDiscountSection from '../component/TermsAndDiscountSection';
 import PaymentSummaryCard from '../component/PaymentSummaryCard';
-import customColors from '@/shared/theme/style.constant';
 
 export default function OneWayBuyTripScreen() {
   return (
@@ -34,7 +33,7 @@ export default function OneWayBuyTripScreen() {
             contentContainerStyle={{ }}
             showsVerticalScrollIndicator={false}
           >
-            <View style={{ marginTop: 120 }}>
+            <View style={{ marginTop: 1 }}>
               <TripPriceCard oldPrice="$99,244" newPrice="$89,230" />
 
               <FrequentRiderPlanCard
@@ -68,12 +67,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   headerFixed: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    zIndex: 10,
-backgroundColor:customColors.white,
+
   },
   scrollContainer: {
     flex: 1,
