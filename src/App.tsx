@@ -7,49 +7,40 @@ import AppNavigator from '@/navigation/AppNavigator';
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
-  const [appIsReady, setAppIsReady] = useState(false);
   const [showAnimatedSplash, setShowAnimatedSplash] = useState(true);
 
-  const scale = useRef(new Animated.Value(0.6)).current;
-  const opacity = useRef(new Animated.Value(0)).current;
+  const scale = useRef(new Animated.Value(0.8)).current; // Start slightly smaller
+  const opacity = useRef(new Animated.Value(0)).current; // Start fully transparent
 
   useEffect(() => {
-    async function prepare() {
-      try {
-        // Simulate initialization (fonts, data, etc.)
-        await new Promise(resolve => setTimeout(resolve, 2000));
-      } catch (e) {
-        console.warn(e);
-      } finally {
-        setAppIsReady(true);
-      }
-    }
-    prepare();
-
-    // Smooth animation: fade in + zoom out
+    // Start animation as soon as app loads
     Animated.sequence([
+      // Fade in and zoom out slowly
       Animated.parallel([
         Animated.timing(scale, {
-          toValue: 1.1,
-          duration: 1800,
-          easing: Easing.out(Easing.exp),
+          toValue: 1.3, // Zoom out to slightly larger
+          duration: 4500, // 4.5 seconds for smooth outward zoom
+          easing: Easing.out(Easing.quad), // Smooth quadratic easing
           useNativeDriver: true,
         }),
         Animated.timing(opacity, {
-          toValue: 1,
-          duration: 1000,
+          toValue: 1, // Fade in fully
+          duration: 1500, // Fade in over 1.5 seconds
+          easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
         }),
       ]),
+      // Brief hold, then fade out
       Animated.timing(opacity, {
-        toValue: 0,
-        duration: 400,
-        delay: 200,
+        toValue: 0, // Fade out
+        duration: 1000, // Fade out over 1 second
+        easing: Easing.in(Easing.ease),
         useNativeDriver: true,
       }),
     ]).start(async () => {
-      setShowAnimatedSplash(false);
+      // When animation ends, hide splash
       await SplashScreen.hideAsync();
+      setShowAnimatedSplash(false);
     });
   }, []);
 
@@ -60,7 +51,10 @@ export default function App() {
           source={require('@/assets/images/logo-bazar.png')}
           style={[
             styles.logo,
-            { transform: [{ scale }], opacity },
+            {
+              opacity,
+              transform: [{ scale }],
+            },
           ]}
           resizeMode="contain"
         />
@@ -68,8 +62,7 @@ export default function App() {
     );
   }
 
-  if (!appIsReady) return null;
-
+  // Once splash completes
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <AppNavigator />

@@ -6,7 +6,8 @@ import SignupScreen from '@/features/Auth/Signup/screen/Signup';
 import AirportTransferBuyScreen from '@/features/BuyDetails.tsx/screens/AirportTransferBuyScreen';
 import LocalTripBuyScreen from '@/features/BuyDetails.tsx/screens/LocalTripBuyScreen';
 import OneWayBuyTripScreen from '@/features/BuyDetails.tsx/screens/OneWayBuyTripScreen';
-import RoundTripBuyScreen from '@/features/BuyDetails.tsx/screens/RoundTripBuyScreen';
+import RoundTripBuyScreen from '@/features/BuyDetails.tsx/screens/RoundtripbuyScreen';
+
 
 
 import HomeScreen from '@/features/Home/Maintab/screen/HomeScreen';
