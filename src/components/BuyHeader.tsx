@@ -3,24 +3,42 @@ import {
   StyleSheet,
   TouchableOpacity,
   View,
-
   TextInput,
   ImageBackground,
 } from 'react-native';
 import { ThemedText } from '@/components/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import {
+  scaleFont,
+  scaleHeight,
+  scaleWidth,
+} from '@/shared/theme/scaling.constant';
 import { Feather, Ionicons, FontAwesome5 } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import customColors from '@/shared/theme/style.constant';
 
-
 interface HeaderProps {
-  screen: 'RoundTrip' | 'OneWayTrip' | 'AirportTransfer' | 'LocalTrip' | 'RoundTripBuyScreen'| 'OneWayBuyTripScreen'|'LocalTripBuyScreen'|'AirportTransferBuyScreen';
+  screen:
+    | 'RoundTrip'
+    | 'OneWayTrip'
+    | 'AirportTransfer'
+    | 'LocalTrip'
+    | 'RoundTripBuyScreen'
+    | 'OneWayBuyTripScreen'
+    | 'LocalTripBuyScreen'
+    | 'AirportTransferBuyScreen'
+    | 'MyTrip'
+    | 'TripPlanner '
+    | 'FAQ'
+    | 'ReferAndEarn'
+    | 'PrivacyPolicy'
+    | 'RefundPolicy'
+    | 'TermsAndCondition'
+    | 'ContactUs';
   cars: string;
 
   subtitle?: string;
   onSubtitleChange?: (text: string) => void;
-   backgroundImage?: any;
+  backgroundImage?: any;
 }
 
 interface HeaderConfig {
@@ -37,7 +55,7 @@ export default function BuyHeaderSection({
   cars,
   subtitle = '',
   onSubtitleChange,
-    backgroundImage, 
+  backgroundImage,
 }: HeaderProps) {
   const navigation = useNavigation();
 
@@ -59,7 +77,7 @@ export default function BuyHeaderSection({
       showBackground: true,
       showCarIcon: false,
     },
-     LocalTripBuyScreen: {
+    LocalTripBuyScreen: {
       title: 'LocalTripBuyScreen',
       showBack: true,
       showShare: true,
@@ -67,7 +85,7 @@ export default function BuyHeaderSection({
       showBackground: false,
       showCarIcon: false,
     },
-     OneWayBuyTripScreen: {
+    OneWayBuyTripScreen: {
       title: 'OneWayBuyTripScreen',
       showBack: true,
       showShare: true,
@@ -75,11 +93,19 @@ export default function BuyHeaderSection({
       showBackground: false,
       showCarIcon: false,
     },
-     AirportTransferBuyScreen: {
+    AirportTransferBuyScreen: {
       title: ' AirportTransferBuyScreen',
       showBack: true,
       showShare: true,
       showCars: true,
+      showBackground: false,
+      showCarIcon: false,
+    },
+     MyTrip: {
+      title: ' My Trips',
+      showBack: true,
+      showShare: false,
+      showCars: false,
       showBackground: false,
       showCarIcon: false,
     },
@@ -95,7 +121,7 @@ export default function BuyHeaderSection({
       title: 'Trip Details',
       showBack: true,
       showShare: false,
-         showCars: false,
+      showCars: false,
       showBackground: true,
       showCarIcon: true,
     },
@@ -103,13 +129,14 @@ export default function BuyHeaderSection({
       title: 'Trip Details',
       showBack: true,
       showShare: false,
-    showCars: false,
+      showCars: false,
       showBackground: true,
       showCarIcon: true,
     },
   };
 
-  const { title, showBack, showShare, showCars, showBackground, showCarIcon } = config[screen];
+  const { title, showBack, showShare, showCars, showBackground, showCarIcon } =
+    config[screen];
 
   const HeaderContent = () => (
     <View style={styles.contentContainer}>
@@ -117,8 +144,15 @@ export default function BuyHeaderSection({
       <View style={styles.headerContainer}>
         {/* Back Button */}
         {showBack ? (
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-            <Ionicons name="arrow-back-outline" size={scaleFont(26)} color="#000" />
+          <TouchableOpacity
+            onPress={() => navigation.goBack()}
+            style={styles.backButton}
+          >
+            <Ionicons
+              name="arrow-back-outline"
+              size={scaleFont(26)}
+              color="#000"
+            />
           </TouchableOpacity>
         ) : (
           <View style={{ width: scaleWidth(40) }} />
@@ -141,12 +175,11 @@ export default function BuyHeaderSection({
         {/* Share Button */}
         {showShare ? (
           <TouchableOpacity style={styles.shareButton}>
-   <Feather
-  name="share-2"
-  size={scaleFont(26)}
-  color={backgroundImage ? '#fff' : '#000'} 
-/>
-
+            <Feather
+              name="share-2"
+              size={scaleFont(26)}
+              color={backgroundImage ? '#fff' : '#000'}
+            />
           </TouchableOpacity>
         ) : (
           <View style={{ width: scaleWidth(40) }} />
@@ -176,14 +209,17 @@ export default function BuyHeaderSection({
     </View>
   );
 
-return showBackground && backgroundImage ? (
-  <ImageBackground source={backgroundImage} style={styles.backgroundImage} resizeMode="cover">
+  return showBackground && backgroundImage ? (
+    <ImageBackground
+      source={backgroundImage}
+      style={styles.backgroundImage}
+      resizeMode="cover"
+    >
+      <HeaderContent />
+    </ImageBackground>
+  ) : (
     <HeaderContent />
-  </ImageBackground>
-) : (
-  <HeaderContent />
-);
-
+  );
 }
 
 const styles = StyleSheet.create({
@@ -240,7 +276,6 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(10),
   },
   listContainer: {
-
     paddingHorizontal: scaleWidth(20),
   },
   countryText: {
@@ -251,7 +286,7 @@ const styles = StyleSheet.create({
   timeText: {
     textAlign: 'center',
     fontSize: scaleFont(16),
-    color:customColors.gray500,
+    color: customColors.gray500,
     marginTop: scaleHeight(-10),
   },
 });

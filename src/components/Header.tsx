@@ -7,7 +7,7 @@ import React  from 'react';
 import { StyleSheet, TouchableOpacity, View, FlatList, TextInput } from 'react-native';
 
 interface HeaderProps {
-  screen: 'RoundTrip' | 'OneWayTrip' | 'AirportTransfer' | 'LocalTrip';
+  screen: 'RoundTrip' | 'OneWayTrip' | 'AirportTransfer' | 'LocalTrip'|'MyTrip';
   countries: string[]; // list of selected countries
   time: string; // selected time info
   subtitle?: string; // optional subtitle
@@ -27,6 +27,7 @@ export default function HeaderSection({ screen, countries, time, subtitle = '', 
   const config: Record<string, HeaderConfig> = {
     RoundTrip: { title: 'Trip Details', showBack: true, showShare: false },
     OneWayTrip: { title: 'Trip Details', showBack: true, showShare: false },
+ 
     AirportTransfer: { title: 'Trip Details', showBack: true, showShare: false },
     LocalTrip: { title: 'Trip Details', showBack: true, showShare: false },
   };

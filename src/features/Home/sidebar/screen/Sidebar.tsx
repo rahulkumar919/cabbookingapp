@@ -14,14 +14,14 @@ import LogOutButton from '../../Maintab/utils/LogoutButton';
 const menuItems = [
   { title: 'Home', route: 'Home' },
   { title: 'Profile', route: 'Profile' },
-  { title: 'Your Trips', route: 'PaymentsScreen' },
-  { title: 'Trip Planner', route: 'WalletScreen' },
-  { title: 'FAQ', route: 'NotificationsScreen' },
-  { title: 'Refer and Earn', route: 'OffersScreen' },
-  { title: 'Privacy Policy', route: 'HelpScreen' },
-  { title: 'Refund Policy', route: 'AboutScreen' },
-  { title: 'Terms of Use', route: 'SettingsScreen' },
-    { title: 'Contact Us', route: 'SettingsScreen' },
+  { title: 'Your Trips', route: 'MyTrip' },
+  { title: 'Trip Planner', route: 'TripPlanner' },
+  { title: 'FAQ', route: 'FAQ' },
+  { title: 'Refer and Earn', route: 'ReferAndEarn' },
+  { title: 'Privacy Policy', route: 'PrivacyPolicy' },
+  { title: 'Refund Policy', route: 'RefundPolicy' },
+  { title: 'Terms of Use', route: 'TermsAndCondition' },
+    { title: 'Contact Us', route: 'ContactUs' },
 ];
 
 export default function DrawerMenu({ onClose }: { onClose: () => void }) {
