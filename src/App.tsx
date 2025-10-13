@@ -9,38 +9,36 @@ SplashScreen.preventAutoHideAsync();
 export default function App() {
   const [showAnimatedSplash, setShowAnimatedSplash] = useState(true);
 
-  const scale = useRef(new Animated.Value(0.8)).current; // Start slightly smaller
-  const opacity = useRef(new Animated.Value(0)).current; // Start fully transparent
+  const scale = useRef(new Animated.Value(0.5)).current; // Start smaller for noticeable zoom
+  const opacity = useRef(new Animated.Value(0)).current; // Start transparent
 
   useEffect(() => {
-    // Start animation as soon as app loads
-    Animated.sequence([
-      // Fade in and zoom out slowly
-      Animated.parallel([
-        Animated.timing(scale, {
-          toValue: 1.3, // Zoom out to slightly larger
-          duration: 4500, // 4.5 seconds for smooth outward zoom
-          easing: Easing.out(Easing.quad), // Smooth quadratic easing
-          useNativeDriver: true,
-        }),
-        Animated.timing(opacity, {
-          toValue: 1, // Fade in fully
-          duration: 1500, // Fade in over 1.5 seconds
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }),
-      ]),
-      // Brief hold, then fade out
+    // Start animation immediately
+    Animated.parallel([
+      Animated.timing(scale, {
+        toValue: 1.2, // Zoom out to slightly larger
+        duration: 4500, // 4.5 seconds for smooth zoom
+        easing: Easing.out(Easing.cubic), // Smooth cubic easing
+        useNativeDriver: true,
+      }),
       Animated.timing(opacity, {
-        toValue: 0, // Fade out
+        toValue: 1, // Fade in
+        duration: 1000, // Fade in over 1 second
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      // After zoom, fade out
+      Animated.timing(opacity, {
+        toValue: 0,
         duration: 1000, // Fade out over 1 second
         easing: Easing.in(Easing.ease),
         useNativeDriver: true,
-      }),
-    ]).start(async () => {
-      // When animation ends, hide splash
-      await SplashScreen.hideAsync();
-      setShowAnimatedSplash(false);
+      }).start(async () => {
+        // Hide splash screen and transition to app
+        await SplashScreen.hideAsync();
+        setShowAnimatedSplash(false);
+      });
     });
   }, []);
 
