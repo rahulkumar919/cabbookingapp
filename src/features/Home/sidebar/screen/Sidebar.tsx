@@ -8,7 +8,8 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import LogOutButton from '../../utils/LogoutButton';
+import LogOutButton from '../../Maintab/utils/LogoutButton';
+
 
 const menuItems = [
   { title: 'Home', route: 'Home' },
@@ -20,6 +21,7 @@ const menuItems = [
   { title: 'Privacy Policy', route: 'HelpScreen' },
   { title: 'Refund Policy', route: 'AboutScreen' },
   { title: 'Terms of Use', route: 'SettingsScreen' },
+    { title: 'Contact Us', route: 'SettingsScreen' },
 ];
 
 export default function DrawerMenu({ onClose }: { onClose: () => void }) {

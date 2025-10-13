@@ -1,23 +1,22 @@
 import * as SplashScreen from 'expo-splash-screen';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
+import { View, Animated, StyleSheet, Easing } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { View, Animated,  StyleSheet } from 'react-native';
 import AppNavigator from '@/navigation/AppNavigator';
 
-// Prevent Expo’s default splash from auto-hiding
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
   const [appIsReady, setAppIsReady] = useState(false);
   const [showAnimatedSplash, setShowAnimatedSplash] = useState(true);
 
-  const scale = new Animated.Value(0.7);
-  const opacity = new Animated.Value(0);
+  const scale = useRef(new Animated.Value(0.6)).current;
+  const opacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     async function prepare() {
       try {
-        // Simulate initialization (replace with font/data loading, etc.)
+        // Simulate initialization (fonts, data, etc.)
         await new Promise(resolve => setTimeout(resolve, 2000));
       } catch (e) {
         console.warn(e);
@@ -27,23 +26,30 @@ export default function App() {
     }
     prepare();
 
-    // Run animation
-    Animated.parallel([
-      Animated.timing(scale, {
-        toValue: 1.2,
-        duration: 2000,
-        useNativeDriver: true,
-      }),
+    // Smooth animation: fade in + zoom out
+    Animated.sequence([
+      Animated.parallel([
+        Animated.timing(scale, {
+          toValue: 1.1,
+          duration: 1800,
+          easing: Easing.out(Easing.exp),
+          useNativeDriver: true,
+        }),
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: 1000,
+          useNativeDriver: true,
+        }),
+      ]),
       Animated.timing(opacity, {
-        toValue: 1,
-        duration: 1500,
+        toValue: 0,
+        duration: 400,
+        delay: 200,
         useNativeDriver: true,
       }),
-    ]).start(() => {
-      setTimeout(async () => {
-        setShowAnimatedSplash(false);
-        await SplashScreen.hideAsync();
-      }, 500);
+    ]).start(async () => {
+      setShowAnimatedSplash(false);
+      await SplashScreen.hideAsync();
     });
   }, []);
 
@@ -51,13 +57,10 @@ export default function App() {
     return (
       <View style={styles.splashContainer}>
         <Animated.Image
-          source={require('@/assets/images/taxi-bazar-logo-1024.png')}
+          source={require('@/assets/images/logo-bazar.png')}
           style={[
             styles.logo,
-            {
-              transform: [{ scale }],
-              opacity,
-            },
+            { transform: [{ scale }], opacity },
           ]}
           resizeMode="contain"
         />
