@@ -133,6 +133,22 @@ export default function BuyHeaderSection({
       showBackground: true,
       showCarIcon: true,
     },
+      FAQ: {
+      title: 'FAQ',
+      showBack: true,
+      showShare: false,
+      showCars: false,
+      showBackground: true,
+      showCarIcon: false,
+    },
+      ReferAndEarn: {
+      title: 'Refer & Earn',
+      showBack: true,
+      showShare: false,
+      showCars: false,
+      showBackground: true,
+      showCarIcon: false,
+    },
   };
 
   const { title, showBack, showShare, showCars, showBackground, showCarIcon } =

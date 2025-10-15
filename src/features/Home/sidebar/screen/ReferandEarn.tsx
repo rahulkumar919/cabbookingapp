@@ -3,7 +3,9 @@ import { StatusBar, StyleSheet } from 'react-native';
 import { ThemedView } from '@/components/themed';
 
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
-import HeaderSection from '@/components/Header';
+
+import BuyHeaderSection from '@/components/BuyHeader';
+import ReferMain from '../component/ReferEarnComponent/ReferMain';
 
 
 
@@ -19,13 +21,12 @@ export default function ReferAndEarnScreen() {
         barStyle="dark-content"
       />
     <ThemedView style={styles.container}>
-    <HeaderSection
-          screen="LocalTrip"
-          countries={['India']}
-          time="10:30 AM - 6:00 PM"
-          subtitle="Local"
-        />
-  
+   <BuyHeaderSection
+              screen="ReferAndEarn"
+          cars=''
+                  // subtitle="FAQ"
+                />
+  <ReferMain/>
     </ThemedView>
     </SafeAreaWrapper>
   );

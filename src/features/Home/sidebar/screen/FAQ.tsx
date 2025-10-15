@@ -3,11 +3,9 @@ import { StatusBar, StyleSheet } from 'react-native';
 import { ThemedView } from '@/components/themed';
 
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
-import HeaderSection from '@/components/Header';
 
-
-
-
+import BuyHeaderSection from '@/components/BuyHeader';
+import FAQMain from '../component/FAQComponent/FaqMain';
 
 
 export default function FAQScreen() {
@@ -19,13 +17,13 @@ export default function FAQScreen() {
         barStyle="dark-content"
       />
     <ThemedView style={styles.container}>
-    <HeaderSection
-          screen="LocalTrip"
-          countries={['India']}
-          time="10:30 AM - 6:00 PM"
-          subtitle="Local"
-        />
-  
+         <BuyHeaderSection
+            screen="FAQ"
+        cars=''
+                subtitle="FAQ"
+              />
+ 
+<FAQMain/>
     </ThemedView>
     </SafeAreaWrapper>
   );
