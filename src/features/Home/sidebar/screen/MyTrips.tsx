@@ -3,8 +3,9 @@ import { StatusBar, StyleSheet } from 'react-native';
 import { ThemedView } from '@/components/themed';
 
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
-import HeaderSection from '@/components/Header';
+
 import BuyHeaderSection from '@/components/BuyHeader';
+import TripMain from '../component/sidebarComponent/TripMain';
 
 
 
@@ -25,6 +26,7 @@ export default function MyTripScreen() {
   cars=''
           subtitle="Local"
         />
+        <TripMain/>
   
     </ThemedView>
     </SafeAreaWrapper>
