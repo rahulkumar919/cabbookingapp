@@ -5,7 +5,8 @@ import { ThemedView } from '@/components/themed';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 
 import BuyHeaderSection from '@/components/BuyHeader';
-import TripMain from '../component/sidebarComponent/TripMain';
+import TripMain from '../component/TripComponent/TripMain';
+
 
 
 

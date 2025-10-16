@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StatusBar, StyleSheet } from 'react-native';
 import { ThemedView } from '@/components/themed';
-
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
-import HeaderSection from '@/components/Header';
+import customColors from '@/shared/theme/style.constant';
+import BlackHeaderBar from '@/components/BlackHeader';
 
 
 
@@ -11,6 +11,7 @@ import HeaderSection from '@/components/Header';
 
 
 export default function PrivacyPolicyScreen() {
+    const [drawerOpen, setDrawerOpen] = useState(false);
   return (
       <SafeAreaWrapper style={{ flex: 1 }}>
       <StatusBar
@@ -19,12 +20,8 @@ export default function PrivacyPolicyScreen() {
         barStyle="dark-content"
       />
     <ThemedView style={styles.container}>
-    <HeaderSection
-          screen="LocalTrip"
-          countries={['India']}
-          time="10:30 AM - 6:00 PM"
-          subtitle="Local"
-        />
+<BlackHeaderBar title="Home" onMenuPress={() => setDrawerOpen(true)} />
+
   
     </ThemedView>
     </SafeAreaWrapper>
@@ -34,6 +31,6 @@ export default function PrivacyPolicyScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffb300',
+    backgroundColor:customColors.white,
   },
 });
