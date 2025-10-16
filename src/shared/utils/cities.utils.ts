@@ -206,3 +206,68 @@
       priceOld: '$85,000',
     },
   ];
+
+
+
+    export const policyData = [
+    {
+      heading: 'Introduction',
+      paragraph:
+        'Welcome to our app. This Privacy Policy explains how we collect, use, and protect your information.',
+    },
+    {
+      heading: 'Information We Collect',
+      paragraph:
+        'We collect various types of information to provide better services to our users.',
+      bulletPoints: [
+        { text: 'Personal details such as name and email address.' },
+        { text: 'Usage data, including app interactions and preferences.' },
+        { text: 'Device information for improving app performance.' },
+      ],
+    },
+      {
+      heading: 'Information We Collect',
+      paragraph:
+        'We collect various types of information to provide better services to our users.',
+      bulletPoints: [
+        { text: 'Personal details such as name and email address.' },
+        { text: 'Usage data, including app interactions and preferences.' },
+        { text: 'Device information for improving app performance.' },
+      ],
+    },
+      {
+      heading: 'Information We Collect',
+      paragraph:
+        'We collect various types of information to provide better services to our users.',
+      bulletPoints: [
+        { text: 'Personal details such as name and email address.' },
+        { text: 'Usage data, including app interactions and preferences.' },
+        { text: 'Device information for improving app performance.' },
+      ],
+    },
+      {
+      heading: 'Information We Collect',
+      paragraph:
+        'We collect various types of information to provide better services to our users.',
+      bulletPoints: [
+        { text: 'Personal details such as name and email address.' },
+        { text: 'Usage data, including app interactions and preferences.' },
+        { text: 'Device information for improving app performance.' },
+      ],
+    },
+      {
+      heading: 'Information We Collect',
+      paragraph:
+        'We collect various types of information to provide better services to our users.',
+      bulletPoints: [
+        { text: 'Personal details such as name and email address.' },
+        { text: 'Usage data, including app interactions and preferences.' },
+        { text: 'Device information for improving app performance.' },
+      ],
+    },
+    {
+      heading: 'How We Use Information',
+      paragraph:
+        'We use the collected data to enhance user experience, improve our services, and ensure security.',
+    },
+  ];

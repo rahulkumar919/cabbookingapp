@@ -1,29 +1,72 @@
-import React, { useState } from 'react';
-import { StatusBar, StyleSheet } from 'react-native';
+import React, { useRef, useEffect, useState } from 'react';
+import {
+  StatusBar,
+  StyleSheet,
+  Image,
+  ScrollView,
+  View,
+  Dimensions,
+  Animated,
+  TouchableWithoutFeedback,
+} from 'react-native';
 import { ThemedView } from '@/components/themed';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import customColors from '@/shared/theme/style.constant';
 import BlackHeaderBar from '@/components/BlackHeader';
+import { scaleWidth } from '@/shared/theme/scaling.constant';
 
+import bannerImg from '@/assets/images/privacylogo1.png';
+import DrawerMenu from '../../sidebar/screen/Sidebar'; // ensure correct path
+import PrivacyContent from '../component/PrivacyComponeny/PrivacyContent';
+import { policyData } from '@/shared/utils/cities.utils';
 
-
-
-
+const { width } = Dimensions.get('window');
 
 export default function PrivacyPolicyScreen() {
-    const [drawerOpen, setDrawerOpen] = useState(false);
-  return (
-      <SafeAreaWrapper style={{ flex: 1 }}>
-      <StatusBar
-        translucent
-        backgroundColor="transparent"
-        barStyle="dark-content"
-      />
-    <ThemedView style={styles.container}>
-<BlackHeaderBar title="Home" onMenuPress={() => setDrawerOpen(true)} />
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const slideAnim = useRef(new Animated.Value(-width * 0.8 - 10)).current;
 
-  
-    </ThemedView>
+  // Animate sidebar in/out
+  useEffect(() => {
+    Animated.timing(slideAnim, {
+      toValue: drawerOpen ? 0 : -width * 0.8 - 10,
+      duration: 300,
+      useNativeDriver: false,
+    }).start();
+  }, [drawerOpen]);
+
+  return (
+    <SafeAreaWrapper style={{ flex: 1 }}>
+      <StatusBar translucent backgroundColor="transparent" barStyle="light-content" />
+
+      <ThemedView style={styles.container}>
+        {/* Header */}
+        <BlackHeaderBar title="Privacy Policy" onMenuPress={() => setDrawerOpen(true)} />
+
+        {/* Banner Image */}
+        <Image source={bannerImg} style={styles.bannerImage} resizeMode="cover" />
+
+        {/* Scrollable content */}
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          <PrivacyContent lastUpdated="December 23, 2017" data={policyData} />
+        </ScrollView>
+
+        {/* Overlay (to close sidebar when tapped) */}
+        {drawerOpen && (
+          <TouchableWithoutFeedback onPress={() => setDrawerOpen(false)}>
+            <View style={styles.overlay} />
+          </TouchableWithoutFeedback>
+        )}
+
+        {/* Animated Drawer */}
+        <Animated.View style={[styles.drawer, { left: slideAnim }]}>
+          <DrawerMenu onClose={() => setDrawerOpen(false)} />
+        </Animated.View>
+      </ThemedView>
     </SafeAreaWrapper>
   );
 }
@@ -31,6 +74,35 @@ export default function PrivacyPolicyScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor:customColors.white,
+    backgroundColor: customColors.white,
+    position: 'relative',
+  },
+  bannerImage: {
+    width: '100%',
+    height: scaleWidth(100),
+  },
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: scaleWidth(40),
+  },
+  drawer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    width: width * 0.8,
+    height: '100%',
+    zIndex: 20,
+  },
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: width * 0.8,
+    width: width * 0.2,
+    height: '100%',
+    backgroundColor: 'rgba(0,0,0,0.3)',
+    zIndex: 15,
   },
 });

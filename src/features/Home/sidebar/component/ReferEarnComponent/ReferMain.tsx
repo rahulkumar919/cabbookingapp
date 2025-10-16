@@ -1,7 +1,7 @@
 import {  ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import React from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import {  StyleSheet } from 'react-native';
 import ReferScreen from './ReferScreen';
 
 

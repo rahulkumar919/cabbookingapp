@@ -13,7 +13,7 @@ const BlackHeaderBar: React.FC<HeaderBarProps> = ({ title, onMenuPress }) => {
     <View style={styles.container}>
       {/* Left - Menu icon */}
       <TouchableOpacity onPress={onMenuPress} style={styles.menuButton}>
-        <EvilIcons name="navicon" size={26} color="#fff" />
+        <EvilIcons name="navicon" size={30} color="#fff" />
       </TouchableOpacity>
 
       {/* Middle - Title */}
@@ -43,8 +43,8 @@ const styles = StyleSheet.create({
   },
   title: {
     color: '#fff',
-    fontSize: scaleWidth(14),
-    fontWeight: '600',
+    fontSize: scaleWidth(18),
+    fontWeight: '700',
     textAlign: 'center',
     flex: 1,
   },
