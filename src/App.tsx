@@ -1,8 +1,11 @@
 import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect, useState, useRef } from 'react';
-import { View, Animated, StyleSheet, Easing } from 'react-native';
+import { View, Animated, StyleSheet, Easing, Alert } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import AppNavigator from '@/navigation/AppNavigator';
+import { onTokenRefresh } from '@react-native-firebase/messaging';
+import { setupBackgroundMessageHandler, getFcmToken, onForegroundMessage } from './shared/utils/firebase';
+
 
 SplashScreen.preventAutoHideAsync();
 
@@ -13,7 +16,43 @@ export default function App() {
   const opacity = useRef(new Animated.Value(0)).current; // Start transparent
 
   useEffect(() => {
-    // Start animation immediately
+    // Initialize FCM
+    const initializeFCM = async () => {
+      try {
+        // Setup background notification handler
+        await setupBackgroundMessageHandler();
+
+        // Get and log FCM token
+        const token = await getFcmToken();
+        if (token) {
+          console.log('Initial FCM Token in App.tsx:', token); // Additional log for visibility
+        } else {
+          console.warn('No FCM token retrieved');
+        }
+
+        // Handle foreground notifications
+        const unsubscribeMessage = onForegroundMessage((message) => {
+          Alert.alert('New Notification', message.notification?.title || 'Notification');
+        });
+
+        // Handle token refresh
+        const unsubscribeToken = onTokenRefresh((token) => {
+          console.log('Refreshed FCM Token in App.tsx:', token);
+        });
+
+        // Cleanup listeners on unmount
+        return () => {
+          unsubscribeMessage();
+          unsubscribeToken();
+        };
+      } catch (error) {
+        console.error('FCM initialization error:', error);
+      }
+    };
+
+    // Start animation and FCM initialization
+    initializeFCM();
+
     Animated.parallel([
       Animated.timing(scale, {
         toValue: 1.2, // Zoom out to slightly larger

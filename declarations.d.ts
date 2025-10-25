@@ -7,3 +7,5 @@ declare module '*.svg';
 
 // Allow TypeScript to resolve `@` path alias
 declare module '@/*';
+declare module '@react-native-firebase/app';
+declare module '@react-native-firebase/messaging';

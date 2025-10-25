@@ -24,6 +24,7 @@
     "skipLibCheck": false,
     "jsx": "react-native",
     "resolveJsonModule": true
+    
   },
   "include": ["src", "declarations.d.ts"]
 }
