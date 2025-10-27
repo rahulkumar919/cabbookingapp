@@ -6,6 +6,13 @@ const countriesDetails = [
         "flag": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_the_Taliban.svg/320px-Flag_of_the_Taliban.svg.png"
     },
     {
+  "name": "India",
+  "code": "IN",
+  "dialCode": "+91",
+  "flag": "https://flagcdn.com/w320/in.png"
+}
+,
+    {
         "name": "Åland Islands",
         "code": "AX",
         "dialCode": "+35818",
@@ -605,12 +612,7 @@ const countriesDetails = [
         "dialCode": "+354",
         "flag": "https://flagcdn.com/w320/is.png"
     },
-    {
-        "name": "India",
-        "code": "IN",
-        "dialCode": "+91",
-        "flag": "https://flagcdn.com/w320/in.png"
-    },
+
     {
         "name": "Indonesia",
         "code": "ID",

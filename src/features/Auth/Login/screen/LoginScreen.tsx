@@ -1,6 +1,10 @@
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import { ThemedText, ThemedView } from '@/components/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import {
+  scaleFont,
+  scaleHeight,
+  scaleWidth,
+} from '@/shared/theme/scaling.constant';
 import {
   ImageBackground,
   Keyboard,
@@ -12,13 +16,13 @@ import {
   TouchableWithoutFeedback,
   Alert,
 } from 'react-native';
+import React, { useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
+
 import MobileNumberInput from '../component/MobileNumberInput';
 import CaptchaInput from '../component/CaptchaInput';
 import StartButton from '../component/StartButton';
 import loginpage from '@/assets/images/Loginperfect.png';
-import React, { useState } from 'react';
-
-import { useNavigation } from '@react-navigation/native';
 
 import { sendOtp } from '@/services/auth/login';
 import { useAuthStore } from '@/shared/store/useAuthStore';
@@ -27,31 +31,38 @@ export default function LoginScreen() {
   const navigation = useNavigation<any>();
   const [mobileNumber, setMobileNumber] = useState('');
   const [loading, setLoading] = useState(false);
+
+  // ✅ Zustand store hook for auth
   const { fcmToken } = useAuthStore();
 
-  const handleSendOtp = async () => {
-    if (!mobileNumber || mobileNumber.length < 10) {
-      Alert.alert('Invalid Number', 'Please enter a valid mobile number');
-      return;
-    }
+const handleSendOtp = async () => {
+  if (!mobileNumber || mobileNumber.length < 10) {
+    Alert.alert('Invalid Number', 'Please enter a valid mobile number');
+    return;
+  }
 
-    try {
-      setLoading(true);
-      const response = await sendOtp({
-        phoneNumber: mobileNumber,
-        fcmToken,
-      });
+  try {
+    setLoading(true);
 
-      Alert.alert('Success', response.message);
+    const response = await sendOtp({
+      phoneNumber: mobileNumber,
+      fcmToken: fcmToken || '',
+    });
+    
+    console.log("Current FCM Token:", fcmToken);
+    console.log("✅ OTP sent to:", mobileNumber);
 
-      // ✅ Navigate to OTP screen with masked phone number
-      navigation.navigate('Otp', { phoneNumber: response.phoneNumber });
-    } catch (error: any) {
-      Alert.alert('Error', error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+    Alert.alert('Success', response.message);
+
+    // ✅ FIX: Pass the mobile number from state, not response
+    navigation.navigate('Otp', { phoneNumber: mobileNumber });
+  } catch (error: any) {
+    Alert.alert('Error', error?.message || 'Something went wrong');
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>
@@ -68,6 +79,7 @@ export default function LoginScreen() {
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
             >
+              {/* Header */}
               <ThemedView style={styles.headerContainer}>
                 <ThemedText style={styles.title}>For a one-way</ThemedText>
                 <ThemedText style={styles.title}>outstation trip</ThemedText>
@@ -75,6 +87,7 @@ export default function LoginScreen() {
                 <ThemedText style={styles.title}>one way only.</ThemedText>
               </ThemedView>
 
+              {/* Form Section */}
               <ThemedView style={styles.formContainer}>
                 <MobileNumberInput
                   mobileNumber={mobileNumber}

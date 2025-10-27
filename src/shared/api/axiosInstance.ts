@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { useAuthStore } from '../store/useAuthStore';
 
-export const apiUrl = 'http://192.168.1.19:3000/api';
+export const apiUrl = 'http://192.168.29.8:3000/api';
 
 export const axiosInstance = axios.create({
   baseURL: apiUrl,

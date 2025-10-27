@@ -9,17 +9,15 @@ interface AuthState {
   clearAuth: () => Promise<void>;
 }
 
+// ✅ Zustand store
 export const useAuthStore = create<AuthState>((set) => ({
   token: null,
   fcmToken: null,
 
   setToken: async (token) => {
     try {
-      if (token) {
-        await AsyncStorage.setItem('token', token);
-      } else {
-        await AsyncStorage.removeItem('token');
-      }
+      if (token) await AsyncStorage.setItem('token', token);
+      else await AsyncStorage.removeItem('token');
       set({ token });
     } catch (error) {
       console.error('Error saving auth token:', error);
@@ -28,11 +26,8 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   setFcmToken: async (token) => {
     try {
-      if (token) {
-        await AsyncStorage.setItem('fcmToken', token);
-      } else {
-        await AsyncStorage.removeItem('fcmToken');
-      }
+      if (token) await AsyncStorage.setItem('fcmToken', token);
+      else await AsyncStorage.removeItem('fcmToken');
       set({ fcmToken: token });
     } catch (error) {
       console.error('Error saving FCM token:', error);
@@ -49,10 +44,11 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 }));
 
-// ✅ Initialize store with existing saved tokens when app starts
-AsyncStorage.getItem('token').then((token) => {
-  if (token) useAuthStore.setState({ token });
-});
-AsyncStorage.getItem('fcmToken').then((token) => {
-  if (token) useAuthStore.setState({ fcmToken: token });
-});
+// ✅ Initialize state with existing values
+(async () => {
+  const [token, fcmToken] = await Promise.all([
+    AsyncStorage.getItem('token'),
+    AsyncStorage.getItem('fcmToken'),
+  ]);
+  useAuthStore.setState({ token, fcmToken });
+})();

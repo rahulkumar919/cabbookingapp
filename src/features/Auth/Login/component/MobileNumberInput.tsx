@@ -85,15 +85,20 @@ export default function MobileNumberInput({ mobileNumber, setMobileNumber }: Mob
               />
             </ThemedTouchable>
 
-            <ThemedView style={styles.inputWrapper}>
-              <ThemedInput
-                style={styles.input}
-                keyboardType="phone-pad"
-                placeholder="XXXXXXXXXX"
-                value={mobileNumber}
-                onChangeText={setMobileNumber}
-              />
-            </ThemedView>
+ <ThemedView style={styles.inputWrapper}>
+  <ThemedInput
+    style={styles.input}
+    keyboardType="phone-pad"
+    placeholder="XXXXXXXXXX"
+    value={mobileNumber}
+onChangeText={(text) => {
+  const cleanText = text.replace(selectedCountry.dialCode, '');
+  setMobileNumber(selectedCountry.dialCode + cleanText);
+}}
+
+  />
+</ThemedView>
+
           </ThemedView>
         </ThemedView>
 

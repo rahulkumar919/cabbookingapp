@@ -10,7 +10,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#000000"
     },
-    "ios": {},
+    "ios": {
+      "bundleIdentifier": "com.taxibazar.app"
+    },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./src/assets/images/taxi-bazar-logo-1024.png",
@@ -31,8 +33,7 @@
       }
     },
     "plugins": [
-      "@react-native-firebase/app",
-      "@react-native-firebase/messaging",
+  
       "./plugins/withGoogleServices"
     ]
   }

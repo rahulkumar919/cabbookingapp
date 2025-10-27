@@ -1,14 +1,14 @@
 import * as SplashScreen from 'expo-splash-screen';
-import * as Notifications from 'expo-notifications';
 import React, { useEffect, useState, useRef } from 'react';
-import { View, Animated, StyleSheet, Easing, Platform } from 'react-native';
+import { View, Animated, StyleSheet, Easing } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import AppNavigator from '@/navigation/AppNavigator';
-import { onTokenRefresh } from '@react-native-firebase/messaging';
-import { initializeFirebase, setupBackgroundMessageHandler, getFcmToken, onForegroundMessage } from './shared/utils/firebase';
-import { registerForPushNotificationsAsync } from './shared/utils/notification';
+import {
+  registerForPushNotificationsAsync,
+  setupNotificationListeners,
+} from './shared/utils/notification';
 
-
+// ⛔ Prevent auto-hiding splash before animation completes
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
@@ -19,37 +19,17 @@ export default function App() {
   useEffect(() => {
     const initializeApp = async () => {
       try {
-        initializeFirebase();
-        await setupBackgroundMessageHandler();
-
-        // Get FCM token (for backend)
-        const fcmToken = await getFcmToken();
-        if (fcmToken) console.log('Initial FCM Token (Firebase):', fcmToken);
-
-        // Get Expo Push token (for local notifications)
+        // ✅ 1️⃣ Register for push notifications
         const expoPushToken = await registerForPushNotificationsAsync();
-        console.log('Expo Push Token (Local):', expoPushToken);
+        if (expoPushToken) {
+          console.log('✅ Registered for notifications. Token:', expoPushToken);
+          // Optionally: send token to backend for targeted notifications
+        }
 
-        // Foreground FCM message → show local notification
-        const unsubscribeMessage = onForegroundMessage(async (message) => {
-          console.log('Foreground message:', message);
+        // ✅ 2️⃣ Setup foreground + tap listeners
+        const unsubscribeNotifications = setupNotificationListeners();
 
-          await Notifications.scheduleNotificationAsync({
-            content: {
-              title: message.notification?.title || 'Notification',
-              body: message.notification?.body || '',
-              data: message.data,
-              sound: 'default',
-            },
-            trigger: null,
-          });
-        });
-
-        const unsubscribeToken = onTokenRefresh((token) => {
-          console.log('Refreshed FCM Token:', token);
-        });
-
-        // Splash animation
+        // ✅ 3️⃣ Run splash animation
         Animated.parallel([
           Animated.timing(scale, {
             toValue: 1.2,
@@ -75,12 +55,12 @@ export default function App() {
           });
         });
 
+        // ✅ Cleanup notification listeners on unmount
         return () => {
-          unsubscribeMessage();
-          unsubscribeToken();
+          unsubscribeNotifications();
         };
       } catch (error) {
-        console.error('App initialization error:', error);
+        console.error('🚨 App initialization error:', error);
         await SplashScreen.hideAsync();
         setShowAnimatedSplash(false);
       }
