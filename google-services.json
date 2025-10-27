@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "869702217365",
+    "project_id": "taxibazar-d45c2",
+    "storage_bucket": "taxibazar-d45c2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:869702217365:android:dfca727ce6d971a6f2f59c",
+        "android_client_info": {
+          "package_name": "com.taxibazar.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfv6-h37DTo3jdqv8DdDq_FoLAOXDNksw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -4,28 +4,29 @@ import { View, Animated, StyleSheet, Easing, Alert } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import AppNavigator from '@/navigation/AppNavigator';
 import { onTokenRefresh } from '@react-native-firebase/messaging';
-import { setupBackgroundMessageHandler, getFcmToken, onForegroundMessage } from './shared/utils/firebase';
+import { initializeFirebase, setupBackgroundMessageHandler, getFcmToken, onForegroundMessage } from './shared/utils/firebase';
 
 
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
   const [showAnimatedSplash, setShowAnimatedSplash] = useState(true);
-
-  const scale = useRef(new Animated.Value(0.5)).current; // Start smaller for noticeable zoom
-  const opacity = useRef(new Animated.Value(0)).current; // Start transparent
+  const scale = useRef(new Animated.Value(0.5)).current;
+  const opacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    // Initialize FCM
-    const initializeFCM = async () => {
+    const initializeApp = async () => {
       try {
+        // Initialize Firebase
+        initializeFirebase();
+
         // Setup background notification handler
         await setupBackgroundMessageHandler();
 
         // Get and log FCM token
         const token = await getFcmToken();
         if (token) {
-          console.log('Initial FCM Token in App.tsx:', token); // Additional log for visibility
+          console.log('Initial FCM Token in App.tsx:', token);
         } else {
           console.warn('No FCM token retrieved');
         }
@@ -40,45 +41,53 @@ export default function App() {
           console.log('Refreshed FCM Token in App.tsx:', token);
         });
 
+        // Start animation
+        Animated.parallel([
+          Animated.timing(scale, {
+            toValue: 1.2,
+            duration: 4500,
+            easing: Easing.out(Easing.cubic),
+            useNativeDriver: true,
+          }),
+          Animated.timing(opacity, {
+            toValue: 1,
+            duration: 1000,
+            easing: Easing.inOut(Easing.ease),
+            useNativeDriver: true,
+          }),
+        ]).start(() => {
+          Animated.timing(opacity, {
+            toValue: 0,
+            duration: 1000,
+            easing: Easing.in(Easing.ease),
+            useNativeDriver: true,
+          }).start(async () => {
+            await SplashScreen.hideAsync();
+            setShowAnimatedSplash(false);
+          });
+        });
+
         // Cleanup listeners on unmount
         return () => {
           unsubscribeMessage();
           unsubscribeToken();
         };
       } catch (error) {
-        console.error('FCM initialization error:', error);
+        console.error('App initialization error:', error);
+        // Proceed to hide splash screen to avoid hanging
+        Animated.timing(opacity, {
+          toValue: 0,
+          duration: 1000,
+          easing: Easing.in(Easing.ease),
+          useNativeDriver: true,
+        }).start(async () => {
+          await SplashScreen.hideAsync();
+          setShowAnimatedSplash(false);
+        });
       }
     };
 
-    // Start animation and FCM initialization
-    initializeFCM();
-
-    Animated.parallel([
-      Animated.timing(scale, {
-        toValue: 1.2, // Zoom out to slightly larger
-        duration: 4500, // 4.5 seconds for smooth zoom
-        easing: Easing.out(Easing.cubic), // Smooth cubic easing
-        useNativeDriver: true,
-      }),
-      Animated.timing(opacity, {
-        toValue: 1, // Fade in
-        duration: 1000, // Fade in over 1 second
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      }),
-    ]).start(() => {
-      // After zoom, fade out
-      Animated.timing(opacity, {
-        toValue: 0,
-        duration: 1000, // Fade out over 1 second
-        easing: Easing.in(Easing.ease),
-        useNativeDriver: true,
-      }).start(async () => {
-        // Hide splash screen and transition to app
-        await SplashScreen.hideAsync();
-        setShowAnimatedSplash(false);
-      });
-    });
+    initializeApp();
   }, []);
 
   if (showAnimatedSplash) {
@@ -99,7 +108,6 @@ export default function App() {
     );
   }
 
-  // Once splash completes
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <AppNavigator />

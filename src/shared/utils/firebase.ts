@@ -1,8 +1,8 @@
-import { initializeApp, getApps, getApp } from '@react-native-firebase/app';
-import { getMessaging, getToken, onMessage, Messaging, RemoteMessage, onNotificationOpenedApp, setBackgroundMessageHandler } from '@react-native-firebase/messaging';
+import { initializeApp, getApps, getApp, FirebaseApp } from '@react-native-firebase/app';
+import { getMessaging, getToken, onMessage, Messaging, RemoteMessage, setBackgroundMessageHandler, onNotificationOpenedApp } from '@react-native-firebase/messaging';
 import { Alert, PermissionsAndroid, Platform } from 'react-native';
 
-// Firebase configuration (from your google-services.json)
+// Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyBfv6-h37DTo3jdqv8DdDq_FoLAOXDNksw",
   authDomain: "taxibazar-d45c2.firebaseapp.com",
@@ -12,16 +12,45 @@ const firebaseConfig = {
   appId: "1:869702217365:android:dfca727ce6d971a6f2f59c",
 };
 
-// Initialize Firebase app (only if not already initialized)
-let messaging: Messaging;
-if (!getApps().length) {
-  const app = initializeApp(firebaseConfig);
-  messaging = getMessaging(app);
-} else {
-  messaging = getMessaging(getApp());
+let app: FirebaseApp | null = null;
+let messaging: Messaging | null = null;
+
+export function initializeFirebase(): FirebaseApp {
+  try {
+    console.log('Starting Firebase initialization with config:', JSON.stringify(firebaseConfig));
+    if (!getApps().length) {
+      console.log('No apps found, initializing new Firebase app...');
+      app = initializeApp(firebaseConfig);
+      console.log('Firebase app initialized:', app.name);
+    } else {
+      app = getApp();
+      console.log('Using existing Firebase app:', app.name);
+    }
+    return app;
+  } catch (error) {
+    console.error('Firebase initialization failed:', error);
+    throw new Error(`Failed to initialize Firebase: ${error}`);
+  }
 }
 
-// Request notification permissions for Android
+export function getMessagingInstance(): Messaging {
+  if (!app) {
+    console.log('App not initialized, calling initializeFirebase...');
+    app = initializeFirebase();
+  }
+  if (!messaging) {
+    console.log('Initializing messaging...');
+    try {
+      messaging = getMessaging(app);
+      console.log('Messaging initialized successfully');
+    } catch (error) {
+      console.error('Failed to initialize messaging:', error);
+      throw new Error(`Failed to initialize messaging: ${error}`);
+    }
+  }
+  return messaging;
+}
+
 export async function requestNotificationPermission(): Promise<boolean> {
   try {
     if (Platform.OS === 'android' && Platform.Version >= 33) {
@@ -40,14 +69,17 @@ export async function requestNotificationPermission(): Promise<boolean> {
   }
 }
 
-// Get FCM token
 export async function getFcmToken(): Promise<string | null> {
   try {
     const hasPermission = await requestNotificationPermission();
-    if (!hasPermission) return null;
+    if (!hasPermission) {
+      console.warn('Notification permission not granted');
+      return null;
+    }
 
-    const token = await getToken(messaging);
-    console.log('FCM Token:', token); // Log token here
+    const messagingInstance = getMessagingInstance();
+    const token = await getToken(messagingInstance);
+    console.log('FCM Token:', token);
     return token;
   } catch (error) {
     console.error('Error getting FCM token:', error);
@@ -55,36 +87,34 @@ export async function getFcmToken(): Promise<string | null> {
   }
 }
 
-// Handle token refresh
 export function onTokenRefresh(callback: (token: string) => void): () => void {
-  return messaging.onTokenRefresh(token => {
-    console.log('Refreshed FCM Token:', token); // Log refreshed token
+  const messagingInstance = getMessagingInstance();
+  return messagingInstance.onTokenRefresh((token) => {
+    console.log('Refreshed FCM Token:', token);
     callback(token);
   });
 }
 
-// Handle foreground notifications
-export function onForegroundMessage(
-  callback: (message: RemoteMessage) => void,
-): () => void {
-  return onMessage(messaging, async (message: RemoteMessage) => {
+export function onForegroundMessage(callback: (message: RemoteMessage) => void): () => void {
+  const messagingInstance = getMessagingInstance();
+  return onMessage(messagingInstance, async (message: RemoteMessage) => {
     console.log('Foreground message:', message);
     callback(message);
   });
 }
 
-// Handle background/quit state notifications
 export async function setupBackgroundMessageHandler(): Promise<void> {
-  setBackgroundMessageHandler(messaging, async (message: RemoteMessage) => {
+  const messagingInstance = getMessagingInstance();
+  setBackgroundMessageHandler(messagingInstance, async (message: RemoteMessage) => {
     console.log('Background message:', message);
   });
 
-  const initialNotification = await messaging.getInitialNotification();
+  const initialNotification = await messagingInstance.getInitialNotification();
   if (initialNotification) {
     console.log('App opened from notification:', initialNotification);
   }
 
-  onNotificationOpenedApp(messaging, (message: RemoteMessage) => {
+  onNotificationOpenedApp(messagingInstance, (message: RemoteMessage) => {
     console.log('Notification opened:', message);
   });
 }
