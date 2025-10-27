@@ -38,8 +38,15 @@ console.log("📤 Sending verify OTP request:", { phoneNumber, otp });
     try {
       const response = await verifyOtp({ phoneNumber, otp });
 
-      await setToken(response.token);
+await setToken(response.data.token);
+
       console.log("Saved FCM Token:", fcmToken);
+             
+      const { token: storedToken, fcmToken: storedFcm } = useAuthStore.getState();
+
+console.log("✅ Zustand Stored Auth Token:", storedToken);
+console.log("✅ Zustand Stored FCM Token:", storedFcm);
+
 
       Alert.alert("Success", response.message);
       navigation.navigate("Home");
