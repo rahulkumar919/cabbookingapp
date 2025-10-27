@@ -1,31 +1,33 @@
-import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
-import { useNavigation } from '@react-navigation/native';
-import React from 'react';
+import { scaleFont, scaleHeight, scaleWidth } from "@/shared/theme/scaling.constant";
+import { useNavigation } from "@react-navigation/native";
+import React from "react";
 import {
   FlatList,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
-} from 'react-native';
-import LogOutButton from '../../Maintab/utils/LogoutButton';
-
+} from "react-native";
+import LogOutButton from "../../Maintab/utils/LogoutButton";
+import { useAuthStore } from "@/shared/store/useAuthStore";
+// ✅ import Zustand store
 
 const menuItems = [
-  { title: 'Home', route: 'Home' },
-  { title: 'Profile', route: 'Profile' },
-  { title: 'Your Trips', route: 'MyTrip' },
-  { title: 'Trip Planner', route: 'TripPlanner' },
-  { title: 'FAQ', route: 'FAQ' },
-  { title: 'Refer and Earn', route: 'ReferAndEarn' },
-  { title: 'Privacy Policy', route: 'PrivacyPolicy' },
-  { title: 'Refund Policy', route: 'RefundPolicy' },
-  { title: 'Terms of Use', route: 'TermsAndCondition' },
-    { title: 'Contact Us', route: 'ContactUs' },
+  { title: "Home", route: "Home" },
+  { title: "Profile", route: "Profile" },
+  { title: "Your Trips", route: "MyTrip" },
+  { title: "Trip Planner", route: "TripPlanner" },
+  { title: "FAQ", route: "FAQ" },
+  { title: "Refer and Earn", route: "ReferAndEarn" },
+  { title: "Privacy Policy", route: "PrivacyPolicy" },
+  { title: "Refund Policy", route: "RefundPolicy" },
+  { title: "Terms of Use", route: "TermsAndCondition" },
+  { title: "Contact Us", route: "ContactUs" },
 ];
 
 export default function DrawerMenu({ onClose }: { onClose: () => void }) {
   const navigation = useNavigation();
+  const { user } = useAuthStore(); // ✅ get user data from store
 
   const handleNavigate = (route: string) => {
     onClose();
@@ -36,13 +38,17 @@ export default function DrawerMenu({ onClose }: { onClose: () => void }) {
 
   return (
     <View style={styles.drawerContainer}>
-      {/* Header */}
+      {/* ✅ Header with dynamic user data */}
       <View style={styles.header}>
-        <Text style={styles.userName}>Chetan Singh</Text>
-        <Text style={styles.userEmail}>siradhanachetan14@gmail.com</Text>
+        <Text style={styles.userName}>
+          {user?.name || "Guest User"}
+        </Text>
+        <Text style={styles.userEmail}>
+          {user?.email || "No email provided"}
+        </Text>
       </View>
 
-      {/* Menu Items + Logout */}
+      {/* Menu List */}
       <FlatList
         data={menuItems}
         keyExtractor={(item) => item.title}
@@ -52,16 +58,15 @@ export default function DrawerMenu({ onClose }: { onClose: () => void }) {
             activeOpacity={0.7}
           >
             <View style={{ marginTop: index === 0 ? scaleHeight(20) : 0 }}>
-                 <View
-              style={[
-                styles.menuItem,
-                { backgroundColor: index % 2 === 0 ? '#f0f0f0' : '#fff' },
-              ]}
-            >
-              <Text style={styles.menuText}>{item.title}</Text>
+              <View
+                style={[
+                  styles.menuItem,
+                  { backgroundColor: index % 2 === 0 ? "#f0f0f0" : "#fff" },
+                ]}
+              >
+                <Text style={styles.menuText}>{item.title}</Text>
+              </View>
             </View>
-            </View>
-           
           </TouchableOpacity>
         )}
         ListFooterComponent={() => (
@@ -78,25 +83,22 @@ export default function DrawerMenu({ onClose }: { onClose: () => void }) {
 const styles = StyleSheet.create({
   drawerContainer: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   header: {
-    backgroundColor: '#fdb813',
+    backgroundColor: "#fdb813",
     paddingVertical: scaleHeight(30),
     paddingHorizontal: scaleWidth(20),
   },
   userName: {
     fontSize: scaleFont(22),
-     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    fontWeight: "600",
   },
   userEmail: {
     fontSize: scaleFont(16),
     marginTop: scaleHeight(5),
   },
   menuItem: {
-    
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(20),
   },
@@ -104,7 +106,7 @@ const styles = StyleSheet.create({
     fontSize: scaleFont(16),
   },
   logoutWrapper: {
-    marginTop: scaleHeight(10), // slight gap above logout button
+    marginTop: scaleHeight(10),
     paddingHorizontal: scaleWidth(20),
   },
 });

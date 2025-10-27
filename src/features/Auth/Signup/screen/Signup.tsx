@@ -1,13 +1,15 @@
-
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import HeaderSection from '../HeaderSection';
 import FormSection from '../FormSection';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import { ThemedView } from '@/components/themed';
-
+import { useRoute } from '@react-navigation/native';
 
 export default function SignupScreen() {
+  const route = useRoute<any>();
+  const { phoneNumber } = route.params || {};
+
   return (
     <SafeAreaWrapper>
       <ThemedView style={styles.container}>
@@ -17,7 +19,7 @@ export default function SignupScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <HeaderSection />
-          <FormSection />
+          <FormSection phoneNumber={phoneNumber} />
         </ScrollView>
       </ThemedView>
     </SafeAreaWrapper>
@@ -27,10 +29,9 @@ export default function SignupScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFD966', // yellowish background
+    backgroundColor: '#FFD966',
   },
   scrollContent: {
     flexGrow: 1,
   },
 });
-

@@ -26,36 +26,42 @@ export default function OtpScreen() {
 
   const [otp, setOtp] = useState("");
   const [loading, setLoading] = useState(false);
-  const { setToken, fcmToken } = useAuthStore();
+  const { setToken } = useAuthStore();
 
-  const handleVerifyOtp = async () => {
-    if (!otp || otp.length < 4) {
-      Alert.alert("Invalid OTP", "Please enter a valid OTP.");
-      return;
-    }
-console.log("📤 Sending verify OTP request:", { phoneNumber, otp });
-    setLoading(true);
-    try {
-      const response = await verifyOtp({ phoneNumber, otp });
+const handleVerifyOtp = async () => {
+  if (!otp || otp.length < 4) {
+    Alert.alert("Invalid OTP", "Please enter a valid OTP.");
+    return;
+  }
 
-await setToken(response.data.token);
+  console.log("📤 Sending verify OTP request:", { phoneNumber, otp });
+  setLoading(true);
 
-      console.log("Saved FCM Token:", fcmToken);
-             
-      const { token: storedToken, fcmToken: storedFcm } = useAuthStore.getState();
+  try {
+    const response = await verifyOtp({ phoneNumber, otp });
+    const { token, user, newUser } = response.data;
 
-console.log("✅ Zustand Stored Auth Token:", storedToken);
-console.log("✅ Zustand Stored FCM Token:", storedFcm);
+    // Store token in Zustand
+    await setToken(token);
+    console.log("✅ Auth Token saved:", token);
+    console.log("✅ Zustand store state:", useAuthStore.getState());
 
+    Alert.alert("Success", response.message);
 
-      Alert.alert("Success", response.message);
+    // ✅ Navigate based on newUser flag
+    if (newUser) {
+  navigation.navigate("Signup", { phoneNumber: user.phoneNumber });// Pass user data if needed
+    } else {
       navigation.navigate("Home");
-    } catch (error: any) {
-      Alert.alert("Error", error.message || "Failed to verify OTP.");
-    } finally {
-      setLoading(false);
     }
-  };
+
+  } catch (error: any) {
+    Alert.alert("Error", error.message || "Failed to verify OTP.");
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>

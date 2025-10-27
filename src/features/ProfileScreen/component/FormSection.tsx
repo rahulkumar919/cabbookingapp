@@ -3,16 +3,22 @@ import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.const
 import React from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Icon } from 'react-native-paper';
-
-
 import LogOutButton from '@/features/Home/Maintab/utils/LogoutButton';
 import ChangePasswordButton from './ChangePassword';
-import ProfileMobileInput from './ProfileMobileInput';
 import { Entypo, Feather, FontAwesome5 } from '@expo/vector-icons';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 
 
 export default function FormSection() {
+  const { user } = useAuthStore();
 
+  if (!user) {
+    return (
+      <ThemedView style={styles.loadingView}>
+        <ThemedText style={{ fontSize: scaleFont(16) }}>Loading profile...</ThemedText>
+      </ThemedView>
+    );
+  }
 
   return (
     <ThemedView style={styles.container}>
@@ -24,10 +30,10 @@ export default function FormSection() {
         <View style={styles.inputWrapper}>
           <View style={styles.labelRow}>
             <ThemedText style={styles.label}>Name</ThemedText>
-            {/* <ThemedText style={styles.required}>*</ThemedText> */}
           </View>
           <TextInput
-            placeholder="Enter your name here"
+            value={user.name || ''}
+            editable={false}
             style={styles.input}
             placeholderTextColor="#999"
           />
@@ -37,10 +43,10 @@ export default function FormSection() {
         <View style={styles.inputWrapper}>
           <View style={styles.labelRow}>
             <ThemedText style={styles.label}>Email</ThemedText>
-            {/* <ThemedText style={styles.required}>*</ThemedText> */}
           </View>
           <TextInput
-            placeholder="Enter your email here"
+            value={user.email || 'N/A'}
+            editable={false}
             style={styles.input}
             placeholderTextColor="#999"
             keyboardType="email-address"
@@ -51,47 +57,47 @@ export default function FormSection() {
         <View style={styles.inputWrapper}>
           <View style={styles.labelRow}>
             <ThemedText style={styles.label}>Mobile</ThemedText>
-            {/* <ThemedText style={styles.required}>*</ThemedText> */}
           </View>
-          <ProfileMobileInput />
-          <View style={styles.underline} />
+          <TextInput
+            value={user.phoneNumber || ''}
+            editable={false}
+            style={styles.input}
+            placeholderTextColor="#999"
+            keyboardType="phone-pad"
+          />
         </View>
+
+        {/* Change Password */}
         <View>
-            <ChangePasswordButton navigateTo='' />
+          <ChangePasswordButton navigateTo="" />
         </View>
 
         {/* Contact Info */}
-{/* Contact Info */}
-<View style={styles.contactWrapper}>
-  {/* Rows with underline */}
-<View style={[styles.contactRow, styles.contactRowUnderline]}>
-<Icon source="ticket-percent-outline" size={24} color="#fdb813" />
+        <View style={styles.contactWrapper}>
+          <View style={[styles.contactRow, styles.contactRowUnderline]}>
+            <Icon source="ticket-percent-outline" size={24} color="#fdb813" />
+            <ThemedText style={styles.contactTextLabel}>Voucher</ThemedText>
+          </View>
 
-  <ThemedText style={styles.contactTextLabel}>Voucher</ThemedText>
-</View>
+          <View style={[styles.contactRow, styles.contactRowUnderline]}>
+            <FontAwesome5 name="headset" size={24} color="#fdb813" />
+            <ThemedText style={styles.contactTextLabel}>Contact Us:</ThemedText>
+          </View>
+        </View>
 
+        <View style={styles.contactWrapper1}>
+          <View style={styles.contactRow1}>
+            <Feather name="phone-call" size={24} color="#fdb813" />
+            <ThemedText style={styles.contactTextLabel}>7777880880</ThemedText>
+          </View>
 
-  <View style={[styles.contactRow, styles.contactRowUnderline]}>
-    <FontAwesome5 name="headset" size={24} color="#fdb813" />
-    <ThemedText style={styles.contactTextLabel}>Contact Us:</ThemedText>
-  </View>
+          <View style={styles.contactRow1}>
+            <Entypo name="mail" size={24} color="#fdb813" />
+            <ThemedText style={styles.contactTextLabel}>support@cabbazar.com</ThemedText>
+          </View>
+        </View>
 
-</View>
-<View style={styles.contactWrapper1}>
-    {/* Rows without underline */}
-  <View style={styles.contactRow1}>
-    <Feather name="phone-call" size={24} color="#fdb813" />
-    <ThemedText style={styles.contactTextLabel}>7777880880</ThemedText>
-  </View>
-
-  <View style={styles.contactRow1}>
-    <Entypo name="mail" size={24} color="#fdb813" />
-    <ThemedText style={styles.contactTextLabel}>support@cabbazar.com</ThemedText>
-  </View>
-</View>
-
-
-        {/* Submit Button */}
+        {/* Logout */}
         <LogOutButton navigateTo="Login" />
       </ScrollView>
     </ThemedView>
@@ -110,7 +116,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 5,
-      paddingHorizontal: scaleWidth(30),
+    paddingHorizontal: scaleWidth(30),
   },
   scrollContent: {
     paddingHorizontal: scaleWidth(24),
@@ -118,7 +124,6 @@ const styles = StyleSheet.create({
   },
   inputWrapper: {
     marginBottom: scaleHeight(40),
-
   },
   labelRow: {
     flexDirection: 'row',
@@ -128,21 +133,14 @@ const styles = StyleSheet.create({
   label: {
     fontSize: scaleFont(18),
     fontWeight: '600',
-  color: '#000000',
-    // color: '#333',/
-  },
-  required: {
-    fontSize: scaleFont(16),
-    color: '#000',
-    marginLeft: 4,
-    marginTop: -5,
+    color: '#000000',
   },
   input: {
     fontSize: scaleFont(13),
     paddingVertical: scaleHeight(10),
     color: '#000',
     borderBottomWidth: 0.4,
-    borderBottomColor:'#000000',
+    borderBottomColor: '#000000',
   },
   underline: {
     height: 0.4,
@@ -152,37 +150,34 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(30),
     marginBottom: scaleHeight(10),
   },
- contactRow: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  marginBottom: scaleHeight(18),
-  paddingVertical: scaleHeight(6),
-},
- contactWrapper1: {
-
+  contactRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: scaleHeight(18),
+    paddingVertical: scaleHeight(6),
+  },
+  contactWrapper1: {
     marginBottom: scaleHeight(20),
   },
- contactRow1: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  marginBottom: scaleHeight(12),
-  // paddingVertical: scaleHeight(6),
-},
-contactRowUnderline: {
-  borderBottomWidth: 0.4,
-  borderBottomColor: '#000000',
-  paddingBottom: scaleHeight(16),
-  
-},
-contactTextLabel: {
-  fontSize: scaleFont(18),
-  color: '#000000',
-  marginLeft: scaleWidth(8),
-  fontWeight: '600',
-},
-
-  contactBold: {
-    fontWeight: '700',
-    color: '#000',
+  contactRow1: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: scaleHeight(12),
+  },
+  contactRowUnderline: {
+    borderBottomWidth: 0.4,
+    borderBottomColor: '#000000',
+    paddingBottom: scaleHeight(16),
+  },
+  contactTextLabel: {
+    fontSize: scaleFont(18),
+    color: '#000000',
+    marginLeft: scaleWidth(8),
+    fontWeight: '600',
+  },
+  loadingView: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

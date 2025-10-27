@@ -1,14 +1,64 @@
+import React, { useState } from 'react';
+import { StyleSheet, TextInput, TouchableOpacity, View, ActivityIndicator, Alert } from 'react-native';
 import { ThemedView, ThemedText } from '@/components/themed';
 import { scaleWidth, scaleHeight, scaleFont } from '@/shared/theme/scaling.constant';
-import React, { useState } from 'react';
-import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 import { Icon } from 'react-native-paper';
-import ProceedButton from './ProceedButton';
 import SignupCaptchaInput from './Signupcaptcha';
+import { useNavigation } from '@react-navigation/native';
+import { register } from '@/services/user/register';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 
+export default function FormSection({ phoneNumber }: { phoneNumber?: string }) {
+  const navigation = useNavigation<any>();
+  const { setToken } = useAuthStore();
 
-export default function FormSection() {
+  const [form, setForm] = useState({
+    name: '',
+    phoneNumber: phoneNumber || '', // ✅ Pre-fill from route param
+    email: '',
+    referralCode: '',
+  });
+
   const [agreed, setAgreed] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (key: string, value: string) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleSubmit = async () => {
+    if (!form.name || !form.phoneNumber) {
+      Alert.alert('Missing Fields', 'Name and phone number are required.');
+      return;
+    }
+    if (!agreed) {
+      Alert.alert('Agreement Required', 'Please agree to the Terms & Conditions.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      console.log("📤 Sending Register Request:", form);
+      const response = await register({
+        name: form.name,
+        phoneNumber: form.phoneNumber,
+        email: form.email,
+      });
+
+      console.log('✅ Registration success:', response);
+
+      if (response.token) {
+        await setToken(response.token);
+        Alert.alert('Success', 'Registration successful!');
+        navigation.navigate('Home');
+      } 
+    } catch (error: any) {
+      Alert.alert('Error', error.message || 'Registration failed.');
+      console.error('❌ Registration Error:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <ThemedView style={styles.formContainer}>
@@ -18,7 +68,25 @@ export default function FormSection() {
           <ThemedText style={styles.label}>Name</ThemedText>
           <ThemedText style={styles.required}>*</ThemedText>
         </ThemedView>
-        <TextInput placeholder="Enter your name here" style={styles.input} />
+        <TextInput
+          placeholder="Enter your name here"
+          style={styles.input}
+          value={form.name}
+          onChangeText={(text) => handleChange('name', text)}
+        />
+      </ThemedView>
+
+      {/* Phone (Read-only) */}
+      <ThemedView style={styles.inputWrapper}>
+        <ThemedView style={styles.labelRow}>
+          <ThemedText style={styles.label}>Phone Number</ThemedText>
+          <ThemedText style={styles.required}>*</ThemedText>
+        </ThemedView>
+        <TextInput
+          style={[styles.input, { color: '#555' }]}
+          value={form.phoneNumber}
+          editable={false} // ✅ User cannot change it
+        />
       </ThemedView>
 
       {/* Email */}
@@ -30,26 +98,15 @@ export default function FormSection() {
         <TextInput
           placeholder="Enter your email here"
           style={styles.input}
+          value={form.email}
+          onChangeText={(text) => handleChange('email', text)}
           keyboardType="email-address"
         />
       </ThemedView>
 
-      {/* Referral */}
-      <ThemedView style={styles.inputWrapper}>
-        <ThemedView style={styles.labelRow}>
-          <ThemedText style={styles.label}>Referral Code (Optional)</ThemedText>
-        </ThemedView>
-        <TextInput
-          placeholder="XXXXXXXXXXXXXXXXXXXX"
-          style={styles.input}
-          keyboardType="default"
-        />
-      </ThemedView>
-
-      {/* Captcha Input */}
+      {/* Referral + Captcha + Terms */}
       <SignupCaptchaInput />
 
-      {/* ✅ Terms & Conditions */}
       <TouchableOpacity
         style={styles.termsWrapper}
         onPress={() => setAgreed(!agreed)}
@@ -67,10 +124,19 @@ export default function FormSection() {
           <ThemedText style={styles.policyText}> Cancellation Policy</ThemedText>
         </View>
       </TouchableOpacity>
-      <ProceedButton navigateTo="Home" />
+
+      {/* Submit */}
+      <TouchableOpacity
+        style={[styles.button, loading && { opacity: 0.6 }]}
+        onPress={handleSubmit}
+        disabled={loading}
+      >
+        {loading ? <ActivityIndicator color="#000" /> : <ThemedText style={styles.text}>Proceed</ThemedText>}
+      </TouchableOpacity>
     </ThemedView>
   );
 }
+
 
 const styles = StyleSheet.create({
   formContainer: {
@@ -88,7 +154,6 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
 
-  // 📋 Inputs
   inputWrapper: {
     width: '100%',
     marginBottom: scaleHeight(40),
@@ -117,10 +182,9 @@ const styles = StyleSheet.create({
     color: '#000',
   },
 
-  // ✅ Terms section (clean alignment)
   termsWrapper: {
     flexDirection: 'row',
-    alignItems: 'flex-start', // align icon with first text line
+    alignItems: 'flex-start',
     marginTop: scaleHeight(20),
   },
   textContainer: {
@@ -137,8 +201,22 @@ const styles = StyleSheet.create({
   policyText: {
     marginTop: scaleHeight(5),
     fontSize: scaleFont(14),
-    color: '#800080', // 💜 Purple for "Cancellation Policy"
+    color: '#800080',
     fontWeight: '600',
   },
+  button: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fdb813',
+    borderRadius: scaleWidth(30),
+    paddingVertical: scaleHeight(12),
+    paddingHorizontal: scaleWidth(24),
+    marginTop: scaleHeight(30),
+    alignSelf: 'center',
+  },
+  text: {
+    color: '#000000',
+    fontSize: scaleFont(18),
+    fontWeight: '500',
+  },
 });
-
