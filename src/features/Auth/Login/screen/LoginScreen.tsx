@@ -10,27 +10,53 @@ import {
   StatusBar,
   StyleSheet,
   TouchableWithoutFeedback,
+  Alert,
 } from 'react-native';
 import MobileNumberInput from '../component/MobileNumberInput';
 import CaptchaInput from '../component/CaptchaInput';
 import StartButton from '../component/StartButton';
-import loginpage from '@/assets/images/Loginperfect.png'
+import loginpage from '@/assets/images/Loginperfect.png';
+import React, { useState } from 'react';
 
+import { useNavigation } from '@react-navigation/native';
 
+import { sendOtp } from '@/services/auth/login';
+import { useAuthStore } from '@/shared/store/useAuthStore';
 
 export default function LoginScreen() {
+  const navigation = useNavigation<any>();
+  const [mobileNumber, setMobileNumber] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { fcmToken } = useAuthStore();
+
+  const handleSendOtp = async () => {
+    if (!mobileNumber || mobileNumber.length < 10) {
+      Alert.alert('Invalid Number', 'Please enter a valid mobile number');
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const response = await sendOtp({
+        phoneNumber: mobileNumber,
+        fcmToken,
+      });
+
+      Alert.alert('Success', response.message);
+
+      // ✅ Navigate to OTP screen with masked phone number
+      navigation.navigate('Otp', { phoneNumber: response.phoneNumber });
+    } catch (error: any) {
+      Alert.alert('Error', error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>
-      <StatusBar
-        translucent
-        backgroundColor="transparent"
-        barStyle="dark-content"
-      />
-      <ImageBackground
-        source={loginpage}
-        style={styles.background}
-        resizeMode="cover"
-      >
+      <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
+      <ImageBackground source={loginpage} style={styles.background} resizeMode="cover">
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           style={styles.container}
@@ -42,7 +68,6 @@ export default function LoginScreen() {
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
             >
-              {/* Header */}
               <ThemedView style={styles.headerContainer}>
                 <ThemedText style={styles.title}>For a one-way</ThemedText>
                 <ThemedText style={styles.title}>outstation trip</ThemedText>
@@ -50,12 +75,15 @@ export default function LoginScreen() {
                 <ThemedText style={styles.title}>one way only.</ThemedText>
               </ThemedView>
 
-              {/* Form */}
               <ThemedView style={styles.formContainer}>
-                <MobileNumberInput />
+                <MobileNumberInput
+                  mobileNumber={mobileNumber}
+                  setMobileNumber={setMobileNumber}
+                />
+
                 <ThemedView style={styles.centeredSection}>
                   <CaptchaInput />
-                  <StartButton navigateTo="Otp" />
+                  <StartButton onPress={handleSendOtp} loading={loading} />
                 </ThemedView>
               </ThemedView>
             </ScrollView>
@@ -87,11 +115,9 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     width: '100%',
     marginBottom: scaleHeight(30),
-    backgroundColor: 'transparent',
   },
   title: {
     color: '#595353',
-    fontFamily: 'DM Sans',
     fontSize: scaleFont(38),
     fontWeight: '500',
     textAlign: 'left',
@@ -101,13 +127,10 @@ const styles = StyleSheet.create({
     width: '100%',
     alignItems: 'flex-start',
     gap: scaleHeight(28),
-    backgroundColor: 'transparent',
   },
   centeredSection: {
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'transparent',
   },
 });
-

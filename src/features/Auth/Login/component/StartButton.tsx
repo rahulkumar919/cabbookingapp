@@ -1,7 +1,6 @@
 import { EvilIcons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, ActivityIndicator } from 'react-native';
 import {
   ThemedText,
   ThemedTouchable,
@@ -14,28 +13,34 @@ import {
 
 interface StartButtonProps {
   text?: string;
-  navigateTo: string;
+  onPress: () => void; // 🔹 instead of navigateTo
+  loading?: boolean;
 }
 
 export default function StartButton({
   text = "Let's Get Started",
-  navigateTo,
+  onPress,
+  loading = false,
 }: StartButtonProps) {
-  const navigation = useNavigation<any>();
-
-  const handlePress = () => {
-    navigation.navigate(navigateTo);
-  };
-
   return (
-    <ThemedTouchable style={styles.button} onPress={handlePress}>
-      <ThemedText style={styles.text}>{text}</ThemedText>
-      <EvilIcons
-        name="arrow-right"
-        size={scaleFont(30)}
-        color="#000000"
-        style={styles.icon}
-      />
+    <ThemedTouchable
+      style={[styles.button, loading && { opacity: 0.6 }]}
+      onPress={!loading ? onPress : undefined}
+      disabled={loading}
+    >
+      {loading ? (
+        <ActivityIndicator color="#000" />
+      ) : (
+        <>
+          <ThemedText style={styles.text}>{text}</ThemedText>
+          <EvilIcons
+            name="arrow-right"
+            size={scaleFont(30)}
+            color="#000000"
+            style={styles.icon}
+          />
+        </>
+      )}
     </ThemedTouchable>
   );
 }
@@ -51,7 +56,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: scaleWidth(15),
     alignSelf: 'center',
     marginTop: scaleHeight(30),
-    // width: '100%',
   },
   text: {
     color: '#000000',
@@ -63,4 +67,3 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(2),
   },
 });
-

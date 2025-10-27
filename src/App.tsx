@@ -1,10 +1,12 @@
 import * as SplashScreen from 'expo-splash-screen';
+import * as Notifications from 'expo-notifications';
 import React, { useEffect, useState, useRef } from 'react';
-import { View, Animated, StyleSheet, Easing, Alert } from 'react-native';
+import { View, Animated, StyleSheet, Easing, Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import AppNavigator from '@/navigation/AppNavigator';
 import { onTokenRefresh } from '@react-native-firebase/messaging';
 import { initializeFirebase, setupBackgroundMessageHandler, getFcmToken, onForegroundMessage } from './shared/utils/firebase';
+import { registerForPushNotificationsAsync } from './shared/utils/notification';
 
 
 SplashScreen.preventAutoHideAsync();
@@ -17,31 +19,37 @@ export default function App() {
   useEffect(() => {
     const initializeApp = async () => {
       try {
-        // Initialize Firebase
         initializeFirebase();
-
-        // Setup background notification handler
         await setupBackgroundMessageHandler();
 
-        // Get and log FCM token
-        const token = await getFcmToken();
-        if (token) {
-          console.log('Initial FCM Token in App.tsx:', token);
-        } else {
-          console.warn('No FCM token retrieved');
-        }
+        // Get FCM token (for backend)
+        const fcmToken = await getFcmToken();
+        if (fcmToken) console.log('Initial FCM Token (Firebase):', fcmToken);
 
-        // Handle foreground notifications
-        const unsubscribeMessage = onForegroundMessage((message) => {
-          Alert.alert('New Notification', message.notification?.title || 'Notification');
+        // Get Expo Push token (for local notifications)
+        const expoPushToken = await registerForPushNotificationsAsync();
+        console.log('Expo Push Token (Local):', expoPushToken);
+
+        // Foreground FCM message → show local notification
+        const unsubscribeMessage = onForegroundMessage(async (message) => {
+          console.log('Foreground message:', message);
+
+          await Notifications.scheduleNotificationAsync({
+            content: {
+              title: message.notification?.title || 'Notification',
+              body: message.notification?.body || '',
+              data: message.data,
+              sound: 'default',
+            },
+            trigger: null,
+          });
         });
 
-        // Handle token refresh
         const unsubscribeToken = onTokenRefresh((token) => {
-          console.log('Refreshed FCM Token in App.tsx:', token);
+          console.log('Refreshed FCM Token:', token);
         });
 
-        // Start animation
+        // Splash animation
         Animated.parallel([
           Animated.timing(scale, {
             toValue: 1.2,
@@ -67,23 +75,14 @@ export default function App() {
           });
         });
 
-        // Cleanup listeners on unmount
         return () => {
           unsubscribeMessage();
           unsubscribeToken();
         };
       } catch (error) {
         console.error('App initialization error:', error);
-        // Proceed to hide splash screen to avoid hanging
-        Animated.timing(opacity, {
-          toValue: 0,
-          duration: 1000,
-          easing: Easing.in(Easing.ease),
-          useNativeDriver: true,
-        }).start(async () => {
-          await SplashScreen.hideAsync();
-          setShowAnimatedSplash(false);
-        });
+        await SplashScreen.hideAsync();
+        setShowAnimatedSplash(false);
       }
     };
 
@@ -95,13 +94,7 @@ export default function App() {
       <View style={styles.splashContainer}>
         <Animated.Image
           source={require('@/assets/images/logo-bazar.png')}
-          style={[
-            styles.logo,
-            {
-              opacity,
-              transform: [{ scale }],
-            },
-          ]}
+          style={[styles.logo, { opacity, transform: [{ scale }] }]}
           resizeMode="contain"
         />
       </View>

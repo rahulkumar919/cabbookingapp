@@ -23,10 +23,16 @@ import {
   View,
 } from 'react-native';
 
-export default function MobileNumberInput() {
+interface MobileNumberInputProps {
+  mobileNumber: string;
+  setMobileNumber: (value: string) => void;
+}
+
+export default function MobileNumberInput({ mobileNumber, setMobileNumber }: MobileNumberInputProps) {
   const [selectedCountry, setSelectedCountry] = useState(countriesDetails[1]);
   const [showCountryList, setShowCountryList] = useState(false);
-  const [mobileNumber, setMobileNumber] = useState('');
+
+
 
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>

@@ -1,6 +1,7 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from '@react-native-firebase/app';
 import { getMessaging, getToken, onMessage, Messaging, RemoteMessage, setBackgroundMessageHandler, onNotificationOpenedApp } from '@react-native-firebase/messaging';
 import { Alert, PermissionsAndroid, Platform } from 'react-native';
+import { useAuthStore } from '../store/useAuthStore';
 
 // Firebase configuration
 const firebaseConfig = {
@@ -69,6 +70,7 @@ export async function requestNotificationPermission(): Promise<boolean> {
   }
 }
 
+
 export async function getFcmToken(): Promise<string | null> {
   try {
     const hasPermission = await requestNotificationPermission();
@@ -80,6 +82,10 @@ export async function getFcmToken(): Promise<string | null> {
     const messagingInstance = getMessagingInstance();
     const token = await getToken(messagingInstance);
     console.log('FCM Token:', token);
+
+    // ✅ Save to Zustand
+    await useAuthStore.getState().setFcmToken(token);
+
     return token;
   } catch (error) {
     console.error('Error getting FCM token:', error);
