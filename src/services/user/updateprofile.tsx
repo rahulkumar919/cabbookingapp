@@ -1,4 +1,5 @@
 import { axiosInstance } from "@/shared/api/axiosInstance";
+import { useAuthStore } from "@/shared/store/useAuthStore";
 
 export interface UpdateProfileRequest {
   name?: string;
@@ -42,6 +43,11 @@ export const updateProfile = async (
       "/auth/updateProfile",
       data
     );
+
+    // ✅ Auto-refresh Zustand user after successful update
+    const { refreshUser } = useAuthStore.getState();
+    await refreshUser();
+
     return response.data;
   } catch (error: any) {
     console.error("Update Profile API Error:", error.response?.data || error.message);

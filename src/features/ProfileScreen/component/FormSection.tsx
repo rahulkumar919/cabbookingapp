@@ -1,16 +1,32 @@
-import { ThemedText, ThemedView } from '@/components/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
-import React from 'react';
-import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import { Icon } from 'react-native-paper';
-import LogOutButton from '@/features/Home/Maintab/utils/LogoutButton';
-import ChangePasswordButton from './ChangePassword';
-import { Entypo, Feather, FontAwesome5 } from '@expo/vector-icons';
-import { useAuthStore } from '@/shared/store/useAuthStore';
+import React, { useState } from "react";
+import {
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  TouchableOpacity,
+  View,
+  Alert,
+} from "react-native";
+import { ThemedText, ThemedView } from "@/components/themed";
+import { scaleFont, scaleHeight, scaleWidth } from "@/shared/theme/scaling.constant";
+import { Entypo, Feather, FontAwesome5 } from "@expo/vector-icons";
+import { Icon } from "react-native-paper";
+import LogOutButton from "@/features/Home/Maintab/utils/LogoutButton";
+import ChangePasswordButton from "./ChangePassword";
+import { useAuthStore } from "@/shared/store/useAuthStore";
+import { updateProfile } from "@/services/user/updateprofile";
 
 
 export default function FormSection() {
-  const { user } = useAuthStore();
+  const { user, setUser } = useAuthStore();
+  const [editable, setEditable] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const [formData, setFormData] = useState({
+    name: user?.name || "",
+    email: user?.email || "",
+    phoneNumber: user?.phoneNumber || "",
+  });
 
   if (!user) {
     return (
@@ -20,11 +36,57 @@ export default function FormSection() {
     );
   }
 
+  const handleEditToggle = async () => {
+    if (editable) {
+      // Save Mode
+      try {
+        setLoading(true);
+        const updatedData = await updateProfile({
+          name: formData.name,
+          email: formData.email,
+        });
+
+        setUser({
+          ...user,
+          name: updatedData.name,
+          email: updatedData.email,
+          updatedAt: updatedData.updatedAt,
+        });
+
+        Alert.alert("Success", updatedData.message || "Profile updated successfully!");
+      } catch (error: any) {
+        console.error("Profile update failed:", error);
+        Alert.alert("Error", error.message || "Failed to update profile");
+      } finally {
+        setLoading(false);
+        setEditable(false);
+      }
+    } else {
+      // Edit Mode
+      setEditable(true);
+    }
+  };
+
   return (
     <ThemedView style={styles.container}>
+      {/* ✅ Edit / Save Button — always on top & clickable */}
+      <TouchableOpacity
+        activeOpacity={0.7}
+        style={styles.editIcon}
+        onPress={handleEditToggle}
+        disabled={loading}
+      >
+        {editable ? (
+          <Feather name="save" size={26} color={loading ? "#ccc" : "#fdb813"} />
+        ) : (
+          <Feather name="edit" size={26} color="#fdb813" />
+        )}
+      </TouchableOpacity>
+
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
       >
         {/* Full Name */}
         <View style={styles.inputWrapper}>
@@ -32,9 +94,11 @@ export default function FormSection() {
             <ThemedText style={styles.label}>Name</ThemedText>
           </View>
           <TextInput
-            value={user.name || ''}
-            editable={false}
-            style={styles.input}
+            value={formData.name}
+            editable={editable}
+            onChangeText={(text) => setFormData({ ...formData, name: text })}
+            style={[styles.input, editable && styles.editableInput]}
+            placeholder="Enter your name"
             placeholderTextColor="#999"
           />
         </View>
@@ -45,9 +109,11 @@ export default function FormSection() {
             <ThemedText style={styles.label}>Email</ThemedText>
           </View>
           <TextInput
-            value={user.email || 'N/A'}
-            editable={false}
-            style={styles.input}
+            value={formData.email}
+            editable={editable}
+            onChangeText={(text) => setFormData({ ...formData, email: text })}
+            style={[styles.input, editable && styles.editableInput]}
+            placeholder="Enter your email"
             placeholderTextColor="#999"
             keyboardType="email-address"
           />
@@ -59,8 +125,8 @@ export default function FormSection() {
             <ThemedText style={styles.label}>Mobile</ThemedText>
           </View>
           <TextInput
-            value={user.phoneNumber || ''}
-            editable={false}
+            value={formData.phoneNumber}
+            editable={false} // Mobile is locked
             style={styles.input}
             placeholderTextColor="#999"
             keyboardType="phone-pad"
@@ -107,52 +173,62 @@ export default function FormSection() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderTopLeftRadius: 70,
     borderTopRightRadius: 70,
     marginTop: -scaleHeight(50),
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 5,
     paddingHorizontal: scaleWidth(30),
   },
+  editIcon: {
+    position: "absolute",
+    top: scaleHeight(20),
+    right: scaleWidth(30),
+    zIndex: 100, // ✅ Ensures button is on top
+    backgroundColor: "white",
+    padding: 8,
+    borderRadius: 20,
+    elevation: 5,
+  },
   scrollContent: {
     paddingHorizontal: scaleWidth(24),
-    paddingVertical: scaleHeight(30),
+    paddingVertical: scaleHeight(50),
   },
   inputWrapper: {
     marginBottom: scaleHeight(40),
   },
   labelRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: scaleHeight(8),
   },
   label: {
     fontSize: scaleFont(18),
-    fontWeight: '600',
-    color: '#000000',
+    fontWeight: "600",
+    color: "#000000",
   },
   input: {
     fontSize: scaleFont(13),
     paddingVertical: scaleHeight(10),
-    color: '#000',
+    color: "#000",
     borderBottomWidth: 0.4,
-    borderBottomColor: '#000000',
+    borderBottomColor: "#000000",
   },
-  underline: {
-    height: 0.4,
-    backgroundColor: '#000000',
+  editableInput: {
+    borderBottomColor: "#fdb813",
+    borderBottomWidth: 1.5,
   },
   contactWrapper: {
     marginTop: scaleHeight(30),
     marginBottom: scaleHeight(10),
   },
   contactRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: scaleHeight(18),
     paddingVertical: scaleHeight(6),
   },
@@ -160,24 +236,24 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(20),
   },
   contactRow1: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: scaleHeight(12),
   },
   contactRowUnderline: {
     borderBottomWidth: 0.4,
-    borderBottomColor: '#000000',
+    borderBottomColor: "#000000",
     paddingBottom: scaleHeight(16),
   },
   contactTextLabel: {
     fontSize: scaleFont(18),
-    color: '#000000',
+    color: "#000000",
     marginLeft: scaleWidth(8),
-    fontWeight: '600',
+    fontWeight: "600",
   },
   loadingView: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
 });

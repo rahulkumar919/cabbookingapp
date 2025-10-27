@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getUser } from "@/services/user/getuser";
 
 interface UserData {
   id: string;
@@ -30,10 +31,10 @@ interface AuthState {
   setFcmToken: (token: string | null) => Promise<void>;
   setUser: (user: UserData | null) => void;
   clearAuth: () => Promise<void>;
+  refreshUser: () => Promise<void>;
 }
 
-// ✅ Zustand store
-export const useAuthStore = create<AuthState>((set) => ({
+export const useAuthStore = create<AuthState>((set, get) => ({
   token: null,
   fcmToken: null,
   user: null,
@@ -66,6 +67,16 @@ export const useAuthStore = create<AuthState>((set) => ({
       set({ token: null, fcmToken: null, user: null });
     } catch (error) {
       console.error("Error clearing tokens:", error);
+    }
+  },
+
+  refreshUser: async () => {
+    try {
+      const data = await getUser();
+      set({ user: data });
+      console.log("✅ Zustand refreshed user data:", data);
+    } catch (error) {
+      console.error("❌ Failed to refresh user:", error);
     }
   },
 }));
