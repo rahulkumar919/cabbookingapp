@@ -1,13 +1,11 @@
-// ✅ Expo-compatible Firebase + Notifications setup
-
+// ✅ firebase.ts — Expo + Firebase setup for real FCM token
 import { initializeApp, getApps, getApp } from "firebase/app";
-import { getMessaging, getToken, onMessage } from "firebase/messaging";
+import { getMessaging, getToken, onMessage, isSupported } from "firebase/messaging";
 import * as Notifications from "expo-notifications";
 import * as Device from "expo-device";
 import { Platform } from "react-native";
-import Constants from "expo-constants";
 
-// Your Firebase config
+// 🚀 Firebase config
 const firebaseConfig = {
   apiKey: "AIzaSyBfv6-h37DTo3jdqv8DdDq_FoLAOXDNksw",
   authDomain: "taxibazar-d45c2.firebaseapp.com",
@@ -17,6 +15,7 @@ const firebaseConfig = {
   appId: "1:869702217365:android:dfca727ce6d971a6f2f59c",
 };
 
+// 🔥 Initialize Firebase only once
 let firebaseApp;
 if (!getApps().length) {
   firebaseApp = initializeApp(firebaseConfig);
@@ -26,10 +25,10 @@ if (!getApps().length) {
 
 export { firebaseApp };
 
-// ✅ Request permissions & get Expo Push Token
-export async function registerForPushNotificationsAsync() {
+// ✅ Request permissions and get real FCM token
+export async function registerForPushNotificationsAsync(): Promise<string | null> {
   if (!Device.isDevice) {
-    console.warn("Must use physical device for Push Notifications");
+    console.warn("❌ Must use physical device for Push Notifications");
     return null;
   }
 
@@ -42,26 +41,38 @@ export async function registerForPushNotificationsAsync() {
   }
 
   if (finalStatus !== "granted") {
-    alert("Failed to get push notification permissions!");
+    alert("⚠️ Failed to get notification permissions!");
     return null;
   }
 
-  const token = (await Notifications.getExpoPushTokenAsync({
-    projectId: Constants.expoConfig?.extra?.eas?.projectId,
-  })).data;
+  try {
+    if (Platform.OS === "android") {
+      await Notifications.setNotificationChannelAsync("default", {
+        name: "default",
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: "#FF231F7C",
+      });
+    }
 
-  console.log("Expo Push Token:", token);
+    // ✅ Check if messaging is supported (needed for web/native distinction)
+    const supported = await isSupported();
+    if (!supported) {
+      console.warn("⚠️ Firebase Messaging not supported on this platform");
+      return null;
+    }
 
-  if (Platform.OS === "android") {
-    await Notifications.setNotificationChannelAsync("default", {
-      name: "default",
-      importance: Notifications.AndroidImportance.MAX,
-      vibrationPattern: [0, 250, 250, 250],
-      lightColor: "#FF231F7C",
+    const messaging = getMessaging(firebaseApp);
+    const fcmToken = await getToken(messaging, {
+      vapidKey: "YOUR_WEB_PUSH_CERTIFICATE_KEY_HERE", // Replace with your Firebase Web Push key
     });
-  }
 
-  return token;
+    console.log("🔥 Real FCM Token:", fcmToken);
+    return fcmToken;
+  } catch (error) {
+    console.error("🚨 Error getting FCM token:", error);
+    return null;
+  }
 }
 
 // ✅ Foreground message handler
@@ -72,5 +83,15 @@ export function setupForegroundNotificationHandler() {
       shouldPlaySound: true,
       shouldSetBadge: false,
     }),
+  });
+
+  // 👂 Listen for foreground FCM messages
+  isSupported().then((supported) => {
+    if (supported) {
+      const messaging = getMessaging(firebaseApp);
+      onMessage(messaging, (payload) => {
+        console.log("📩 Foreground FCM message received:", payload);
+      });
+    }
   });
 }

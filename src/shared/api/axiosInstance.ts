@@ -1,23 +1,18 @@
-import axios from 'axios';
-import { useAuthStore } from '../store/useAuthStore';
+import axios from "axios";
+import { getAccessToken } from "../utils/authHelper.utils";
 
-export const apiUrl = 'http://192.168.29.8:3000/api';
+
+export const apiUrl = "http://192.168.29.8:3000/api"; // your LAN IP
 
 export const axiosInstance = axios.create({
   baseURL: apiUrl,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  headers: { "Content-Type": "application/json" },
 });
 
-// Attach auth token from Zustand
-axiosInstance.interceptors.request.use(
-  async (config) => {
-    const { token } = useAuthStore.getState(); // ✅ Get token directly from Zustand state
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
+// ✅ Attach token from AsyncStorage before each request
+axiosInstance.interceptors.request.use(async (config) => {
+  const token = await getAccessToken(); // <— check if this actually returns a valid JWT
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  else console.warn("⚠️ No token found before request:", config.url);
+  return config;
+});

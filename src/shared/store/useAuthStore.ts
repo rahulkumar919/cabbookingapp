@@ -1,6 +1,5 @@
 import { create } from "zustand";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getUser } from "@/services/user/getuser";
 
 interface UserData {
   id: string;
@@ -72,20 +71,25 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   refreshUser: async () => {
     try {
+      const { getUser } = await import("@/services/user/getuser");
       const data = await getUser();
       set({ user: data });
-      console.log("✅ Zustand refreshed user data:", data);
+      console.log("✅ Zustand refreshed user data");
     } catch (error) {
       console.error("❌ Failed to refresh user:", error);
     }
   },
 }));
 
-// ✅ Initialize persisted values
+// ✅ Silent rehydration (no console spam)
 (async () => {
-  const [token, fcmToken] = await Promise.all([
-    AsyncStorage.getItem("token"),
-    AsyncStorage.getItem("fcmToken"),
-  ]);
-  useAuthStore.setState({ token, fcmToken });
+  try {
+    const [token, fcmToken] = await Promise.all([
+      AsyncStorage.getItem("token"),
+      AsyncStorage.getItem("fcmToken"),
+    ]);
+    useAuthStore.setState({ token, fcmToken });
+  } catch (error) {
+    console.error("Error loading stored tokens:", error);
+  }
 })();

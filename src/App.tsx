@@ -3,12 +3,11 @@ import React, { useEffect, useState, useRef } from 'react';
 import { View, Animated, StyleSheet, Easing } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import AppNavigator from '@/navigation/AppNavigator';
-import {
-  registerForPushNotificationsAsync,
-  setupNotificationListeners,
-} from './shared/utils/notification';
+import { useAuthStore } from './shared/store/useAuthStore';
+import { registerForPushNotificationsAsync } from './shared/utils/firebase';
+import { setupNotificationListeners } from './shared/utils/notification';
 
-// ⛔ Prevent auto-hiding splash before animation completes
+
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
@@ -19,17 +18,21 @@ export default function App() {
   useEffect(() => {
     const initializeApp = async () => {
       try {
-        // ✅ 1️⃣ Register for push notifications
-        const expoPushToken = await registerForPushNotificationsAsync();
-        if (expoPushToken) {
-          console.log('✅ Registered for notifications. Token:', expoPushToken);
-          // Optionally: send token to backend for targeted notifications
+        const { setFcmToken, token } = useAuthStore.getState();
+
+        // ✅ Register for real FCM token (Expo + Firebase)
+        const fcmToken = await registerForPushNotificationsAsync();
+        if (fcmToken) {
+          await setFcmToken(fcmToken);
         }
 
-        // ✅ 2️⃣ Setup foreground + tap listeners
-        const unsubscribeNotifications = setupNotificationListeners();
+        console.log('Auth Token:', token || 'undefined');
+        console.log('🔥 Real FCM Token:', fcmToken || 'undefined');
 
-        // ✅ 3️⃣ Run splash animation
+        // ✅ Setup foreground + response notification handlers
+        const unsubscribe = setupNotificationListeners();
+
+        // ✅ Splash animation
         Animated.parallel([
           Animated.timing(scale, {
             toValue: 1.2,
@@ -55,10 +58,7 @@ export default function App() {
           });
         });
 
-        // ✅ Cleanup notification listeners on unmount
-        return () => {
-          unsubscribeNotifications();
-        };
+        return unsubscribe;
       } catch (error) {
         console.error('🚨 App initialization error:', error);
         await SplashScreen.hideAsync();
