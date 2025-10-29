@@ -1,23 +1,17 @@
-// firebase.ts
-import { firebase } from '@react-native-firebase/app';
+// src/shared/utils/firebase.ts
 import messaging from '@react-native-firebase/messaging';
+import * as Notifications from 'expo-notifications';
+import { Platform, Alert } from 'react-native';
 
-// ✅ Firebase configuration (only needed if not auto-initialized from google-services.json)
-const firebaseConfig = {
-  apiKey: "AIzaSyBfv6-h37DTo3jdqv8DdDq_FoLAOXDNksw",
-  authDomain: "taxibazar-d45c2.firebaseapp.com",
-  projectId: "taxibazar-d45c2",
-  storageBucket: "taxibazar-d45c2.firebasestorage.app",
-  messagingSenderId: "869702217365",
-  appId: "1:869702217365:android:dfca727ce6d971a6f2f59c",
-};
+// Configure notification behavior
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+  }),
+});
 
-// Initialize Firebase if not already done
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
-}
-
-// ✅ Request permission and get real FCM token
 export async function registerForPushNotificationsAsync(): Promise<string | null> {
   try {
     const authStatus = await messaging().requestPermission();
@@ -26,24 +20,39 @@ export async function registerForPushNotificationsAsync(): Promise<string | null
       authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
     if (!enabled) {
-      console.warn('❌ Notification permission not granted');
+      console.warn('Notification permission not granted');
       return null;
     }
 
-    // ✅ Get the real FCM token
     const fcmToken = await messaging().getToken();
-    console.log('🔥 Real FCM Token:', fcmToken);
-
+    console.log('Real FCM Token:', fcmToken);
     return fcmToken;
   } catch (error) {
-    console.error('🚨 Error fetching FCM token:', error);
+    console.error('Error fetching FCM token:', error);
     return null;
   }
 }
 
-// ✅ Optional foreground listener
+// FOREGROUND: Show local notification using expo-notifications
 export function setupForegroundNotificationHandler() {
-  return messaging().onMessage(async (remoteMessage:any) => {
-    console.log('📩 FCM message received in foreground:', remoteMessage);
+  return messaging().onMessage(async (remoteMessage) => {
+    console.log('FCM Foreground Message:', remoteMessage);
+
+    const { title, body } = remoteMessage.notification || {};
+
+    // Show notification in foreground
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: title || 'New Message',
+        body: body || 'Tap to open',
+        sound: true,
+      },
+      trigger: null, // Show immediately
+    });
   });
 }
+
+// Background handler (Android shows FCM notification automatically)
+messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+  console.log('FCM Background Message:', remoteMessage);
+});

@@ -24,10 +24,6 @@
       "versionCode": 1,
       "googleServicesFile": "./google-services.json"
     },
-    "plugins": [
-      "@react-native-firebase/app",
-      "@react-native-firebase/messaging"
-    ],
     "web": {
       "favicon": "./src/assets/images/favicon.png"
     },

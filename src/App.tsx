@@ -18,6 +18,7 @@ export default function App() {
   useEffect(() => {
     const initializeApp = async () => {
       try {
+    
         const { setFcmToken, token } = useAuthStore.getState();
 
         // ✅ Get real FCM token via Firebase
