@@ -2,7 +2,7 @@ import axios from "axios";
 import { getAccessToken } from "../utils/authHelper.utils";
 
 
-export const apiUrl = "http://192.168.29.8:3000/api"; // your LAN IP
+export const apiUrl = "http://192.168.29.28:3000/api"; // your LAN IP
 
 export const axiosInstance = axios.create({
   baseURL: apiUrl,

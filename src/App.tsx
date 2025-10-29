@@ -4,8 +4,8 @@ import { View, Animated, StyleSheet, Easing } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import AppNavigator from '@/navigation/AppNavigator';
 import { useAuthStore } from './shared/store/useAuthStore';
-import { registerForPushNotificationsAsync } from './shared/utils/firebase';
-import { setupNotificationListeners } from './shared/utils/notification';
+import { registerForPushNotificationsAsync, setupForegroundNotificationHandler } from './shared/utils/firebase';
+
 
 
 SplashScreen.preventAutoHideAsync();
@@ -20,7 +20,7 @@ export default function App() {
       try {
         const { setFcmToken, token } = useAuthStore.getState();
 
-        // ✅ Register for real FCM token (Expo + Firebase)
+        // ✅ Get real FCM token via Firebase
         const fcmToken = await registerForPushNotificationsAsync();
         if (fcmToken) {
           await setFcmToken(fcmToken);
@@ -29,8 +29,8 @@ export default function App() {
         console.log('Auth Token:', token || 'undefined');
         console.log('🔥 Real FCM Token:', fcmToken || 'undefined');
 
-        // ✅ Setup foreground + response notification handlers
-        const unsubscribe = setupNotificationListeners();
+        // ✅ Setup foreground FCM message listener
+        const unsubscribe = setupForegroundNotificationHandler();
 
         // ✅ Splash animation
         Animated.parallel([
