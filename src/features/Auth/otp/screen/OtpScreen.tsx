@@ -26,42 +26,39 @@ export default function OtpScreen() {
 
   const [otp, setOtp] = useState("");
   const [loading, setLoading] = useState(false);
-  const { setToken } = useAuthStore();
+  const { login } = useAuthStore(); // Use login() instead of setToken()
 
-const handleVerifyOtp = async () => {
-  if (!otp || otp.length < 4) {
-    Alert.alert("Invalid OTP", "Please enter a valid OTP.");
-    return;
-  }
-
-  console.log("📤 Sending verify OTP request:", { phoneNumber, otp });
-  setLoading(true);
-
-  try {
-    const response = await verifyOtp({ phoneNumber, otp });
-    const { token, user, newUser } = response.data;
-
-    // Store token in Zustand
-    await setToken(token);
-    console.log("✅ Auth Token saved:", token);
-    console.log("✅ Zustand store state:", useAuthStore.getState());
-
-    Alert.alert("Success", response.message);
-
-    // ✅ Navigate based on newUser flag
-    if (newUser) {
-  navigation.navigate("Signup", { phoneNumber: user.phoneNumber });// Pass user data if needed
-    } else {
-      navigation.navigate("Home");
+  const handleVerifyOtp = async () => {
+    if (!otp || otp.length < 4) {
+      Alert.alert("Invalid OTP", "Please enter a valid OTP.");
+      return;
     }
 
-  } catch (error: any) {
-    Alert.alert("Error", error.message || "Failed to verify OTP.");
-  } finally {
-    setLoading(false);
-  }
-};
+    console.log("Sending verify OTP request:", { phoneNumber, otp });
+    setLoading(true);
 
+    try {
+      const response = await verifyOtp({ phoneNumber, otp });
+      const { token, user, newUser } = response.data;
+
+      // Use login() which saves token + refreshes user
+      await login(token);
+      console.log("Auth Token saved & user refreshed",token);
+
+      Alert.alert("Success", response.message);
+
+      // Navigate based on newUser flag
+      if (newUser) {
+        navigation.navigate("Signup", { phoneNumber: user.phoneNumber });
+      } else {
+        navigation.navigate("Home");
+      }
+    } catch (error: any) {
+      Alert.alert("Error", error.message || "Failed to verify OTP.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>
@@ -116,7 +113,7 @@ const handleVerifyOtp = async () => {
   );
 }
 
-
+// styles remain unchanged
 const styles = StyleSheet.create({
   background: { flex: 1, width: "100%", height: "100%" },
   container: { flex: 1, backgroundColor: "transparent" },

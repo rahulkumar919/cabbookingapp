@@ -14,11 +14,10 @@ import { Icon } from "react-native-paper";
 import LogOutButton from "@/features/Home/Maintab/utils/LogoutButton";
 import ChangePasswordButton from "./ChangePassword";
 import { useAuthStore } from "@/shared/store/useAuthStore";
-import { updateProfile } from "@/services/user/updateprofile";
-
+import { updateProfile } from "@/services/user/updateprofile"; // Uses PUT + updateUserLocally
 
 export default function FormSection() {
-  const { user, setUser } = useAuthStore();
+  const { user } = useAuthStore(); // Only read user
   const [editable, setEditable] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -46,13 +45,7 @@ export default function FormSection() {
           email: formData.email,
         });
 
-        setUser({
-          ...user,
-          name: updatedData.name,
-          email: updatedData.email,
-          updatedAt: updatedData.updatedAt,
-        });
-
+        // No need to call setUser() — updateProfile already calls updateUserLocally()
         Alert.alert("Success", updatedData.message || "Profile updated successfully!");
       } catch (error: any) {
         console.error("Profile update failed:", error);
@@ -69,7 +62,7 @@ export default function FormSection() {
 
   return (
     <ThemedView style={styles.container}>
-      {/* ✅ Edit / Save Button — always on top & clickable */}
+      {/* Edit / Save Button — always on top & clickable */}
       <TouchableOpacity
         activeOpacity={0.7}
         style={styles.editIcon}
@@ -188,7 +181,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: scaleHeight(20),
     right: scaleWidth(30),
-    zIndex: 100, // ✅ Ensures button is on top
+    zIndex: 100,
     backgroundColor: "white",
     padding: 8,
     borderRadius: 20,

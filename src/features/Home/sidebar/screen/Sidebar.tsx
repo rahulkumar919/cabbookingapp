@@ -1,16 +1,10 @@
+// src/features/Home/sidebar/screen/DrawerMenu.tsx
+import { useAuthStore } from "@/shared/store/useAuthStore";
 import { scaleFont, scaleHeight, scaleWidth } from "@/shared/theme/scaling.constant";
 import { useNavigation } from "@react-navigation/native";
-import React from "react";
-import {
-  FlatList,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import React, { useEffect } from "react";
+import { FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import LogOutButton from "../../Maintab/utils/LogoutButton";
-import { useAuthStore } from "@/shared/store/useAuthStore";
-// ✅ import Zustand store
 
 const menuItems = [
   { title: "Home", route: "Home" },
@@ -26,26 +20,40 @@ const menuItems = [
 ];
 
 export default function DrawerMenu({ onClose }: { onClose: () => void }) {
-  const navigation = useNavigation();
-  const { user } = useAuthStore(); // ✅ get user data from store
+  const navigation = useNavigation<any>();
+  const { user, refreshUser, isLoading } = useAuthStore();
+
+  // Refresh user every time drawer opens
+  useEffect(() => {
+    refreshUser();
+  }, [refreshUser]);
 
   const handleNavigate = (route: string) => {
     onClose();
     setTimeout(() => {
-      navigation.navigate(route as never);
+      navigation.navigate(route);
     }, 200);
   };
 
   return (
     <View style={styles.drawerContainer}>
-      {/* ✅ Header with dynamic user data */}
+      {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.userName}>
-          {user?.name || "Guest User"}
-        </Text>
-        <Text style={styles.userEmail}>
-          {user?.email || "No email provided"}
-        </Text>
+        {isLoading ? (
+          <>
+            <Text style={styles.userName}>Loading...</Text>
+            <Text style={styles.userEmail}>Please wait</Text>
+          </>
+        ) : (
+          <>
+            <Text style={styles.userName}>
+              {user?.name || "Guest User"}
+            </Text>
+            <Text style={styles.userEmail}>
+              {user?.email || "No email provided"}
+            </Text>
+          </>
+        )}
       </View>
 
       {/* Menu List */}
@@ -53,10 +61,7 @@ export default function DrawerMenu({ onClose }: { onClose: () => void }) {
         data={menuItems}
         keyExtractor={(item) => item.title}
         renderItem={({ item, index }) => (
-          <TouchableOpacity
-            onPress={() => handleNavigate(item.route)}
-            activeOpacity={0.7}
-          >
+          <TouchableOpacity onPress={() => handleNavigate(item.route)} activeOpacity={0.7}>
             <View style={{ marginTop: index === 0 ? scaleHeight(20) : 0 }}>
               <View
                 style={[
@@ -74,7 +79,7 @@ export default function DrawerMenu({ onClose }: { onClose: () => void }) {
             <LogOutButton />
           </View>
         )}
-        contentContainerStyle={{ paddingTop: 0, paddingBottom: scaleHeight(20) }}
+        contentContainerStyle={{ paddingBottom: scaleHeight(20) }}
       />
     </View>
   );
@@ -89,14 +94,18 @@ const styles = StyleSheet.create({
     backgroundColor: "#fdb813",
     paddingVertical: scaleHeight(30),
     paddingHorizontal: scaleWidth(20),
+    justifyContent: "center",
   },
   userName: {
     fontSize: scaleFont(22),
     fontWeight: "600",
+    color: "#000",
   },
   userEmail: {
     fontSize: scaleFont(16),
     marginTop: scaleHeight(5),
+    color: "#000",
+    opacity: 0.8,
   },
   menuItem: {
     paddingVertical: scaleHeight(12),
@@ -104,6 +113,7 @@ const styles = StyleSheet.create({
   },
   menuText: {
     fontSize: scaleFont(16),
+    color: "#000",
   },
   logoutWrapper: {
     marginTop: scaleHeight(10),

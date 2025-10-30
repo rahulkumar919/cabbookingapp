@@ -39,37 +39,38 @@ export default function AppNavigator() {
   const token = useAuthStore((state) => state.token);
   const isMounted = useRef(false);
 
-  useEffect(() => {
-    // ✅ Navigate based on Zustand auth state
-    const unsubscribe = useAuthStore.subscribe((state) => {
+useEffect(() => {
+  const unsubscribe = useAuthStore.subscribe(
+    (state) => state.token, // ✅ only listen to token
+    (token, prevToken) => {
       if (!isMounted.current) return;
-
-      if (!state.token) {
+      
+      if (!token) {
         console.log("🔒 No token — navigating to LoginScreen");
         navigationRef.navigate("Login");
-      } else {
+      } else if (token !== prevToken) {
         console.log("🔓 Token found — navigating to HomeScreen");
         navigationRef.navigate("Home");
       }
-    });
-
-    isMounted.current = true;
-    return () => {
-      unsubscribe();
-      isMounted.current = false;
-    };
-  }, [navigationRef]);
-
-  useEffect(() => {
-    // ✅ Initial route logic
-    if (navigationRef.isReady()) {
-      if (token) {
-        navigationRef.navigate("Home");
-      } else {
-        navigationRef.navigate("Login");
-      }
     }
-  }, [token, navigationRef]);
+  );
+
+  isMounted.current = true;
+  return () => {
+    unsubscribe();
+    isMounted.current = false;
+  };
+}, [navigationRef]);
+
+
+useEffect(() => {
+  if (!navigationRef.isReady()) return;
+  if (token) {
+    navigationRef.navigate("Home");
+  } else {
+    navigationRef.navigate("Login");
+  }
+}, [token, navigationRef]);
 
   return (
     <NavigationContainer ref={navigationRef}>

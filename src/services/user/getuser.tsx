@@ -1,12 +1,9 @@
-// api/getUser.ts
 import { axiosInstance } from "@/shared/api/axiosInstance";
-import { useAuthStore } from "@/shared/store/useAuthStore";
-// adjust path as needed
 
-export interface GetUserResponse {
+export interface UserProfile {
   id: string;
   phoneNumber: string;
-  name: string;
+  name?: string | null;
   email?: string | null;
   isVerified: boolean;
   isActive: boolean;
@@ -22,25 +19,17 @@ export interface GetUserResponse {
   lastLogin?: string;
   createdAt: string;
   updatedAt: string;
+  token?: string;
 }
 
-export const getUser = async (): Promise<GetUserResponse> => {
-  try {
-    const token = useAuthStore.getState().token; // ✅ get token from store
-    if (!token) throw new Error("No auth token found");
+export const getUser = async (): Promise<UserProfile> => {
+  const { data } = await axiosInstance.get('/auth/user');
+  console.log('getUser raw →', data);
 
-    const response = await axiosInstance.get("/auth/user", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
+  // API shape: { success, message, data: { …user } }
+  const user = data?.data;
+  
+  if (!user?.id) throw new Error('Invalid user payload');
 
-    return response.data.data; // ✅ Assuming your API response has { data: {...user} }
-  } catch (error: any) {
-    console.error("Get User API Error:", error.response?.data || error.message);
-    throw new Error(
-      error.response?.data?.message ||
-        "Failed to fetch user profile"
-    );
-  }
+  return user;
 };

@@ -1,6 +1,12 @@
+
+
+/* -------------------------------------------------------------------------- */
+/*                               Request / Response                           */
+
 import { axiosInstance } from "@/shared/api/axiosInstance";
 import { useAuthStore } from "@/shared/store/useAuthStore";
 
+/* -------------------------------------------------------------------------- */
 export interface UpdateProfileRequest {
   name?: string;
   email?: string;
@@ -35,26 +41,53 @@ export interface UpdateProfileResponse {
   message: string;
 }
 
+/* -------------------------------------------------------------------------- */
+/*                               Service Function                              */
+/* -------------------------------------------------------------------------- */
+/**
+ * 1. Sends the PUT request
+ * 2. **Instantly** patches the Zustand store → UI updates immediately
+ * 3. Returns the fresh user payload
+ *
+ * No circular import – `axiosInstance` only reads the token from `storage`
+ * (see axiosInstance.ts – it must import `storage`, **not** `useAuthStore`).
+ */
 export const updateProfile = async (
   data: UpdateProfileRequest
 ): Promise<UpdateProfileResponse> => {
   try {
-    const response = await axiosInstance.put<UpdateProfileResponse>(
-      "/auth/updateProfile",
+    // --------------------------------------------------------------------
+    // 1. API call
+    // --------------------------------------------------------------------
+    const response = await axiosInstance.put<{ data: UpdateProfileResponse }>(
+      '/auth/updateProfile',
       data
     );
 
-    // ✅ Auto-refresh Zustand user after successful update
-    const { refreshUser } = useAuthStore.getState();
-    await refreshUser();
+    const updatedUser = response.data.data;
 
-    return response.data;
+    // --------------------------------------------------------------------
+    // 2. Optimistic local update (instant UI)
+    // --------------------------------------------------------------------
+    useAuthStore.getState().updateUserLocally(updatedUser);
+
+    // --------------------------------------------------------------------
+    // 3. (Optional) Pull latest fields from server (token, lastLogin, …)
+    // --------------------------------------------------------------------
+    // await useAuthStore.getState().refreshUser();
+
+    return updatedUser;
   } catch (error: any) {
-    console.error("Update Profile API Error:", error.response?.data || error.message);
-    const message =
+    // --------------------------------------------------------------------
+    // 4. Friendly error handling
+    // --------------------------------------------------------------------
+    console.error('Update Profile API Error:', error.response?.data || error.message);
+
+    const msg =
       error.response?.data?.message ||
       error.response?.data?.error?.message ||
-      "Failed to update profile";
-    throw new Error(message);
+      'Failed to update profile';
+
+    throw new Error(msg);
   }
 };

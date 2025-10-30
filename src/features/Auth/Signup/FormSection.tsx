@@ -26,39 +26,59 @@ export default function FormSection({ phoneNumber }: { phoneNumber?: string }) {
     setForm((prev) => ({ ...prev, [key]: value }));
   };
 
-  const handleSubmit = async () => {
-    if (!form.name || !form.phoneNumber) {
-      Alert.alert('Missing Fields', 'Name and phone number are required.');
-      return;
-    }
-    if (!agreed) {
-      Alert.alert('Agreement Required', 'Please agree to the Terms & Conditions.');
-      return;
-    }
+const handleSubmit = async () => {
+  if (!form.name || !form.phoneNumber) {
+    Alert.alert('Missing Fields', 'Name and phone number are required.');
+    return;
+  }
 
-    setLoading(true);
-    try {
-      console.log("📤 Sending Register Request:", form);
-      const response = await register({
-        name: form.name,
-        phoneNumber: form.phoneNumber,
-        email: form.email,
+  if (!agreed) {
+    Alert.alert('Agreement Required', 'Please agree to the Terms & Conditions.');
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    console.log("📤 Sending Register Request:", form);
+
+    const response = await register({
+      name: form.name,
+      phoneNumber: form.phoneNumber,
+      email: form.email,
+      preferences: { language: 'en', notifications: { sms: true, email: true } },
+    });
+
+    console.log("✅ Registration success:", response);
+
+    const { token, user } = response;
+
+    if (token) {
+      // ✅ Store token + user in Zustand and navigate to Home
+      await useAuthStore.getState().login(token);
+      useAuthStore.getState().updateUserLocally(user);
+
+      Alert.alert("Success", "Registration successful. Welcome!");
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Home" }],
       });
-
-      console.log('✅ Registration success:', response);
-
-      if (response.token) {
-        await setToken(response.token);
-        Alert.alert('Success', 'Registration successful!');
-        navigation.navigate('Home');
-      } 
-    } catch (error: any) {
-      Alert.alert('Error', error.message || 'Registration failed.');
-      console.error('❌ Registration Error:', error);
-    } finally {
-      setLoading(false);
+    } else {
+      Alert.alert("Registration Complete", "Please log in to continue.");
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Login" }],
+      });
     }
-  };
+  } catch (error: any) {
+    console.error("❌ Registration Error:", error);
+    Alert.alert("Error", error.message || "Registration failed.");
+  } finally {
+    setLoading(false);
+  }
+};
+
+
 
   return (
     <ThemedView style={styles.formContainer}>
