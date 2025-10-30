@@ -43,14 +43,13 @@ export const storage = {
     }
   },
 
-  clearAuth: async (): Promise<void> => {
-    try {
-      await AsyncStorage.multiRemove([
-        STORAGE_KEYS.TOKEN,
-        STORAGE_KEYS.FCM_TOKEN,
-      ]);
-    } catch (e) {
-      console.error('storage.clearAuth error:', e);
-    }
-  },
+clearAuth: async (): Promise<void> => {
+  try {
+    // ❌ Don't remove FCM token — only clear authentication data
+    await AsyncStorage.removeItem(STORAGE_KEYS.TOKEN);
+  } catch (e) {
+    console.error('storage.clearAuth error:', e);
+  }
+},
+
 };

@@ -28,6 +28,7 @@ export const getUser = async (): Promise<UserProfile> => {
 
   // API shape: { success, message, data: { …user } }
   const user = data?.data;
+  
   if (!user?.id) throw new Error('Invalid user payload');
 
   return user;

@@ -1,7 +1,9 @@
 // shared/store/useAuthStore.ts
 import { create } from 'zustand';
-import { storage } from '@/shared/utils/storage';
+
 import { getUser, UserProfile } from '@/services/user/getuser';
+import { storage } from '../utils/storage.utits';
+
 
 interface AuthState {
   token: string | null;
@@ -29,32 +31,64 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     await get().refreshUser();
   },
 
-  logout: async () => {
-    await storage.clearAuth();
-    set({ token: null, fcmToken: null, user: null, isLoading: false });
-  },
+logout: async () => {
+  // Preserve FCM token before clearing
+  const fcm = await storage.getFcmToken();
+
+  // Clear only auth token and user info
+  await storage.clearAuth();
+
+  // Restore FCM token if missing (safety)
+  if (fcm) await storage.setFcmToken(fcm);
+
+  // Update Zustand state
+  set({ token: null, user: null, isLoading: false, fcmToken: fcm || null });
+
+  console.log("✅ User logged out successfully, FCM token preserved:", fcm);
+},
 
   setFcmToken: async t => {
     await storage.setFcmToken(t);
     set({ fcmToken: t });
   },
 
-  refreshUser: async () => {
-    set({ isLoading: true });
-    try {
-      const token = await storage.getToken();
-      if (!token) return set({ user: null, isLoading: false });
-
-      const user = await getUser();
-      set({ user, isLoading: false });
-      console.log('User refreshed →', user.name, user.email);
-    } catch (e: any) {
-      console.error('refreshUser error:', e);
+ refreshUser: async () => {
+  set({ isLoading: true });
+  try {
+    const token = await storage.getToken();
+    if (!token) {
       set({ user: null, isLoading: false });
-      if (e.message?.includes('401')) get().logout();
+      return;
     }
-  },
 
+    // Add retry logic
+    let user;
+    for (let i = 0; i < 3; i++) {
+      try {
+        user = await getUser();
+        break;
+      } catch (e: any) {
+        if (i === 2) throw e; // last attempt
+        await new Promise(r => setTimeout(r, 1000 * (i + 1))); // exponential backoff
+      }
+    }
+
+    if (!user) throw new Error('Failed after retries');
+
+    set({ user, isLoading: false });
+    console.log('User refreshed →', user.name, user.email);
+  } catch (e: any) {
+    console.error('refreshUser error:', e);
+    set({ user: null, isLoading: false });
+
+    // Only logout on 401
+    if (e.message?.includes('401')) {
+      get().logout();
+    } else {
+      console.warn('Keeping user logged in despite refresh failure');
+    }
+  }
+},
   updateUserLocally: updates =>
     set(s => ({ user: s.user ? { ...s.user, ...updates } : null })),
 }));

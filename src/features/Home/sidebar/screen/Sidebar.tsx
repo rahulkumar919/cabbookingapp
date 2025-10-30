@@ -1,9 +1,10 @@
+// src/features/Home/sidebar/screen/DrawerMenu.tsx
+import { useAuthStore } from "@/shared/store/useAuthStore";
 import { scaleFont, scaleHeight, scaleWidth } from "@/shared/theme/scaling.constant";
 import { useNavigation } from "@react-navigation/native";
-import React from "react";
+import React, { useEffect } from "react";
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import LogOutButton from "../../Maintab/utils/LogoutButton";
-import { useAuthStore } from "@/shared/store/useAuthStore";
 
 const menuItems = [
   { title: "Home", route: "Home" },
@@ -20,7 +21,12 @@ const menuItems = [
 
 export default function DrawerMenu({ onClose }: { onClose: () => void }) {
   const navigation = useNavigation<any>();
-  const { user } = useAuthStore(); // ← Only read, no refresh
+  const { user, refreshUser, isLoading } = useAuthStore();
+
+  // Refresh user every time drawer opens
+  useEffect(() => {
+    refreshUser();
+  }, [refreshUser]);
 
   const handleNavigate = (route: string) => {
     onClose();
@@ -33,12 +39,21 @@ export default function DrawerMenu({ onClose }: { onClose: () => void }) {
     <View style={styles.drawerContainer}>
       {/* Header */}
       <View style={styles.header}>
-        <Text style={styles.userName}>
-          {user?.name || "Guest User"}
-        </Text>
-        <Text style={styles.userEmail}>
-          {user?.email || "No email provided"}
-        </Text>
+        {isLoading ? (
+          <>
+            <Text style={styles.userName}>Loading...</Text>
+            <Text style={styles.userEmail}>Please wait</Text>
+          </>
+        ) : (
+          <>
+            <Text style={styles.userName}>
+              {user?.name || "Guest User"}
+            </Text>
+            <Text style={styles.userEmail}>
+              {user?.email || "No email provided"}
+            </Text>
+          </>
+        )}
       </View>
 
       {/* Menu List */}
@@ -79,6 +94,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#fdb813",
     paddingVertical: scaleHeight(30),
     paddingHorizontal: scaleWidth(20),
+    justifyContent: "center",
   },
   userName: {
     fontSize: scaleFont(22),
@@ -89,6 +105,7 @@ const styles = StyleSheet.create({
     fontSize: scaleFont(16),
     marginTop: scaleHeight(5),
     color: "#000",
+    opacity: 0.8,
   },
   menuItem: {
     paddingVertical: scaleHeight(12),
@@ -96,6 +113,7 @@ const styles = StyleSheet.create({
   },
   menuText: {
     fontSize: scaleFont(16),
+    color: "#000",
   },
   logoutWrapper: {
     marginTop: scaleHeight(10),

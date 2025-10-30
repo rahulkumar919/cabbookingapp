@@ -43,7 +43,7 @@ export default function OtpScreen() {
 
       // Use login() which saves token + refreshes user
       await login(token);
-      console.log("Auth Token saved & user refreshed");
+      console.log("Auth Token saved & user refreshed",token);
 
       Alert.alert("Success", response.message);
 

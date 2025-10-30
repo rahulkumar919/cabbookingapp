@@ -34,6 +34,8 @@ export default function App() {
         // 3. Refresh user – **with timeout** (does NOT block splash)
         if (token) {
           console.log('App start → refreshing user...');
+                    console.log('fcm token',fcm);
+                          console.log('Auth token',token);
           const userPromise = refreshUser();
           const timeout = new Promise((_, reject) =>
             setTimeout(() => reject(new Error('User fetch timeout')), 8000)
