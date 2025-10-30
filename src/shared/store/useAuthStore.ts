@@ -1,95 +1,76 @@
-import { create } from "zustand";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-
-interface UserData {
-  id: string;
-  phoneNumber: string;
-  name: string;
-  email?: string | null;
-  isVerified: boolean;
-  isActive: boolean;
-  role: string;
-  profilePicture?: string | null;
-  address?: {
-    street?: string;
-    city?: string;
-    state?: string;
-    country?: string;
-  };
-  preferences?: Record<string, any>;
-  lastLogin?: string;
-  createdAt: string;
-  updatedAt: string;
-}
+// shared/store/useAuthStore.ts
+import { create } from 'zustand';
+import { storage } from '@/shared/utils/storage';
+import { getUser, UserProfile } from '@/services/user/getuser';
 
 interface AuthState {
   token: string | null;
   fcmToken: string | null;
-  user: UserData | null;
-  setToken: (token: string | null) => Promise<void>;
-  setFcmToken: (token: string | null) => Promise<void>;
-  setUser: (user: UserData | null) => void;
-  clearAuth: () => Promise<void>;
+  user: UserProfile | null;
+  isLoading: boolean;
+
+  login: (token: string, fcm?: string) => Promise<void>;
+  logout: () => Promise<void>;
+  setFcmToken: (t: string) => Promise<void>;
   refreshUser: () => Promise<void>;
+  updateUserLocally: (updates: Partial<UserProfile>) => void;
 }
 
 export const useAuthStore = create<AuthState>((set, get) => ({
   token: null,
   fcmToken: null,
   user: null,
+  isLoading: false,
 
-  setToken: async (token) => {
-    try {
-      if (token) await AsyncStorage.setItem("token", token);
-      else await AsyncStorage.removeItem("token");
-      set({ token });
-    } catch (error) {
-      console.error("Error saving auth token:", error);
-    }
+  login: async (token, fcm) => {
+    await storage.setToken(token);
+    if (fcm) await storage.setFcmToken(fcm);
+    set({ token, fcmToken: fcm ?? get().fcmToken });
+    await get().refreshUser();
   },
 
-  setFcmToken: async (token) => {
-    try {
-      if (token) await AsyncStorage.setItem("fcmToken", token);
-      else await AsyncStorage.removeItem("fcmToken");
-      set({ fcmToken: token });
-    } catch (error) {
-      console.error("Error saving FCM token:", error);
-    }
+  logout: async () => {
+    await storage.clearAuth();
+    set({ token: null, fcmToken: null, user: null, isLoading: false });
   },
 
-  setUser: (user) => set({ user }),
-
-  clearAuth: async () => {
-    try {
-      await AsyncStorage.multiRemove(["token", "fcmToken"]);
-      set({ token: null, fcmToken: null, user: null });
-    } catch (error) {
-      console.error("Error clearing tokens:", error);
-    }
+  setFcmToken: async t => {
+    await storage.setFcmToken(t);
+    set({ fcmToken: t });
   },
 
   refreshUser: async () => {
+    set({ isLoading: true });
     try {
-      const { getUser } = await import("@/services/user/getuser");
-      const data = await getUser();
-      set({ user: data });
-      console.log("✅ Zustand refreshed user data");
-    } catch (error) {
-      console.error("❌ Failed to refresh user:", error);
+      const token = await storage.getToken();
+      if (!token) return set({ user: null, isLoading: false });
+
+      const user = await getUser();
+      set({ user, isLoading: false });
+      console.log('User refreshed →', user.name, user.email);
+    } catch (e: any) {
+      console.error('refreshUser error:', e);
+      set({ user: null, isLoading: false });
+      if (e.message?.includes('401')) get().logout();
     }
   },
+
+  updateUserLocally: updates =>
+    set(s => ({ user: s.user ? { ...s.user, ...updates } : null })),
 }));
 
-// ✅ Silent rehydration (no console spam)
+// -------------------------------------------------------------
+// RE‑HYDRATE TOKEN & FCM on app start (runs once)
+// -------------------------------------------------------------
 (async () => {
   try {
-    const [token, fcmToken] = await Promise.all([
-      AsyncStorage.getItem("token"),
-      AsyncStorage.getItem("fcmToken"),
-    ]);
-    useAuthStore.setState({ token, fcmToken });
-  } catch (error) {
-    console.error("Error loading stored tokens:", error);
+    const [t, f] = await Promise.all([storage.getToken(), storage.getFcmToken()]);
+    if (t) {
+      useAuthStore.setState({ token: t, fcmToken: f ?? null });
+      // Optionally refresh user here – but App.tsx does it safely
+      // await useAuthStore.getState().refreshUser();
+    }
+  } catch (e) {
+    console.error('Auth store rehydration error:', e);
   }
 })();
