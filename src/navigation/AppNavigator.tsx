@@ -65,12 +65,22 @@ useEffect(() => {
 
 useEffect(() => {
   if (!navigationRef.isReady()) return;
+
   if (token) {
-    navigationRef.navigate("Home");
+    console.log("🔓 Authenticated — navigating to Home");
+    navigationRef.reset({
+      index: 0,
+      routes: [{ name: "Home" }],
+    });
   } else {
-    navigationRef.navigate("Login");
+    console.log("🔒 Not authenticated — navigating to Login");
+    navigationRef.reset({
+      index: 0,
+      routes: [{ name: "Login" }],
+    });
   }
 }, [token, navigationRef]);
+
 
   return (
     <NavigationContainer ref={navigationRef}>

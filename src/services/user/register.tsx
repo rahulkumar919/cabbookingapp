@@ -1,29 +1,39 @@
-// /services/user/register.ts
 import { axiosInstance } from "@/shared/api/axiosInstance";
 
 export interface RegisterRequest {
   name: string;
   phoneNumber: string;
   email?: string;
-  address?: Record<string, any>;
+  address?: {
+    street?: string;
+    city?: string;
+    state?: string;
+    zip?: string;
+  };
   preferences?: Record<string, any>;
 }
 
 export interface RegisterResponse {
-  token: string;
-  newUser: boolean;
-  expiresIn?: string;
-  user: {
-    id: string;
-    name: string;
-    email?: string | null;
-    phoneNumber: string;
-    isVerified: boolean;
-    role: string;
-    profilePicture?: string | null;
-    address?: Record<string, any>;
-    preferences?: Record<string, any>;
+  id: string;
+  phoneNumber: string;
+  name: string;
+  email?: string | null;
+  isVerified: boolean;
+  isActive: boolean;
+  role: string;
+  token?: string | null;
+  profilePicture?: string;
+  address?: {
+    street?: string;
+    city?: string;
+    state?: string;
+    zip?: string;
   };
+  preferences?: Record<string, any>;
+  lastLogin?: string;
+  createdAt: string;
+  updatedAt: string;
+  message: string;
 }
 
 export const register = async (data: RegisterRequest): Promise<RegisterResponse> => {
