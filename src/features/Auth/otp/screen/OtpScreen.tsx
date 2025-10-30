@@ -28,37 +28,50 @@ export default function OtpScreen() {
   const [loading, setLoading] = useState(false);
   const { login } = useAuthStore(); // Use login() instead of setToken()
 
-  const handleVerifyOtp = async () => {
-    if (!otp || otp.length < 4) {
-      Alert.alert("Invalid OTP", "Please enter a valid OTP.");
+const handleVerifyOtp = async () => {
+  if (!otp || otp.length < 4) {
+    Alert.alert("Invalid OTP", "Please enter a valid OTP.");
+    return;
+  }
+
+  console.log("📤 Sending verify OTP request:", { phoneNumber, otp });
+  setLoading(true);
+
+  try {
+    const response = await verifyOtp({ phoneNumber, otp });
+    const { token, user, newUser } = response.data || {};
+
+    console.log("✅ OTP Verified:", response.data);
+
+    if (newUser) {
+      // 🆕 New user — no token yet
+      Alert.alert("Almost done!", "Please complete your registration.");
+      navigation.navigate("Signup", { phoneNumber: user?.phoneNumber || phoneNumber });
       return;
     }
 
-    console.log("Sending verify OTP request:", { phoneNumber, otp });
-    setLoading(true);
-
-    try {
-      const response = await verifyOtp({ phoneNumber, otp });
-      const { token, user, newUser } = response.data;
-
-      // Use login() which saves token + refreshes user
+    if (token) {
+      // 👤 Existing user — token available
       await login(token);
-      console.log("Auth Token saved & user refreshed",token);
+      console.log("✅ Existing user logged in with token:", token);
 
-      Alert.alert("Success", response.message);
-
-      // Navigate based on newUser flag
-      if (newUser) {
-        navigation.navigate("Signup", { phoneNumber: user.phoneNumber });
-      } else {
-        navigation.navigate("Home");
-      }
-    } catch (error: any) {
-      Alert.alert("Error", error.message || "Failed to verify OTP.");
-    } finally {
-      setLoading(false);
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Home" }],
+      });
+      return;
     }
-  };
+
+    Alert.alert("Error", "Unexpected response from server.");
+  } catch (error: any) {
+    console.error("❌ OTP Verification Error:", error.response?.data || error.message);
+    Alert.alert("Error", error.message || "Failed to verify OTP.");
+  } finally {
+    setLoading(false);
+  }
+};
+
+
 
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>

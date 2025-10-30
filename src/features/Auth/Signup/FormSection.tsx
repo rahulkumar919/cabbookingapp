@@ -10,11 +10,11 @@ import { useAuthStore } from '@/shared/store/useAuthStore';
 
 export default function FormSection({ phoneNumber }: { phoneNumber?: string }) {
   const navigation = useNavigation<any>();
-  const { setToken } = useAuthStore();
+  const { login } = useAuthStore(); // ✅ use login() instead of setToken()
 
   const [form, setForm] = useState({
     name: '',
-    phoneNumber: phoneNumber || '', // ✅ Pre-fill from route param
+    phoneNumber: phoneNumber || '',
     email: '',
     referralCode: '',
   });
@@ -26,59 +26,58 @@ export default function FormSection({ phoneNumber }: { phoneNumber?: string }) {
     setForm((prev) => ({ ...prev, [key]: value }));
   };
 
-const handleSubmit = async () => {
-  if (!form.name || !form.phoneNumber) {
-    Alert.alert('Missing Fields', 'Name and phone number are required.');
-    return;
-  }
-
-  if (!agreed) {
-    Alert.alert('Agreement Required', 'Please agree to the Terms & Conditions.');
-    return;
-  }
-
-  setLoading(true);
-
-  try {
-    console.log("📤 Sending Register Request:", form);
-
-    const response = await register({
-      name: form.name,
-      phoneNumber: form.phoneNumber,
-      email: form.email,
-      preferences: { language: 'en', notifications: { sms: true, email: true } },
-    });
-
-    console.log("✅ Registration success:", response);
-
-    const { token, user } = response;
-
-    if (token) {
-      // ✅ Store token + user in Zustand and navigate to Home
-      await useAuthStore.getState().login(token);
-      useAuthStore.getState().updateUserLocally(user);
-
-      Alert.alert("Success", "Registration successful. Welcome!");
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "Home" }],
-      });
-    } else {
-      Alert.alert("Registration Complete", "Please log in to continue.");
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "Login" }],
-      });
+  const handleSubmit = async () => {
+    if (!form.name || !form.phoneNumber) {
+      Alert.alert('Missing Fields', 'Name and phone number are required.');
+      return;
     }
-  } catch (error: any) {
-    console.error("❌ Registration Error:", error);
-    Alert.alert("Error", error.message || "Registration failed.");
-  } finally {
-    setLoading(false);
-  }
-};
 
+    if (form.name.trim().length < 2) {
+      Alert.alert('Invalid Name', 'Name must be at least 2 characters long.');
+      return;
+    }
 
+    if (!agreed) {
+      Alert.alert('Agreement Required', 'Please agree to the Terms & Conditions.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      console.log('📤 Sending Register Request:', form);
+      const response = await register({
+        name: form.name.trim(),
+        phoneNumber: form.phoneNumber,
+        email: form.email.trim(),
+        referralCode: form.referralCode?.trim() || '',
+      });
+
+      console.log('✅ Registration success:', response);
+
+      const token = response?.data?.token;
+
+      if (token) {
+        await login(token); // ✅ correct call
+        Alert.alert('Success', 'Registration successful!');
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Home' }],
+        });
+      } else {
+        Alert.alert('Error', 'Token missing from server response.');
+        console.error('⚠️ Server response missing token:', response);
+      }
+    } catch (error: any) {
+      const errorMsg =
+        error?.response?.data?.message ||
+        error?.message ||
+        'Registration failed. Please try again.';
+      Alert.alert('Error', errorMsg);
+      console.error('❌ Registration Error:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <ThemedView style={styles.formContainer}>
@@ -105,7 +104,7 @@ const handleSubmit = async () => {
         <TextInput
           style={[styles.input, { color: '#555' }]}
           value={form.phoneNumber}
-          editable={false} // ✅ User cannot change it
+          editable={false}
         />
       </ThemedView>
 
@@ -121,10 +120,10 @@ const handleSubmit = async () => {
           value={form.email}
           onChangeText={(text) => handleChange('email', text)}
           keyboardType="email-address"
+          autoCapitalize="none"
         />
       </ThemedView>
 
-      {/* Referral + Captcha + Terms */}
       <SignupCaptchaInput />
 
       <TouchableOpacity
@@ -145,7 +144,6 @@ const handleSubmit = async () => {
         </View>
       </TouchableOpacity>
 
-      {/* Submit */}
       <TouchableOpacity
         style={[styles.button, loading && { opacity: 0.6 }]}
         onPress={handleSubmit}
@@ -173,7 +171,6 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 5,
   },
-
   inputWrapper: {
     width: '100%',
     marginBottom: scaleHeight(40),
@@ -201,7 +198,6 @@ const styles = StyleSheet.create({
     paddingVertical: scaleHeight(19),
     color: '#000',
   },
-
   termsWrapper: {
     flexDirection: 'row',
     alignItems: 'flex-start',
