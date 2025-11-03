@@ -2,6 +2,8 @@
 import messaging from '@react-native-firebase/messaging';
 import * as Notifications from 'expo-notifications';
 import { Platform, Alert } from 'react-native';
+import * as Device from 'expo-device';
+
 
 // Configure notification behavior
 Notifications.setNotificationHandler({
@@ -14,21 +16,40 @@ Notifications.setNotificationHandler({
 
 export async function registerForPushNotificationsAsync(): Promise<string | null> {
   try {
-    const authStatus = await messaging().requestPermission();
-    const enabled =
-      authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-      authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-
-    if (!enabled) {
-      console.warn('Notification permission not granted');
+    if (!Device.isDevice) {
+      console.log('Push notifications only work on physical devices');
       return null;
     }
 
+    const { status: existingStatus } = await Notifications.getPermissionsAsync();
+    let finalStatus = existingStatus;
+
+    // 👇 Ask permission only if not already granted
+    if (existingStatus !== 'granted') {
+      const { status } = await Notifications.requestPermissionsAsync();
+      finalStatus = status;
+    }
+
+    // 👇 If user denied, stop and return null
+    if (finalStatus !== 'granted') {
+      console.log('User denied push notification permissions');
+      return null;
+    }
+
+    // 👇 Get FCM token (Expo-managed or bare)
     const fcmToken = await messaging().getToken();
-    console.log('Real FCM Token:', fcmToken);
+    console.log('FCM Token:',fcmToken);
+
+    if (Platform.OS === 'android') {
+      Notifications.setNotificationChannelAsync('default', {
+        name: 'default',
+        importance: Notifications.AndroidImportance.MAX,
+      });
+    }
+
     return fcmToken;
-  } catch (error) {
-    console.error('Error fetching FCM token:', error);
+  } catch (err) {
+    console.error('Error registering for push notifications:', err);
     return null;
   }
 }
