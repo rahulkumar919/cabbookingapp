@@ -16,6 +16,7 @@ interface Car {
   type?: string;
   name?: string;
   priceCurrent?: string;
+  model:string;
   priceOld?: string;
   image?: string;
 }
@@ -27,7 +28,7 @@ interface CarCardProps {
   navigationTargetModify?: string; // screen to navigate on modify
 }
 
-export default function CarCard({
+export default function  CarCard({
   car,
   onConfirm,
   navigationTargetConfirm,
@@ -80,7 +81,7 @@ export default function CarCard({
           <Text style={styles.carType}>
             {car.type || 'HATCHBACK (AC) (4+1 seater)'}
           </Text>
-          <Text style={styles.carName}>{car.name || 'Swift / WagonR'}</Text>
+          <Text style={styles.carName}>{car.model || 'Swift / WagonR'}</Text>
           <View style={styles.priceContainer}>
             <Text style={styles.priceCurrent}>
               {car.priceCurrent || '$57,749.51'}

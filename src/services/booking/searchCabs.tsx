@@ -11,28 +11,68 @@ export interface SearchCabsPayload {
   toCoordinates?: { lat: number; lng: number };
 }
 
-export interface CabOption {
-  vehicleType: string;
+// src/shared/api/searchCabs.ts
+
+export interface FareDetails {
   baseFare: number;
   gst: number;
   totalFare: number;
-  estimatedTime: string;
+  finalAmount: number;
+  perKmRate: number;
+  gstRate: string;
+  estimatedTravelTime: string;
+  breakdown: {
+    calculation: string;
+    gst: string;
+    total: string;
+  };
+  inclusions: string[];
+  exclusions: string[];
+}
+
+export interface CabOption {
+  vehicleType: string;
+  displayName: string;
+  modelExamples: string[];
+  capacity: {
+    passengers: number;
+    luggage: number;
+  };
+  features: string[];
+  fareDetails: FareDetails;
+  recommended: boolean;
+  available: boolean;
+  description: string;
+  savings?: string | null;
+  bestFor: string;
 }
 
 export interface SearchCabsResponse {
   searchId: string;
+  from: string;
+  to: string;
+  date: string;
+  type: string;
+  distance: number;
+  distanceSource: string;
   options: CabOption[];
+  validUntil: string;
+  timestamp: string;
+  hasCoordinatesInput: boolean;
 }
 
+// src/shared/api/searchCabs.ts
 export const searchCabs = async (
   payload: SearchCabsPayload
 ): Promise<SearchCabsResponse> => {
   const { data } = await axiosInstance.post('/bookings/search', payload);
   console.log('searchCabs raw →', data);
 
-  // API shape: { success, message, data: { searchId, options } }
   const result = data?.data;
   if (!result?.searchId) throw new Error('Invalid search result payload');
+
+  // ADD THIS LINE
+  console.log('searchCabs final result →', JSON.stringify(result, null, 2));
 
   return result;
 };
