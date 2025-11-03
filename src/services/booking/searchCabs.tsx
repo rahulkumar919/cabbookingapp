@@ -1,4 +1,5 @@
 import { axiosInstance } from '@/shared/api/axiosInstance';
+import { handleApiError } from '@/shared/utils/errorHandler.utils';
 
 export interface SearchCabsPayload {
   from: string;
@@ -65,14 +66,17 @@ export interface SearchCabsResponse {
 export const searchCabs = async (
   payload: SearchCabsPayload
 ): Promise<SearchCabsResponse> => {
-  const { data } = await axiosInstance.post('/bookings/search', payload);
-  console.log('searchCabs raw →', data);
+  try {
+    const { data } = await axiosInstance.post('/bookings/search', payload);
+    console.log('searchCabs raw →', data);
 
-  const result = data?.data;
-  if (!result?.searchId) throw new Error('Invalid search result payload');
+    const result = data?.data;
+    if (!result?.searchId) throw new Error('Invalid search result payload');
 
-  // ADD THIS LINE
-  console.log('searchCabs final result →', JSON.stringify(result, null, 2));
-
-  return result;
+    console.log('searchCabs final result →', JSON.stringify(result, null, 2));
+    return result;
+  } catch (error: any) {
+    // This will show toast + re-throw a handled error
+    throw handleApiError(error);
+  }
 };

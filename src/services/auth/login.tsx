@@ -1,4 +1,5 @@
 import { axiosInstance } from "@/shared/api/axiosInstance";
+import { handleApiError } from "@/shared/utils/errorHandler.utils";
 
 export interface SendOtpRequest {
   phoneNumber: string;
@@ -16,14 +17,8 @@ export const sendOtp = async (data: SendOtpRequest): Promise<SendOtpResponse> =>
   try {
     const response = await axiosInstance.post<SendOtpResponse>("/auth/send_otp", data);
     return response.data;
-  } catch (error: any) {
-    console.error("Send OTP API Error:", error.response?.data || error.message);
-
-    const message =
-      error.response?.data?.message ||
-      error.response?.data?.error?.message ||
-      "Failed to send OTP";
-
-    throw new Error(message);
-  }
+    } catch (error: any) {
+      // This will show toast + re-throw a handled error
+      throw handleApiError(error);
+    }
 };

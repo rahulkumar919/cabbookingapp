@@ -1,4 +1,5 @@
 import { axiosInstance } from "@/shared/api/axiosInstance";
+import { handleApiError } from "@/shared/utils/errorHandler.utils";
 
 export interface UserProfile {
   id: string;
@@ -23,6 +24,7 @@ export interface UserProfile {
 }
 
 export const getUser = async (): Promise<UserProfile> => {
+  try{
   const { data } = await axiosInstance.get('/auth/user');
   console.log('getUser raw →', data);
 
@@ -31,5 +33,9 @@ export const getUser = async (): Promise<UserProfile> => {
   
   if (!user?.id) throw new Error('Invalid user payload');
 
-  return user;
+  return user;}
+ catch (error: any) {
+    // This will show toast + re-throw a handled error
+    throw handleApiError(error);
+  }
 };

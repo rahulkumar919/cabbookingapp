@@ -1,4 +1,5 @@
 import { axiosInstance } from "@/shared/api/axiosInstance";
+import { handleApiError } from "@/shared/utils/errorHandler.utils";
 
 export interface RegisterRequest {
   name: string;
@@ -39,13 +40,9 @@ export interface RegisterResponse {
 export const register = async (data: RegisterRequest): Promise<RegisterResponse> => {
   try {
     const response = await axiosInstance.post<RegisterResponse>("/auth/register", data);
-    return response.data;
-  } catch (error: any) {
-    console.error("Register API Error:", error.response?.data || error.message);
-    const message =
-      error.response?.data?.message ||
-      error.response?.data?.error?.message ||
-      "Failed to register user";
-    throw new Error(message);
-  }
+    return response.data;}
+  catch (error: any) {
+     // This will show toast + re-throw a handled error
+     throw handleApiError(error);
+   }
 };

@@ -9,6 +9,8 @@ import {
   registerForPushNotificationsAsync,
   setupForegroundNotificationHandler,
 } from '@/shared/utils/firebase';
+import ErrorBoundary from './shared/utils/errorBoundary.utils';
+import { ToastUI } from './components/ToastUi';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -106,7 +108,11 @@ export default function App() {
   // -----------------------------------------------------------------
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
+            <ErrorBoundary>
       <AppNavigator />
+            <ToastUI /> 
+            </ErrorBoundary>
+
     </GestureHandlerRootView>
   );
 }

@@ -1,4 +1,5 @@
 import { axiosInstance } from '@/shared/api/axiosInstance';
+import { handleApiError } from '@/shared/utils/errorHandler.utils';
 
 export interface CreateBookingPayload {
   bookingType: string;
@@ -27,6 +28,7 @@ export interface BookingResponse {
 export const createBooking = async (
   payload: CreateBookingPayload
 ): Promise<BookingResponse> => {
+  try{
   const { data } = await axiosInstance.post('/bookings', payload);
   console.log('createBooking raw →', data);
 
@@ -35,4 +37,9 @@ export const createBooking = async (
   if (!booking?.id) throw new Error('Invalid booking payload');
 
   return booking;
+
+   } catch (error: any) {
+      // This will show toast + re-throw a handled error
+      throw handleApiError(error);
+    }
 };
