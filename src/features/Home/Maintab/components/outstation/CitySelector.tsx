@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState} from 'react';
 import {
   View,
   TextInput,
@@ -9,17 +9,19 @@ import {
   StyleSheet,
   ScrollView,
 } from 'react-native';
-import axios from 'axios';
-import debounce from 'lodash.debounce';
+
 import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import { ThemedText, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import { useCitySearch } from '@/services/fetchcities';
+
 
 export default function CitySelector() {
   const [showModal, setShowModal] = useState(false);
   const [activeField, setActiveField] = useState<string | null>(null);
   const [search, setSearch] = useState('');
-  const [suggestions, setSuggestions] = useState<any[]>([]);
+const { suggestions, fetchCities } = useCitySearch(); // ✅ Use the hook
+
   const [fromCity, setFromCity] = useState('');
   const [toCity, setToCity] = useState('');
   const [viaCities, setViaCities] = useState<string[]>([]);
@@ -29,25 +31,7 @@ export default function CitySelector() {
     via: [],
   });
 
-  // 🔍 Debounced search using OpenStreetMap (Nominatim)
-  const fetchCities = useCallback(
-    debounce(async (query: string) => {
-      if (!query.trim()) {
-        setSuggestions([]);
-        return;
-      }
-      try {
-        const res = await axios.get('https://nominatim.openstreetmap.org/search', {
-          params: { q: query, format: 'json', addressdetails: 1, limit: 10 },
-          headers: { 'User-Agent': 'expo-app' },
-        });
-        setSuggestions(res.data);
-      } catch (err) {
-        console.error('Error fetching cities:', err);
-      }
-    }, 400),
-    []
-  );
+ 
 
   const handleSearchChange = (text: string) => {
     setSearch(text);
@@ -105,24 +89,25 @@ export default function CitySelector() {
     setActiveField(`via-${newIndex}`);
     setShowModal(true);
   };
+const renderCityInput = (
+  label: string,
+  field: string,
+  value: string,
+  dotColor: string,
+  index?: number
+) => (
+  <View style={styles.inputRow}>
+    <View style={styles.dotContainer}>
+      <View style={[styles.dot, { backgroundColor: dotColor }]} />
+      <View style={styles.dottedLineBelow} />
+    </View>
 
-  const renderCityInput = (
-    label: string,
-    field: string,
-    value: string,
-    dotColor: string,
-    index?: number
-  ) => (
-    <View style={styles.inputRow}>
-      <View style={styles.dotContainer}>
-        <View style={[styles.dot, { backgroundColor: dotColor }]} />
-        <View style={styles.dottedLineBelow} />
-      </View>
+    <View style={styles.textContainer}>
+      <ThemedText style={styles.label}>{label}:</ThemedText>
 
-      <View style={styles.textContainer}>
-        <ThemedText style={styles.label}>{label}:</ThemedText>
+      <View style={styles.inputBox}>
         <TouchableOpacity
-          style={styles.inputBox}
+          style={{ flex: 1 }}
           onPress={() => {
             setActiveField(field + (index !== undefined ? `-${index}` : ''));
             setShowModal(true);
@@ -131,15 +116,21 @@ export default function CitySelector() {
           <ThemedText style={styles.inputText}>
             {value || (label === 'From' ? 'Pickup City' : 'Destination City')}
           </ThemedText>
-          {value ? (
-            <TouchableOpacity onPress={() => handleClearCity(field, index)}>
-              <MaterialCommunityIcons name="close-circle-outline" size={28} color="#333" />
-            </TouchableOpacity>
-          ) : null}
         </TouchableOpacity>
+
+        {value ? (
+          <TouchableOpacity onPress={() => handleClearCity(field, index)}>
+            <MaterialCommunityIcons
+              name="close-circle-outline"
+              size={28}
+              color="#333"
+            />
+          </TouchableOpacity>
+        ) : null}
       </View>
     </View>
-  );
+  </View>
+);
 
   return (
     <ThemedView style={styles.container}>
