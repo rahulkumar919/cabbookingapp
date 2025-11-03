@@ -1,4 +1,4 @@
-import React, { useState} from 'react';
+import React, { useEffect, useState} from 'react';
 import {
   View,
   TextInput,
@@ -14,9 +14,16 @@ import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import { ThemedText, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import { useCitySearch } from '@/services/fetchcities';
+type CitySelectorProps = {
+  onCityDataChange: (data: {
+    fromCity: string;
+    toCity: string;
+    fromCoordinates?: { lat: number; lng: number };
+    toCoordinates?: { lat: number; lng: number };
+  }) => void;
+};
 
-
-export default function CitySelector() {
+export default function CitySelector({ onCityDataChange }: CitySelectorProps) {
   const [showModal, setShowModal] = useState(false);
   const [activeField, setActiveField] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -30,6 +37,14 @@ const { suggestions, fetchCities } = useCitySearch(); // ✅ Use the hook
     to: null,
     via: [],
   });
+  useEffect(() => {
+    onCityDataChange({
+      fromCity,
+      toCity,
+      fromCoordinates: selectedCoords.from ?? undefined,
+      toCoordinates: selectedCoords.to ?? undefined,
+    });
+  }, [fromCity, toCity, selectedCoords.from, selectedCoords.to]);
 
  
 
@@ -89,6 +104,8 @@ const { suggestions, fetchCities } = useCitySearch(); // ✅ Use the hook
     setActiveField(`via-${newIndex}`);
     setShowModal(true);
   };
+
+  
 const renderCityInput = (
   label: string,
   field: string,

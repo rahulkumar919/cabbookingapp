@@ -1,50 +1,42 @@
-// BestPrice.tsx
+// src/component/roundtripdetail/BestPrice.tsx
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import {  scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
-import { cars } from '@/shared/utils/cities.utils';
-
-// Define the Car interface
-interface Car {
-  id: number;
-  discount?: string;
-  type?: string;
-  name?: string;
-  priceCurrent?: string;
-  priceOld?: string;
-}
-
-export default function BestPrice() {
-  // Typed state
+import { CabOption } from '@/services/booking/searchCabs';
 
 
-  // Typed parameter for handleConfirm
-  const handleConfirm = (car: Car) => {
-    console.log('Confirmed car:', car.name);
-    // API integration can go here
+type Props = {
+  options: CabOption[];
+};
+
+export default function BestPrice({ options }: Props) {
+  const handleConfirm = (opt: CabOption) => {
+    console.log('Confirmed:', opt.vehicleType);
+    // Later: navigate to booking screen
   };
 
   return (
-    <ScrollView
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-      {cars.map((car) => (
-            <CarCard
-                            car={car}
-                            navigationTargetConfirm="RoundTripBuyScreen"  // navigate on Confirm
-                                    navigationTargetModify="Home"       
-                              onConfirm={() => handleConfirm(car)}
-                          />
+    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      {options.map((opt, idx) => (
+        <CarCard
+          key={idx}
+          car={{
+            id: idx,
+            type: opt.vehicleType,
+            priceCurrent: `₹${opt.totalFare}`,
+            priceOld: opt.baseFare > opt.totalFare ? `₹${opt.baseFare + opt.gst}` : undefined,
+            discount: opt.gst > 0 ? 'GST Included' : undefined,
+          }}
+          navigationTargetConfirm="RoundTripBuyScreen"
+          navigationTargetModify="RoundTripForm"
+          onConfirm={() => handleConfirm(opt)}
+        />
       ))}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    // paddingVertical: scaleHeight(12),
-    paddingHorizontal: scaleWidth(16),
-  },
+  container: { paddingHorizontal: scaleWidth(16) },
 });

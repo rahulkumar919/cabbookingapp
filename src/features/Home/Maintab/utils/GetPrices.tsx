@@ -1,33 +1,20 @@
-import { ThemedText } from '@/components/themed';
+// src/components/GetPrices.tsx
 import React from 'react';
 import { StyleSheet } from 'react-native';
-
-import { ThemedTouchable } from '@/components/themed';
+import { ThemedTouchable, ThemedText } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import { EvilIcons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
 
-interface ProceedButtonProps {
+interface GetPricesProps {
   text?: string;
-  navigateTo: string;
+  onPress: () => void;
 }
 
-export default function GetPrices({ text = 'Get Prices', navigateTo }: ProceedButtonProps) {
-  const navigation = useNavigation<any>();
-
-  const handlePress = () => {
-    navigation.navigate(navigateTo);
-  };
-
+export default function GetPrices({ text = 'Get Prices', onPress }: GetPricesProps) {
   return (
-    <ThemedTouchable style={styles.button} onPress={handlePress}>
+    <ThemedTouchable style={styles.button} onPress={onPress}>
       <ThemedText style={styles.text}>{text}</ThemedText>
-      <EvilIcons
-        name="arrow-right"
-        size={scaleFont(30)}
-        color="#000000"
-        style={styles.icon}
-      />
+      <EvilIcons name="arrow-right" size={scaleFont(30)} color="#000" style={styles.icon} />
     </ThemedTouchable>
   );
 }
@@ -39,17 +26,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#fdb813',
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(8),
-    paddingHorizontal: scaleWidth(20), // add some horizontal padding
+    paddingHorizontal: scaleWidth(20),
     marginTop: scaleHeight(10),
-    alignSelf: 'center', // ✅ ensures button does NOT stretch full width
+    alignSelf: 'center',
   },
-  text: {
-    color: '#000000',
-    fontSize: scaleFont(18),
-    fontWeight: '400',
-    marginRight: scaleWidth(8),
-  },
-  icon: {
-    marginTop: 0, // aligned with text baseline
-  },
+  text: { color: '#000', fontSize: scaleFont(18), fontWeight: '400', marginRight: scaleWidth(8) },
+  icon: { marginTop: 0 },
 });

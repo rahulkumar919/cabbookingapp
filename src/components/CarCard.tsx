@@ -10,7 +10,6 @@ import {
 import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 import { useNavigation } from '@react-navigation/native';
-
 interface Car {
   id?: number;
   discount?: string;
