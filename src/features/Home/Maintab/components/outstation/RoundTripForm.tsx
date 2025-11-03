@@ -26,28 +26,37 @@ const RoundTripForm = () => {
   }>({ fromCity: '', toCity: '' });
 
   // ----- 3. Get Prices handler -----
-  const handleGetPrices = async () => {
-    if (!cityData.fromCity || !cityData.toCity) {
-      Alert.alert('Missing', 'Please select pickup and destination cities');
-      return;
-    }
+const handleGetPrices = async () => {
+  if (!cityData.fromCity || !cityData.toCity) {
+    Alert.alert('Missing', 'Please select pickup and destination cities');
+    return;
+  }
 
-    const payload: SearchCabsPayload = {
-      from: cityData.fromCity,
-      to: cityData.toCity,
-      type: 'ROUND_TRIP', // <-- adjust if backend uses another code
-      startDateTime: pickupDateTime.toISOString(),
-      ...(cityData.fromCoordinates && { fromCoordinates: cityData.fromCoordinates }),
-      ...(cityData.toCoordinates && { toCoordinates: cityData.toCoordinates }),
-    };
-
-    try {
-      const result: SearchCabsResponse = await searchCabs(payload);
-      navigation.navigate('RoundTrip', { searchResult: result });
-    } catch (e: any) {
-      Alert.alert('Error', e.message || 'Failed to fetch prices');
-    }
+  const payload: SearchCabsPayload = {
+    from: cityData.fromCity,
+    to: cityData.toCity,
+    type: 'ROUND_TRIP',
+    startDateTime: pickupDateTime.toISOString(),
+    ...(cityData.fromCoordinates && { fromCoordinates: cityData.fromCoordinates }),
+    ...(cityData.toCoordinates && { toCoordinates: cityData.toCoordinates }),
   };
+
+  try {
+    const result: SearchCabsResponse = await searchCabs(payload);
+
+    // ✅ Pass extra info for header
+    navigation.navigate('RoundTrip', {
+      searchResult: result,
+      fromCity: cityData.fromCity,
+      toCity: cityData.toCity,
+      pickupDate: pickupDateTime.toISOString(),
+      returnDate: returnDate.toISOString(),
+    });
+  } catch (e: any) {
+    Alert.alert('Error', e.message || 'Failed to fetch prices');
+  }
+};
+
 
   return (
     <ScrollView
