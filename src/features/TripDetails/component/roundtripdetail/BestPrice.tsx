@@ -1,50 +1,72 @@
-// BestPrice.tsx
+// src/component/roundtripdetail/BestPrice.tsx
 import React from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
-import {  scaleWidth } from '@/shared/theme/scaling.constant';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
-import { cars } from '@/shared/utils/cities.utils';
-
-// Define the Car interface
-interface Car {
-  id: number;
-  discount?: string;
-  type?: string;
-  name?: string;
-  priceCurrent?: string;
-  priceOld?: string;
-}
-
-export default function BestPrice() {
-  // Typed state
+import { CabOption } from '@/services/booking/searchCabs';
 
 
-  // Typed parameter for handleConfirm
-  const handleConfirm = (car: Car) => {
-    console.log('Confirmed car:', car.name);
-    // API integration can go here
-  };
+type Props = {
+  options: CabOption[];
+};
+
+export default function BestPrice({ options }: Props) {
+  console.log('BestPrice options:', options); // Should now show full data
+
+  if (!options || options.length === 0) {
+    return (
+      <View style={styles.empty}>
+        <Text style={styles.emptyText}>No cabs available for this route</Text>
+      </View>
+    );
+  }
 
   return (
-    <ScrollView
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-      {cars.map((car) => (
-            <CarCard
-                            car={car}
-                            navigationTargetConfirm="RoundTripBuyScreen"  // navigate on Confirm
-                                    navigationTargetModify="Home"       
-                              onConfirm={() => handleConfirm(car)}
-                          />
-      ))}
+    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      {options.map((opt, idx) => {
+        const fare = opt.fareDetails;
+
+        return (
+          <CarCard
+            key={idx}
+            car={{
+              type: opt.displayName,
+              subtitle: opt.modelExamples.slice(0, 2).join(' • '),
+              priceCurrent: `$${fare.baseFare}`,
+              model:`${opt.modelExamples}`,
+              priceOld: fare.baseFare > 0 ? `₹${fare.baseFare *2}` : undefined,
+              // discount: opt.savings || (fare.gstRate ? `${fare.gstRate} GST` : undefined),
+              // discount: opt.savings || (fare.gstRate ? `${fare.gstRate} GST` : undefined),
+              features: opt.features,
+              capacity: `${opt.capacity.passengers} Seats • ${opt.capacity.luggage} Bags`,
+              recommended: opt.recommended,
+            }}
+            navigationTargetConfirm="RoundTripBuyScreen"
+            navigationTargetModify="RoundTripForm"
+            onConfirm={() => {
+              console.log('Selected:', opt.displayName, fare.finalAmount);
+              // Later: pass full opt to booking
+            }}
+          />
+        );
+      })}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    // paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(16),
+
+  },
+  empty: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: '#666',
   },
 });

@@ -1,26 +1,74 @@
+// src/screens/RoundTripScreen.tsx
 import React from 'react';
 import { StatusBar, StyleSheet } from 'react-native';
-import { ThemedView } from '@/components/themed';
+import { ThemedText, ThemedView } from '@/components/themed';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
 import RoundTripMain from '../component/roundtripdetail/RoundTripMain';
+import { SearchCabsResponse } from '@/services/booking/searchCabs';
 
-export default function RoundTripScreen() {
+type Props = {
+  route: {
+    params?: {
+      searchResult?: SearchCabsResponse;
+      fromCity?: string;
+      toCity?: string;
+      pickupDate?: string;
+      returnDate?: string;
+    };
+  };
+};
+
+export default function RoundTripScreen({ route }: Props) {
+  const { searchResult, fromCity, toCity, pickupDate, returnDate } = route.params || {};
+
+  // 🧠 Build readable route string
+  const routeDisplay =
+    fromCity && toCity
+      ? `${fromCity} → ${toCity} → ${fromCity}`
+      : 'Select cities';
+
+  // 🧠 Format readable time string
+  const formatDate = (dateString?: string) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return date.toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+  };
+
+  const pickupFormatted = formatDate(pickupDate);
+  const returnFormatted = formatDate(returnDate);
+  const timeDisplay =
+    pickupFormatted && returnFormatted
+      ? `${pickupFormatted} - ${returnFormatted}`
+      : '';
+
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>
-      <StatusBar
-        translucent
-        backgroundColor="transparent"
-        barStyle="dark-content"
-      />
+      <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
       <ThemedView style={styles.container}>
         <HeaderSection
           screen="RoundTrip"
-          countries={['India', 'USA']}
-          time="10:30 AM - 6:00 PM"
-          subtitle="Round Trip "
+          countries={[routeDisplay]}
+          time={timeDisplay}
+          subtitle="Round Trip"
         />
-        <RoundTripMain />
+
+        {searchResult ? (
+          <RoundTripMain searchResult={searchResult} />
+        ) : (
+          <ThemedView
+            style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
+          >
+            <ThemedText>No search results yet.</ThemedText>
+          </ThemedView>
+        )}
       </ThemedView>
     </SafeAreaWrapper>
   );
@@ -29,6 +77,6 @@ export default function RoundTripScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor:'#fdb813'
+    backgroundColor: '#fdb813',
   },
 });

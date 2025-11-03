@@ -1,13 +1,19 @@
-// RoundTripMain.js
+// src/component/roundtripdetail/RoundTripMain.tsx
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import BestPrice from './BestPrice';
 import TollState from './TollState';
 import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
+import { SearchCabsResponse } from '@/services/booking/searchCabs';
 
-export default function RoundTripMain() {
-  const [activeTab, setActiveTab] = useState('BestPrice');
+
+type Props = {
+  searchResult: SearchCabsResponse;
+};
+
+export default function RoundTripMain({ searchResult }: Props) {
+  const [activeTab, setActiveTab] = useState<'BestPrice' | 'TollState'>('BestPrice');
 
   return (
     <View style={styles.container}>
@@ -27,17 +33,19 @@ export default function RoundTripMain() {
           onPress={() => setActiveTab('TollState')}
         >
           <Text style={[styles.tabText, activeTab === 'TollState' && styles.activeTabText]}>
-            Toll,State Tax
+            Toll, State Tax
           </Text>
         </TouchableOpacity>
       </View>
 
-      {/* Gap */}
       <View style={{ height: scaleHeight(20) }} />
 
-      {/* Tab Content */}
       <ScrollView style={{ flex: 1 }}>
-        {activeTab === 'BestPrice' ? <BestPrice /> : <TollState />}
+        {activeTab === 'BestPrice' ? (
+          <BestPrice options={searchResult.options} />
+        ) : (
+          <TollState />
+        )}
       </ScrollView>
     </View>
   );
@@ -48,10 +56,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'white',
     paddingHorizontal: scaleWidth(16),
-
     borderTopLeftRadius: 45,
     borderTopRightRadius: 45,
-
     shadowColor: '#000',
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
@@ -59,7 +65,7 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   tabContainer: {
-    marginTop:scaleHeight(10),
+    marginTop: scaleHeight(10),
     flexDirection: 'row',
     justifyContent: 'space-between',
   },

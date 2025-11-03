@@ -1,58 +1,100 @@
-import { ThemedText, ThemedView } from '@/components/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
-import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
-import React, { useState } from 'react';
+import React, { useEffect, useState} from 'react';
 import {
-  FlatList,
-  Modal,
-  ScrollView,
-  StyleSheet,
-  Text,
+  View,
   TextInput,
   TouchableOpacity,
-  View,
+  FlatList,
+  Text,
+  Modal,
+  StyleSheet,
+  ScrollView,
 } from 'react-native';
 
-export default function CitySelector() {
+import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
+import { ThemedText, ThemedView } from '@/components/themed';
+import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import { useCitySearch } from '@/services/fetchcities';
+type CitySelectorProps = {
+  onCityDataChange: (data: {
+    fromCity: string;
+    toCity: string;
+    fromCoordinates?: { lat: number; lng: number };
+    toCoordinates?: { lat: number; lng: number };
+  }) => void;
+};
+
+export default function CitySelector({ onCityDataChange }: CitySelectorProps) {
   const [showModal, setShowModal] = useState(false);
   const [activeField, setActiveField] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+const { suggestions, fetchCities } = useCitySearch(); // ✅ Use the hook
+
   const [fromCity, setFromCity] = useState('');
   const [toCity, setToCity] = useState('');
   const [viaCities, setViaCities] = useState<string[]>([]);
+  const [selectedCoords, setSelectedCoords] = useState<any>({
+    from: null,
+    to: null,
+    via: [],
+  });
+  useEffect(() => {
+    onCityDataChange({
+      fromCity,
+      toCity,
+      fromCoordinates: selectedCoords.from ?? undefined,
+      toCoordinates: selectedCoords.to ?? undefined,
+    });
+  }, [fromCity, toCity, selectedCoords.from, selectedCoords.to]);
 
-  const cities = [
-    { id: '1', name: 'Bangalore', state: 'Karnataka', pincode: '560001' },
-    { id: '2', name: 'Mumbai', state: 'Maharashtra', pincode: '400001' },
-    { id: '3', name: 'Delhi', state: 'Delhi', pincode: '110001' },
-    { id: '4', name: 'Jaipur', state: 'Rajasthan', pincode: '302001' },
-       { id: '1', name: 'Bangalore', state: 'Karnataka', pincode: '560001' },
-    { id: '2', name: 'Mumbai', state: 'Maharashtra', pincode: '400001' },
-    { id: '3', name: 'Delhi', state: 'Delhi', pincode: '110001' },
-    { id: '4', name: 'Jaipur', state: 'Rajasthan', pincode: '302001' },
-  ];
+ 
 
-  const handleSelectCity = (cityName: string) => {
-    if (activeField === 'from') setFromCity(cityName);
-    else if (activeField === 'to') setToCity(cityName);
-    else if (activeField?.startsWith('via')) {
+  const handleSearchChange = (text: string) => {
+    setSearch(text);
+    fetchCities(text);
+  };
+
+  const handleSelectCity = (place: any) => {
+    const cityName = place.display_name;
+    const coordinates = { lat: place.lat, lon: place.lon };
+
+    console.log('📍 Selected:', cityName);
+    console.log('➡️ Coordinates:', coordinates);
+
+    if (activeField === 'from') {
+      setFromCity(cityName);
+      setSelectedCoords((prev: any) => ({ ...prev, from: coordinates }));
+    } else if (activeField === 'to') {
+      setToCity(cityName);
+      setSelectedCoords((prev: any) => ({ ...prev, to: coordinates }));
+    } else if (activeField?.startsWith('via')) {
       const index = parseInt(activeField.split('-')[1]);
       const newVia = [...viaCities];
+      const newViaCoords = [...(selectedCoords.via || [])];
       newVia[index] = cityName;
+      newViaCoords[index] = coordinates;
       setViaCities(newVia);
+      setSelectedCoords((prev: any) => ({ ...prev, via: newViaCoords }));
     }
+
     setShowModal(false);
     setActiveField(null);
     setSearch('');
   };
 
   const handleClearCity = (field: string, index?: number) => {
-    if (field === 'from') setFromCity('');
-    else if (field === 'to') setToCity('');
-    else if (field === 'via' && index !== undefined) {
+    if (field === 'from') {
+      setFromCity('');
+      setSelectedCoords((prev: any) => ({ ...prev, from: null }));
+    } else if (field === 'to') {
+      setToCity('');
+      setSelectedCoords((prev: any) => ({ ...prev, to: null }));
+    } else if (field === 'via' && index !== undefined) {
       const newVia = [...viaCities];
+      const newViaCoords = [...(selectedCoords.via || [])];
       newVia.splice(index, 1);
+      newViaCoords.splice(index, 1);
       setViaCities(newVia);
+      setSelectedCoords((prev: any) => ({ ...prev, via: newViaCoords }));
     }
   };
 
@@ -63,22 +105,26 @@ export default function CitySelector() {
     setShowModal(true);
   };
 
-  const renderCityInput = (
-    label: string,
-    field: string,
-    value: string,
-    dotColor: string,
-    index?: number
-  ) => (
-    <View style={styles.inputRow}>
-      <View style={styles.dotContainer}>
-        <View style={[styles.dot, { backgroundColor: dotColor }]} />
-        <View style={styles.dottedLineBelow} />
-      </View>
-      <View style={styles.textContainer}>
-        <ThemedText style={styles.label}>{label}:</ThemedText>
+  
+const renderCityInput = (
+  label: string,
+  field: string,
+  value: string,
+  dotColor: string,
+  index?: number
+) => (
+  <View style={styles.inputRow}>
+    <View style={styles.dotContainer}>
+      <View style={[styles.dot, { backgroundColor: dotColor }]} />
+      <View style={styles.dottedLineBelow} />
+    </View>
+
+    <View style={styles.textContainer}>
+      <ThemedText style={styles.label}>{label}:</ThemedText>
+
+      <View style={styles.inputBox}>
         <TouchableOpacity
-          style={styles.inputBox}
+          style={{ flex: 1 }}
           onPress={() => {
             setActiveField(field + (index !== undefined ? `-${index}` : ''));
             setShowModal(true);
@@ -87,40 +133,44 @@ export default function CitySelector() {
           <ThemedText style={styles.inputText}>
             {value || (label === 'From' ? 'Pickup City' : 'Destination City')}
           </ThemedText>
-          {value ? (
-            <TouchableOpacity onPress={() => handleClearCity(field, index)}>
-              <MaterialCommunityIcons name="close-circle-outline" size={28} color="#333" />
-            </TouchableOpacity>
-          ) : null}
         </TouchableOpacity>
+
+        {value ? (
+          <TouchableOpacity onPress={() => handleClearCity(field, index)}>
+            <MaterialCommunityIcons
+              name="close-circle-outline"
+              size={28}
+              color="#333"
+            />
+          </TouchableOpacity>
+        ) : null}
       </View>
     </View>
-  );
+  </View>
+);
 
   return (
     <ThemedView style={styles.container}>
       {(fromCity || toCity || viaCities.length > 0) && (
         <ThemedText style={styles.itineraryText}>Your Itinerary:</ThemedText>
       )}
-      <ScrollView
-        showsVerticalScrollIndicator={true} // Enable scroll indicator for visibility
-        // contentContainerStyle={styles.scrollContent}
-      >
+
+      <ScrollView showsVerticalScrollIndicator>
         {renderCityInput('From', 'from', fromCity, '#000')}
         {viaCities.map((city, index) =>
           renderCityInput('Via', 'via', city, '#999', index)
         )}
         {renderCityInput('To', 'to', toCity, '#999')}
+
         {fromCity && (
-          <TouchableOpacity
-            style={styles.addCityButton}
-            onPress={handleAddMoreCity}
-          >
+          <TouchableOpacity style={styles.addCityButton} onPress={handleAddMoreCity}>
             <MaterialIcons name="add-location" size={24} color="#fdb813" />
             <Text style={styles.addCityText}>Add More City</Text>
           </TouchableOpacity>
         )}
       </ScrollView>
+
+      {/* City search modal */}
       <Modal visible={showModal} animationType="slide" transparent>
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
@@ -128,26 +178,27 @@ export default function CitySelector() {
               <TextInput
                 placeholder="Search city..."
                 value={search}
-                onChangeText={setSearch}
+                onChangeText={handleSearchChange}
                 style={styles.searchInput}
               />
               <TouchableOpacity onPress={() => setShowModal(false)}>
                 <Text style={styles.cancelText}>Cancel</Text>
               </TouchableOpacity>
             </View>
+
             <FlatList
-              data={cities.filter((item) =>
-                item.name.toLowerCase().includes(search.toLowerCase())
-              )}
-              keyExtractor={(item) => item.id}
+              data={suggestions}
+              keyExtractor={(item) => item.place_id.toString()}
               renderItem={({ item }) => (
                 <TouchableOpacity
                   style={styles.cityItem}
-                  onPress={() => handleSelectCity(item.name)}
+                  onPress={() => handleSelectCity(item)}
                 >
-                  <ThemedText style={styles.cityName}>{item.name}</ThemedText>
+                  <ThemedText style={styles.cityName}>
+                    {item.display_name.split(',')[0]}
+                  </ThemedText>
                   <ThemedText style={styles.cityDetails}>
-                    {item.state} • {item.pincode}
+                    {item.display_name}
                   </ThemedText>
                 </TouchableOpacity>
               )}
@@ -162,17 +213,13 @@ export default function CitySelector() {
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    // marginVertical: scaleHeight(12),
-    flex: 1, // Allow container to grow with content
+    flex: 1,
   },
   itineraryText: {
     fontSize: scaleFont(16),
     fontWeight: '600',
     marginBottom: scaleHeight(8),
   },
-//   scrollContent: {
-//     paddingBottom: scaleHeight(20), // Add padding to ensure content is not cut off
-//   },
   inputRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -185,7 +232,7 @@ const styles = StyleSheet.create({
   dot: {
     width: scaleWidth(16),
     height: scaleWidth(16),
-    borderRadius: scaleWidth(8), // half of width/height to make it circular
+    borderRadius: scaleWidth(8),
   },
   dottedLineBelow: {
     width: 1,
@@ -195,9 +242,7 @@ const styles = StyleSheet.create({
     borderColor: '#aaa',
     marginTop: scaleHeight(4),
   },
-  textContainer: {
-    flex: 1,
-  },
+  textContainer: { flex: 1 },
   label: {
     fontSize: scaleFont(17),
     fontWeight: '500',
@@ -211,11 +256,7 @@ const styles = StyleSheet.create({
     borderColor: '#999',
     paddingVertical: scaleHeight(8),
   },
-  inputText: {
-    fontSize: scaleFont(18),
-    fontWeight: '700',
-    color: '#333',
-  },
+  inputText: { fontSize: scaleFont(18), fontWeight: '700', color: '#333' },
   addCityButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -235,11 +276,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: '#fdb813',
   },
-  modalOverlay: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    backgroundColor: 'rgba(0,0,0,0.3)',
-  },
+  modalOverlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.3)' },
   modalContainer: {
     backgroundColor: '#fff',
     borderTopLeftRadius: 16,
@@ -247,11 +284,7 @@ const styles = StyleSheet.create({
     padding: scaleWidth(16),
     height: '60%',
   },
-  searchRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: scaleHeight(12),
-  },
+  searchRow: { flexDirection: 'row', alignItems: 'center', marginBottom: scaleHeight(12) },
   searchInput: {
     flex: 1,
     borderWidth: 1,
@@ -260,23 +293,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: scaleWidth(10),
     paddingVertical: scaleHeight(8),
   },
-  cancelText: {
-    fontSize: scaleFont(15),
-    fontWeight: '500',
-    marginLeft: scaleWidth(12),
-    color: 'red',
-  },
-  cityItem: {
-    paddingVertical: scaleHeight(12),
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-  },
-  cityName: {
-    fontSize: scaleFont(16),
-    fontWeight: '600',
-  },
-  cityDetails: {
-    fontSize: scaleFont(14),
-    color: '#555',
-  },
+  cancelText: { fontSize: scaleFont(15), fontWeight: '500', marginLeft: scaleWidth(12), color: 'red' },
+  cityItem: { paddingVertical: scaleHeight(12), borderBottomWidth: 1, borderBottomColor: '#eee' },
+  cityName: { fontSize: scaleFont(16), fontWeight: '600' },
+  cityDetails: { fontSize: scaleFont(14), color: '#555' },
 });

@@ -1,34 +1,54 @@
 // shared/api/axiosInstance.ts
-import axios from 'axios';
+import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
+import { storage } from "../utils/storage.utits";
+import { useAuthStore } from "../store/useAuthStore";
 
-import { useAuthStore } from '../store/useAuthStore';
-import { storage } from '../utils/storage.utits';
+// Base URL for all API requests
+export const apiUrl = "http://192.168.29.28:3000/api";////////////home
+// export const apiUrl = "http://192.168.1.19:3000/api";///////////////////office
 
-
-export const apiUrl = "http://192.168.1.19:3000/api";
-
+// Create a reusable axios instance
 export const axiosInstance = axios.create({
   baseURL: apiUrl,
-  headers: { "Content-Type": "application/json" },
+  headers: {
+    "Content-Type": "application/json",
+  },
 });
 
-// ---- Request interceptor: attach token ----
-axiosInstance.interceptors.request.use(async (config) => {
-  const token = await storage.getToken();
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
+// ---- 🧩 Request Interceptor ----
+axiosInstance.interceptors.request.use(
+  async (config: InternalAxiosRequestConfig) => {
+    try {
+      const token = await storage.getToken();
 
-// ---- Response interceptor: 401 → logout ----
-axiosInstance.interceptors.response.use(
-  (res) => res,
-  (error) => {
-    if (error.response?.status === 401) {
-      console.warn('401 → auto logout');
-      useAuthStore.getState().logout();
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+      return config;
+    } catch (err) {
+      console.error("❌ Error attaching token:", err);
+      return config;
     }
+  },
+  (error) => {
+    console.error("❌ Request error:", error);
+    return Promise.reject(error);
+  }
+);
+
+// ---- 🚨 Response Interceptor ----
+axiosInstance.interceptors.response.use(
+  (response) => response,
+  (error: AxiosError) => {
+    const status = error.response?.status;
+
+    if (status === 401) {
+      console.warn("🔒 401 Unauthorized → logging out");
+      useAuthStore.getState().logout();
+    } else {
+      console.error("❌ API Error:", error.message);
+    }
+
     return Promise.reject(error);
   }
 );
