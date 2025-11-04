@@ -1,33 +1,72 @@
-import { ThemedView, } from '@/components/themed';
-import { scaleHeight, } from '@/shared/theme/scaling.constant';
-import React from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+// src/screens/OneWayForm.tsx
+import React, { useState } from 'react';
+import { ScrollView, StyleSheet, Alert } from 'react-native';
+import { ThemedView } from '@/components/themed';
+import { scaleHeight } from '@/shared/theme/scaling.constant';
+import { useNavigation } from '@react-navigation/native';
+import { searchCabs, SearchCabsPayload, SearchCabsResponse } from '@/services/booking/searchCabs';
 import GetPrices from '../../utils/GetPrices';
 import PickupDateTime from '../../utils/Pickupdatetime';
 import CitySelector from './CitySelector';
 
-
-
 const OneWayForm = () => {
+  const navigation = useNavigation<any>();
+
+  // ----- Dates -----
+  const [pickupDateTime, setPickupDateTime] = useState<Date>(new Date());
+
+  // ----- City data -----
+  const [cityData, setCityData] = useState<{
+    fromCity: string;
+    toCity: string;
+    fromCoordinates?: { lat: number; lng: number };
+    toCoordinates?: { lat: number; lng: number };
+  }>({ fromCity: '', toCity: '' });
+
+  // ----- Get Prices -----
+  const handleGetPrices = async () => {
+    if (!cityData.fromCity || !cityData.toCity) {
+      Alert.alert('Missing', 'Please select pickup and destination cities');
+      return;
+    }
+
+    const payload: SearchCabsPayload = {
+      from: cityData.fromCity,
+      to: cityData.toCity,
+      type: 'ONE_WAY',
+      startDateTime: pickupDateTime.toISOString(),
+      ...(cityData.fromCoordinates && { fromCoordinates: cityData.fromCoordinates }),
+      ...(cityData.toCoordinates && { toCoordinates: cityData.toCoordinates }),
+    };
+
+    try {
+      const result: SearchCabsResponse = await searchCabs(payload);
+
+      navigation.navigate('OneWayTrip', {
+        searchResult: result,
+        fromCity: cityData.fromCity,
+        toCity: cityData.toCity,
+        pickupDate: pickupDateTime.toISOString(),
+      });
+    } catch (e: any) {
+      Alert.alert('Error', e.message || 'Failed to fetch prices');
+    }
+  };
+
   return (
     <ScrollView
       contentContainerStyle={styles.scrollContainer}
       showsVerticalScrollIndicator={false}
     >
       <ThemedView style={styles.container}>
-        {/* Pickup and Return */}
-        <PickupDateTime />
-
-
-        {/* City selector section */}
-        <CitySelector />
-
-              <GetPrices navigateTo='OneWayTrip'/>
+        <PickupDateTime date={pickupDateTime} onDateChange={setPickupDateTime} />
+        <CitySelector onCityDataChange={setCityData} />
+        <GetPrices text="Get Prices" onPress={handleGetPrices} />
       </ThemedView>
-
     </ScrollView>
   );
 };
+
 const styles = StyleSheet.create({
   scrollContainer: {
     flexGrow: 1,
@@ -37,7 +76,7 @@ const styles = StyleSheet.create({
     width: '100%',
     padding: scaleHeight(16),
     borderRadius: scaleHeight(12),
-    gap: scaleHeight(40), // adds space between each section
+    gap: scaleHeight(40),
   },
 });
 

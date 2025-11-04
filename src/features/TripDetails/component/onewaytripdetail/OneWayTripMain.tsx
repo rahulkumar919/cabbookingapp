@@ -1,16 +1,16 @@
-// RoundTripMain.js
+// src/component/onewaytripdetail/OneWayTripMain.tsx
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
-
-
 import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 import OneWayTollState from './OneWayTollState';
 import OneWayBestPrice from './OneWayBestPrice';
+import { SearchCabsResponse } from '@/services/booking/searchCabs';
 
+type Props = { searchResult: SearchCabsResponse };
 
-export default function OneWayTripMain() {
-  const [activeTab, setActiveTab] = useState('BestPrice');
+export default function OneWayTripMain({ searchResult }: Props) {
+  const [activeTab, setActiveTab] = useState<'BestPrice' | 'OneWayTollState'>('BestPrice');
 
   return (
     <View style={styles.container}>
@@ -24,23 +24,23 @@ export default function OneWayTripMain() {
             Best Price
           </Text>
         </TouchableOpacity>
-
         <TouchableOpacity
           style={[styles.tab, activeTab === 'OneWayTollState' && styles.activeTab]}
           onPress={() => setActiveTab('OneWayTollState')}
         >
           <Text style={[styles.tabText, activeTab === 'OneWayTollState' && styles.activeTabText]}>
-            Toll,State Tax
+            Toll, State Tax
           </Text>
         </TouchableOpacity>
       </View>
 
-      {/* Gap */}
       <View style={{ height: scaleHeight(20) }} />
-
-      {/* Tab Content */}
       <ScrollView style={{ flex: 1 }}>
-        {activeTab === 'BestPrice' ? <OneWayBestPrice /> : <OneWayTollState />}
+        {activeTab === 'BestPrice' ? (
+          <OneWayBestPrice options={searchResult.options} />
+        ) : (
+          <OneWayTollState />
+        )}
       </ScrollView>
     </View>
   );
@@ -51,10 +51,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'white',
     paddingHorizontal: scaleWidth(16),
-
     borderTopLeftRadius: 45,
     borderTopRightRadius: 45,
-
     shadowColor: '#000',
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
@@ -62,7 +60,7 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   tabContainer: {
-    marginTop:scaleHeight(10),
+    marginTop: scaleHeight(10),
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
@@ -76,14 +74,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     alignItems: 'center',
   },
-  activeTab: {
-    backgroundColor: customColors.main,
-  },
-  tabText: {
-    color: 'grey',
-    fontWeight: 'bold',
-  },
-  activeTabText: {
-    color: 'black',
-  },
+  activeTab: { backgroundColor: customColors.main },
+  tabText: { color: 'grey', fontWeight: 'bold' },
+  activeTabText: { color: 'black' },
 });

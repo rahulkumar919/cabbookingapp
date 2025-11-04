@@ -1,50 +1,84 @@
-// BestPrice.tsx
+// src/component/onewaytripdetail/OneWayBestPrice.tsx
 import React from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
-import {  scaleWidth } from '@/shared/theme/scaling.constant';
+import { ScrollView, StyleSheet, View, Text } from 'react-native';
+import { scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
-import { cars2 } from '@/shared/utils/cities.utils';
+import { CabOption } from '@/services/booking/searchCabs';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-// Define the Car interface
-interface Car {
-  id: number;
-  discount?: string;
-  type?: string;
-  name?: string;
-  priceCurrent?: string;
-  priceOld?: string;
-}
-
-export default function OneWayBestPrice() {
-  // Typed state
-
-
-  // Typed parameter for handleConfirm
-  const handleConfirm = (car: Car) => {
-    console.log('Confirmed car:', car.name);
-    // API integration can go here
+type RootStackParamList = {
+  OneWayBuyTripScreen: {
+    selectedOption: CabOption;
+    pickupDate: string;
+    fromCity: string;
+    toCity: string;
   };
+};
+
+type Props = { options: CabOption[] };
+
+export default function OneWayBestPrice({ options }: Props) {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const route = useRoute<any>();
+  const { pickupDate, fromCity, toCity } = route.params || {};
+
+  const formatDate = (d?: string) => {
+    if (!d) return '';
+    return new Date(d).toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+  };
+  const pickupFormatted = formatDate(pickupDate);
+
+  if (!options?.length) {
+    return (
+      <View style={styles.empty}>
+        <Text style={styles.emptyText}>No cabs available for this route</Text>
+      </View>
+    );
+  }
 
   return (
-    <ScrollView
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-      {cars2.map((car) => (
-       <CarCard
-                   car={car}
-                   navigationTargetConfirm="OneWayBuyTripScreen"  // navigate on Confirm
-                           navigationTargetModify="Home"       
-                     onConfirm={() => handleConfirm(car)}
-                 />
-      ))}
+    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      {options.map((opt, idx) => {
+        const fare = opt.fareDetails;
+        return (
+          <CarCard
+            key={idx}
+            car={{
+              type: opt.displayName,
+              model: opt.modelExamples?.join(', ') ?? '',
+              priceCurrent: `₹${fare.baseFare}`,
+              priceOld: fare.baseFare > 0 ? `₹${fare.baseFare * 2}` : undefined,
+            }}
+            pickupTime={pickupFormatted}
+            fromCity={fromCity}
+            toCity={toCity}
+            navigationTargetConfirm="OneWayBuyTripScreen"
+            navigationTargetModify="OneWayForm"
+            onConfirm={() => {
+              navigation.navigate('OneWayBuyTripScreen', {
+                selectedOption: opt,
+                pickupDate,
+                fromCity,
+                toCity,
+              });
+            }}
+          />
+        );
+      })}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    // paddingVertical: scaleHeight(12),
-    paddingHorizontal: scaleWidth(16),
-  },
+  container: { paddingHorizontal: scaleWidth(16) },
+  empty: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
+  emptyText: { fontSize: 16, color: '#666' },
 });
