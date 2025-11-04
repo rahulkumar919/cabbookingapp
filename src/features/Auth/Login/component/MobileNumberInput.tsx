@@ -93,7 +93,8 @@ export default function MobileNumberInput({ mobileNumber, setMobileNumber }: Mob
     value={mobileNumber}
 onChangeText={(text) => {
   const cleanText = text.replace(selectedCountry.dialCode, '');
-  setMobileNumber(selectedCountry.dialCode + cleanText);
+setMobileNumber( cleanText);
+
 }}
 
   />

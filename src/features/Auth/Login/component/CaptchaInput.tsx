@@ -1,23 +1,23 @@
 import { ThemedInput, ThemedText, ThemedTouchable, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 
+interface CaptchaInputProps {
+  captchaCode: string;
+  onChangeCode: (code: string) => void;
+  onRefresh: () => void;
+  userInput: string;
+  setUserInput: (value: string) => void;
+}
 
-export default function CaptchaInput() {
-  const [numberInput, setNumberInput] = useState('');
-  const [captchaCode, setCaptchaCode] = useState('A7B9');
-
-  const refreshCaptcha = () => {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    let newCode = '';
-    for (let i = 0; i < 4; i++) {
-      newCode += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    setCaptchaCode(newCode);
-    setNumberInput('');
-  };
-
+export default function CaptchaInput({
+  captchaCode,
+  onChangeCode,
+  onRefresh,
+  userInput,
+  setUserInput,
+}: CaptchaInputProps) {
   return (
     <ThemedView style={styles.container}>
       <ThemedText style={styles.label}>Enter number shown in image</ThemedText>
@@ -25,16 +25,16 @@ export default function CaptchaInput() {
       <ThemedInput
         style={styles.input}
         placeholder=""
-        value={numberInput}
-        onChangeText={setNumberInput}
-        keyboardType="numeric"
+        value={userInput}
+        onChangeText={setUserInput}
+        keyboardType="default"
       />
 
       <ThemedView style={styles.captchaContainer}>
         <ThemedView style={styles.captchaBox}>
           <ThemedText style={styles.captchaText}>{captchaCode}</ThemedText>
         </ThemedView>
-        <ThemedTouchable style={styles.refreshButton} onPress={refreshCaptcha}>
+        <ThemedTouchable style={styles.refreshButton} onPress={onRefresh}>
           <ThemedText style={styles.refreshText}>↻</ThemedText>
         </ThemedTouchable>
       </ThemedView>
@@ -77,24 +77,22 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-captchaText: {
-  fontFamily: 'DM Sans',
-  fontSize: scaleFont(32),
-  fontWeight: '700',
-  color: '#595858',
-  letterSpacing: 4,
-  textShadowColor: 'rgba(0, 0, 0, 0.4)',
-  textShadowOffset: { width: 1, height: 1 },
-  textShadowRadius: 3,
-  transform: [
-    { rotate: '-3deg' },
-    { skewX: '3deg' },
-    { skewY: '1deg' },
-  ],
-  opacity: 0.85,
-},
-
-
+  captchaText: {
+    fontFamily: 'DM Sans',
+    fontSize: scaleFont(32),
+    fontWeight: '700',
+    color: '#595858',
+    letterSpacing: 4,
+    textShadowColor: 'rgba(0, 0, 0, 0.4)',
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 3,
+    transform: [
+      { rotate: '-3deg' },
+      { skewX: '3deg' },
+      { skewY: '1deg' },
+    ],
+    opacity: 0.85,
+  },
   refreshButton: {
     padding: scaleWidth(8),
     justifyContent: 'center',

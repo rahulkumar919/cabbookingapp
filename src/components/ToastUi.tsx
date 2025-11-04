@@ -60,7 +60,15 @@ const toastConfig = {
   ),
 };
 
-export const ToastUI = () => <Toast config={toastConfig} />;
+// src/components/ToastUI.tsx
+export const ToastUI = () => (
+  <Toast
+    config={toastConfig}
+    visibilityTime={6000} // 👈 show toast for 6 seconds
+    autoHide={true}
+  />
+);
+
 
 const styles = StyleSheet.create({
   success: { borderLeftColor: '#4CAF50' },

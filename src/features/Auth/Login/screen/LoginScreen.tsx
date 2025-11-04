@@ -18,12 +18,10 @@ import {
 } from 'react-native';
 import React, { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
-
 import MobileNumberInput from '../component/MobileNumberInput';
 import CaptchaInput from '../component/CaptchaInput';
 import StartButton from '../component/StartButton';
 import loginpage from '@/assets/images/Loginperfect.png';
-
 import { sendOtp } from '@/services/auth/login';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 
@@ -32,8 +30,25 @@ export default function LoginScreen() {
   const [mobileNumber, setMobileNumber] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // ✅ Zustand store hook for auth
+  // Captcha state
+  const [captchaCode, setCaptchaCode] = useState(generateCaptcha());
+  const [userCaptcha, setUserCaptcha] = useState('');
+
   const { fcmToken } = useAuthStore();
+
+  function generateCaptcha() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let newCode = '';
+    for (let i = 0; i < 4; i++) {
+      newCode += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return newCode;
+  }
+
+  const handleRefreshCaptcha = () => {
+    setCaptchaCode(generateCaptcha());
+    setUserCaptcha('');
+  };
 
 const handleSendOtp = async () => {
   if (!mobileNumber || mobileNumber.length < 10) {
@@ -41,21 +56,32 @@ const handleSendOtp = async () => {
     return;
   }
 
+  // ✅ Extract only the last 10 digits (ignore +91 or any dial code)
+  const cleanNumber = mobileNumber.replace(/\D/g, '').slice(-10);
+
+  if (cleanNumber.length !== 10) {
+    Alert.alert('Invalid Number', 'Please enter a valid 10-digit number');
+    return;
+  }
+
+  if (userCaptcha.trim().toUpperCase() !== captchaCode.toUpperCase()) {
+    Alert.alert('Captcha Mismatch', 'Please enter the correct captcha code');
+    handleRefreshCaptcha();
+    return;
+  }
+
   try {
     setLoading(true);
-
     const response = await sendOtp({
-      phoneNumber: mobileNumber,
+      phoneNumber: cleanNumber, // ✅ send only numeric part
       fcmToken: fcmToken || '',
     });
-    
-    console.log("Current FCM Token:", fcmToken);
-    console.log("✅ OTP sent to:", mobileNumber);
+
+    console.log("✅ FCM Token:", fcmToken);
+    console.log("✅ OTP sent to:", cleanNumber);
 
     Alert.alert('Success', response.message);
-
-    // ✅ FIX: Pass the mobile number from state, not response
-    navigation.navigate('Otp', { phoneNumber: mobileNumber });
+    navigation.navigate('Otp', { phoneNumber: cleanNumber });
   } catch (error: any) {
     Alert.alert('Error', error?.message || 'Something went wrong');
   } finally {
@@ -69,9 +95,10 @@ const handleSendOtp = async () => {
       <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
       <ImageBackground source={loginpage} style={styles.background} resizeMode="cover">
         <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          style={styles.container}
-          keyboardVerticalOffset={scaleHeight(40)}
+        behavior="height"
+          // style={styles.container}
+  keyboardVerticalOffset={scaleHeight(0)}
+
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
             <ScrollView
@@ -79,7 +106,6 @@ const handleSendOtp = async () => {
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
             >
-              {/* Header */}
               <ThemedView style={styles.headerContainer}>
                 <ThemedText style={styles.title}>For a one-way</ThemedText>
                 <ThemedText style={styles.title}>outstation trip</ThemedText>
@@ -87,7 +113,6 @@ const handleSendOtp = async () => {
                 <ThemedText style={styles.title}>one way only.</ThemedText>
               </ThemedView>
 
-              {/* Form Section */}
               <ThemedView style={styles.formContainer}>
                 <MobileNumberInput
                   mobileNumber={mobileNumber}
@@ -95,7 +120,13 @@ const handleSendOtp = async () => {
                 />
 
                 <ThemedView style={styles.centeredSection}>
-                  <CaptchaInput />
+                  <CaptchaInput
+                    captchaCode={captchaCode}
+                    onChangeCode={setCaptchaCode}
+                    onRefresh={handleRefreshCaptcha}
+                    userInput={userCaptcha}
+                    setUserInput={setUserCaptcha}
+                  />
                   <StartButton onPress={handleSendOtp} loading={loading} />
                 </ThemedView>
               </ThemedView>
