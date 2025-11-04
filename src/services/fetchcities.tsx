@@ -26,7 +26,7 @@ export function useCitySearch() {
             ? `${f.properties.name}, ${f.properties.country}`
             : f.properties.country || 'Unknown',
           lat: f.geometry.coordinates[1],
-          lon: f.geometry.coordinates[0],
+          lng: f.geometry.coordinates[0],
         }));
 
         setSuggestions(formatted);

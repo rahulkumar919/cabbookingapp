@@ -23,6 +23,7 @@ import PaymentSummaryCard from '../component/PaymentSummaryCard';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { createBooking, CreateBookingPayload } from '@/services/booking/createBooking';
 import { CabOption } from '@/services/booking/searchCabs';
+import { scaleWidth } from '@/shared/theme/scaling.constant';
 
 export default function OneWayBuyTripScreen() {
   const route = useRoute<any>();
@@ -104,7 +105,7 @@ export default function OneWayBuyTripScreen() {
           </View>
 
           <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
-            <View style={styles.content}>
+           <View style={{marginTop:scaleWidth(1)}}>
               <TripPriceCard oldPrice={`₹${fare.totalFare}`} newPrice={`₹${fare.finalAmount}`} />
               <FrequentRiderPlanCard
                 includedKm={`${fare.distance} km`}

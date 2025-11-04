@@ -23,6 +23,7 @@ import PaymentSummaryCard from '../component/PaymentSummaryCard';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { createBooking, CreateBookingPayload } from '@/services/booking/createBooking';
 import { CabOption } from '@/services/booking/searchCabs';
+import { scaleWidth } from '@/shared/theme/scaling.constant';
 
 export default function RoundTripBuyScreen() {
   const route = useRoute<any>();
@@ -125,7 +126,7 @@ export default function RoundTripBuyScreen() {
           </View>
 
           <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
-            <View style={styles.content}>
+            <View style={{marginTop:scaleWidth(1)}}>
 
               {/* Price */}
               <TripPriceCard

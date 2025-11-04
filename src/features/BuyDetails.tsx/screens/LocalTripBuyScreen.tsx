@@ -110,7 +110,7 @@ export default function LocalTripBuyScreen() {
           </View>
 
           <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
-            <View style={styles.content}>
+           <View style={{marginTop:scaleWidth(1)}}>
               <TripPriceCard oldPrice={`₹${fare.totalFare}`} newPrice={`₹${fare.finalAmount}`} />
               <FrequentRiderPlanCard
                 includedKm={`${pkg?.km} km`}

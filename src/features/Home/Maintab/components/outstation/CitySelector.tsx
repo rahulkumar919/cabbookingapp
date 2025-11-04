@@ -55,7 +55,7 @@ const { suggestions, fetchCities } = useCitySearch(); // ✅ Use the hook
 
   const handleSelectCity = (place: any) => {
     const cityName = place.display_name;
-    const coordinates = { lat: place.lat, lon: place.lon };
+ const coordinates = { lat: place.lat, lng: place.lng };
 
     console.log('📍 Selected:', cityName);
     console.log('➡️ Coordinates:', coordinates);
