@@ -15,38 +15,51 @@ export interface SearchCabsPayload {
 // src/shared/api/searchCabs.ts
 
 export interface FareDetails {
+  vehicleType: string;
+  bookingType: string;
   baseFare: number;
+  distance: number;
+  nightCharges: number;
+  isNightTime: boolean;           // ← MUST be here
+  subtotal: number;
   gst: number;
+  gstRate: string;
   totalFare: number;
   finalAmount: number;
   perKmRate: number;
-  gstRate: string;
+  minFareApplied: boolean;
   estimatedTravelTime: string;
+  validUntil: string;
+  inclusions: string[];
+  exclusions: string[];
   breakdown: {
     calculation: string;
+    nightCharges: string | null;
     gst: string;
     total: string;
   };
-  inclusions: string[];
-  exclusions: string[];
+  tripDetails: {
+    startTime: string;
+    isRoundTrip: boolean;
+    distance: number;
+    estimatedDuration: string;
+  };
 }
 
 export interface CabOption {
   vehicleType: string;
   displayName: string;
   modelExamples: string[];
-  capacity: {
-    passengers: number;
-    luggage: number;
-  };
+  capacity: { passengers: number; luggage: number };
   features: string[];
-  fareDetails: FareDetails;
+  fareDetails: FareDetails;        // ← Now guaranteed
   recommended: boolean;
   available: boolean;
   description: string;
-  savings?: string | null;
+  savings: string | null;
   bestFor: string;
 }
+
 
 export interface SearchCabsResponse {
   searchId: string;

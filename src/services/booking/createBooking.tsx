@@ -29,7 +29,7 @@ export const createBooking = async (
   payload: CreateBookingPayload
 ): Promise<BookingResponse> => {
   try{
-  const { data } = await axiosInstance.post('/bookings', payload);
+  const { data } = await axiosInstance.post('/bookings/createBooking', payload);
   console.log('createBooking raw →', data);
 
   // API shape: { success, message, data: { …booking } }

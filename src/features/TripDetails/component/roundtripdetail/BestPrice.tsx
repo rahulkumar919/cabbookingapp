@@ -1,23 +1,38 @@
 // src/component/roundtripdetail/BestPrice.tsx
 import React from 'react';
-import { ScrollView, StyleSheet, View, Text } from 'react-native';
-import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import {
+  ScrollView,
+  StyleSheet,
+  View,
+  Text,
+  TouchableOpacity,
+} from 'react-native';
+import { scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
-import { CabOption } from '@/services/booking/searchCabs';
-import { useRoute } from '@react-navigation/native';
+import { CabOption } from '@/services/booking/searchCabs'; // ← Ensure correct import
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-type Props = {
-  options: CabOption[];
+type RootStackParamList = {
+  RoundTripBuyScreen: {
+    selectedOption: CabOption;
+    pickupDate: string;
+    returnDate: string;
+    fromCity: string;
+    toCity: string;
+  };
 };
 
+type Props = { options: CabOption[] };
+
 export default function BestPrice({ options }: Props) {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<any>();
   const { pickupDate, returnDate, fromCity, toCity } = route.params || {};
 
-  const formatDate = (dateString?: string) => {
-    if (!dateString) return '';
-    const d = new Date(dateString);
-    return d.toLocaleString('en-IN', {
+  const formatDate = (d?: string) => {
+    if (!d) return '';
+    return new Date(d).toLocaleString('en-IN', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
@@ -30,7 +45,7 @@ export default function BestPrice({ options }: Props) {
   const pickupFormatted = formatDate(pickupDate);
   const returnFormatted = formatDate(returnDate);
 
-  if (!options || options.length === 0) {
+  if (!options?.length) {
     return (
       <View style={styles.empty}>
         <Text style={styles.emptyText}>No cabs available for this route</Text>
@@ -40,43 +55,43 @@ export default function BestPrice({ options }: Props) {
 
   return (
     <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
-      {options.map((opt, idx) => {
-        const fare = opt.fareDetails;
+{options.map((opt, idx) => {
+  const fare = opt.fareDetails;
 
-        return (
-          <CarCard
-            key={idx}
-            car={{
-              type: opt.displayName,
-              model: `${opt.modelExamples}`,
-              priceCurrent: `$${fare.baseFare}`,
-              priceOld: fare.baseFare > 0 ? `₹${fare.baseFare * 2}` : undefined,
-            }}
-            pickupTime={pickupFormatted}
-            returnTime={returnFormatted}
-            fromCity={fromCity}
-            toCity={toCity}
-            navigationTargetConfirm="RoundTripBuyScreen"
-            navigationTargetModify="RoundTripForm"
-          />
-        );
-      })}
+  return (
+    <CarCard
+      key={idx}
+      car={{
+        type: opt.displayName,
+        model: opt.modelExamples?.join(', ') ?? '',
+        priceCurrent: `₹${fare.baseFare}`,
+        priceOld: fare.baseFare > 0 ? `₹${fare.baseFare * 2}` : undefined,
+      }}
+      pickupTime={pickupFormatted}
+      returnTime={returnFormatted}
+      fromCity={fromCity}
+      toCity={toCity}
+      navigationTargetConfirm="RoundTripBuyScreen"
+      navigationTargetModify="RoundTripForm"
+      // NEW: Pass full cab data on confirm
+      onConfirm={() => {
+        navigation.navigate('RoundTripBuyScreen', {
+          selectedOption: opt,           // ← Full object
+          pickupDate,
+          returnDate,
+          fromCity,
+          toCity,
+        });
+      }}
+    />
+  );
+})}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: scaleWidth(16),
-  },
-  empty: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-  emptyText: {
-    fontSize: 16,
-    color: '#666',
-  },
+  container: { paddingHorizontal: scaleWidth(16) },
+  empty: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
+  emptyText: { fontSize: 16, color: '#666' },
 });
