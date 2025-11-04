@@ -9,6 +9,8 @@ import {
   registerForPushNotificationsAsync,
   setupForegroundNotificationHandler,
 } from '@/shared/utils/firebase';
+import ErrorBoundary from './shared/utils/errorBoundary.utils';
+import { ToastUI } from './components/ToastUi';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -22,28 +24,29 @@ export default function App() {
   useEffect(() => {
     let unsub: (() => void) | undefined;
 
-    const init = async () => {
-      try {
-        // 1. FCM token
-        const fcm = await registerForPushNotificationsAsync();
-        if (fcm) await setFcmToken(fcm);
+const init = async () => {
+  try {
+    // 1. Ask for push permission & get token (if granted)
+    const fcm = await registerForPushNotificationsAsync();
+    if (fcm) await setFcmToken(fcm);
 
-        // 2. Foreground listener
-        unsub = setupForegroundNotificationHandler();
+    // 2. Setup foreground notifications
+    unsub = setupForegroundNotificationHandler();
 
-        // 3. Refresh user – **with timeout** (does NOT block splash)
-        if (token) {
-          console.log('App start → refreshing user...');
-                    console.log('fcm token',fcm);
-                          console.log('Auth token',token);
-          const userPromise = refreshUser();
-          const timeout = new Promise((_, reject) =>
-            setTimeout(() => reject(new Error('User fetch timeout')), 8000)
-          );
-          await Promise.race([userPromise, timeout]).catch(e => {
-            console.warn('User refresh failed/timeout (continuing):', e);
-          });
-        }
+    // 3. Refresh user in background
+    if (token) {
+      console.log('App start → refreshing user...');
+      console.log('fcm token', fcm);
+      console.log('Auth token', token);
+
+      const userPromise = refreshUser();
+      const timeout = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('User fetch timeout')), 8000)
+      );
+      await Promise.race([userPromise, timeout]).catch(e => {
+        console.warn('User refresh failed/timeout (continuing):', e);
+      });
+    }
 
         // 4. Logo animation – **always runs to completion**
         Animated.parallel([
@@ -74,12 +77,13 @@ export default function App() {
             }
           });
         });
-      } catch (e) {
-        console.error('App init error:', e);
-        await SplashScreen.hideAsync().catch(() => {});
-        setReady(true);
-      }
-    };
+  } catch (e) {
+    console.error('App init error:', e);
+    await SplashScreen.hideAsync().catch(() => {});
+    setReady(true);
+  }
+};
+
 
     init();
 
@@ -106,7 +110,11 @@ export default function App() {
   // -----------------------------------------------------------------
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
+            <ErrorBoundary>
       <AppNavigator />
+            <ToastUI /> 
+            </ErrorBoundary>
+
     </GestureHandlerRootView>
   );
 }

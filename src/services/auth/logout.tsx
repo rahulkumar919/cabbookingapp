@@ -1,6 +1,7 @@
 // shared/services/auth/logout.ts
 import { axiosInstance } from "@/shared/api/axiosInstance";
 import { useAuthStore } from "@/shared/store/useAuthStore";
+import { handleApiError } from "@/shared/utils/errorHandler.utils";
 
 export const logout = async (): Promise<void> => {
   try {
@@ -23,9 +24,8 @@ export const logout = async (): Promise<void> => {
     await useAuthStore.getState().logout();
 
     console.log("User logged out successfully");
-  } catch (error: any) {
-    console.error("Logout API Error:", error.response?.data || error.message);
-    // Even if API fails, still clear local state
-    await useAuthStore.getState().logout();
+ } catch (error: any) {
+    // This will show toast + re-throw a handled error
+    throw handleApiError(error);
   }
 };

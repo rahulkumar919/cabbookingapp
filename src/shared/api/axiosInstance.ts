@@ -4,8 +4,9 @@ import { storage } from "../utils/storage.utits";
 import { useAuthStore } from "../store/useAuthStore";
 
 // Base URL for all API requests
-export const apiUrl = "http://192.168.29.28:3000/api";////////////home
+// export const apiUrl = "http://192.168.29.28:3000/api";////////////home
 // export const apiUrl = "http://192.168.1.19:3000/api";///////////////////office
+ export const apiUrl = "https://cabbazar-backend-production.up.railway.app/api"
 
 // Create a reusable axios instance
 export const axiosInstance = axios.create({

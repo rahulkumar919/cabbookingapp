@@ -1,4 +1,5 @@
 import { axiosInstance } from "@/shared/api/axiosInstance";
+import { handleApiError } from "@/shared/utils/errorHandler.utils";
 
 export interface VerifyOtpRequest {
   phoneNumber: string;
@@ -27,12 +28,9 @@ export const verifyOtp = async (data: VerifyOtpRequest): Promise<VerifyOtpRespon
   try {
     const response = await axiosInstance.post<VerifyOtpResponse>("/auth/verify_otp", data);
     return response.data;
-  } catch (error: any) {
-    console.error("Verify OTP API Error:", error.response?.data || error.message);
-    const message =
-      error.response?.data?.message ||
-      error.response?.data?.error?.message ||
-      "Failed to verify OTP";
-    throw new Error(message);
-  }
+  }   catch (error: any) {
+      // This will show toast + re-throw a handled error
+      throw handleApiError(error);
+    }
+  
 };

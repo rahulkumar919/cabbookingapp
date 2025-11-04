@@ -5,6 +5,7 @@
 
 import { axiosInstance } from "@/shared/api/axiosInstance";
 import { useAuthStore } from "@/shared/store/useAuthStore";
+import { handleApiError } from "@/shared/utils/errorHandler.utils";
 
 /* -------------------------------------------------------------------------- */
 export interface UpdateProfileRequest {
@@ -77,17 +78,8 @@ export const updateProfile = async (
     // await useAuthStore.getState().refreshUser();
 
     return updatedUser;
-  } catch (error: any) {
-    // --------------------------------------------------------------------
-    // 4. Friendly error handling
-    // --------------------------------------------------------------------
-    console.error('Update Profile API Error:', error.response?.data || error.message);
-
-    const msg =
-      error.response?.data?.message ||
-      error.response?.data?.error?.message ||
-      'Failed to update profile';
-
-    throw new Error(msg);
-  }
+  }  catch (error: any) {
+      // This will show toast + re-throw a handled error
+      throw handleApiError(error);
+    }
 };

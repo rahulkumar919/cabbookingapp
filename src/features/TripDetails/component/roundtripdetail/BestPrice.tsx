@@ -1,17 +1,34 @@
 // src/component/roundtripdetail/BestPrice.tsx
 import React from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View, Text } from 'react-native';
 import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
 import { CabOption } from '@/services/booking/searchCabs';
-
+import { useRoute } from '@react-navigation/native';
 
 type Props = {
   options: CabOption[];
 };
 
 export default function BestPrice({ options }: Props) {
-  console.log('BestPrice options:', options); // Should now show full data
+  const route = useRoute<any>();
+  const { pickupDate, returnDate, fromCity, toCity } = route.params || {};
+
+  const formatDate = (dateString?: string) => {
+    if (!dateString) return '';
+    const d = new Date(dateString);
+    return d.toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+  };
+
+  const pickupFormatted = formatDate(pickupDate);
+  const returnFormatted = formatDate(returnDate);
 
   if (!options || options.length === 0) {
     return (
@@ -31,22 +48,16 @@ export default function BestPrice({ options }: Props) {
             key={idx}
             car={{
               type: opt.displayName,
-              subtitle: opt.modelExamples.slice(0, 2).join(' • '),
+              model: `${opt.modelExamples}`,
               priceCurrent: `$${fare.baseFare}`,
-              model:`${opt.modelExamples}`,
-              priceOld: fare.baseFare > 0 ? `₹${fare.baseFare *2}` : undefined,
-              // discount: opt.savings || (fare.gstRate ? `${fare.gstRate} GST` : undefined),
-              // discount: opt.savings || (fare.gstRate ? `${fare.gstRate} GST` : undefined),
-              features: opt.features,
-              capacity: `${opt.capacity.passengers} Seats • ${opt.capacity.luggage} Bags`,
-              recommended: opt.recommended,
+              priceOld: fare.baseFare > 0 ? `₹${fare.baseFare * 2}` : undefined,
             }}
+            pickupTime={pickupFormatted}
+            returnTime={returnFormatted}
+            fromCity={fromCity}
+            toCity={toCity}
             navigationTargetConfirm="RoundTripBuyScreen"
             navigationTargetModify="RoundTripForm"
-            onConfirm={() => {
-              console.log('Selected:', opt.displayName, fare.finalAmount);
-              // Later: pass full opt to booking
-            }}
           />
         );
       })}
@@ -57,7 +68,6 @@ export default function BestPrice({ options }: Props) {
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: scaleWidth(16),
-
   },
   empty: {
     flex: 1,
