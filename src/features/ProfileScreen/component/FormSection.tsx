@@ -15,6 +15,7 @@ import LogOutButton from "@/features/Home/Maintab/utils/LogoutButton";
 import ChangePasswordButton from "./ChangePassword";
 import { useAuthStore } from "@/shared/store/useAuthStore";
 import { updateProfile } from "@/services/user/updateprofile"; // Uses PUT + updateUserLocally
+import { showError, showSuccess } from "@/shared/utils/toast.utils";
 
 export default function FormSection() {
   const { user } = useAuthStore(); // Only read user
@@ -44,9 +45,9 @@ export default function FormSection() {
           name: formData.name,
           email: formData.email,
         });
-
+showSuccess("updated")
         // No need to call setUser() — updateProfile already calls updateUserLocally()
-        Alert.alert("Success", updatedData.message || "Profile updated successfully!");
+        // Alert.alert("Success", updatedData.message || "Profile updated successfully!");
       } catch (error: any) {
         console.error("Profile update failed:", error);
         Alert.alert("Error", error.message || "Failed to update profile");

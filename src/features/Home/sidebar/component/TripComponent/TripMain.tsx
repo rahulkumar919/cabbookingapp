@@ -1,39 +1,68 @@
-import {  ThemedView } from '@/components/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+// src/component/TripComponent/TripMain.tsx
 import React from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
-
+import { ScrollView, StyleSheet, ActivityIndicator, Text } from 'react-native';
+import { ThemedView } from '@/components/themed';
+import { scaleHeight, scaleWidth, scaleFont } from '@/shared/theme/scaling.constant';
 import TripCard from './TripList';
+import { Booking } from '@/services/booking/getBooking';
 
 
-export default function TripMain() {
+interface Props {
+  bookings: Booking[];
+  loading: boolean;
+}
 
+export default function TripMain({ bookings, loading }: Props) {
+  if (loading) {
+    return (
+      <ThemedView style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#ffb300" />
+        <Text style={styles.loadingText}>Loading your trips…</Text>
+      </ThemedView>
+    );
+  }
 
   return (
     <ThemedView style={styles.container}>
-  <ScrollView
+      <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-
-        <TripCard
-  trip={{
-    id: '1023846',
-    tripType: 'One Way Trip',
-    carType: 'SEDAN (AC) (4+1 seater)',
-    // carName: 'Swift Dzire',
-    address: 'Noida, Uttar Pradesh',
-    dateTime: 'Oct 11, 2025, 06:00',
-    paymentStatus: 'FAILED',
-    image: '',
-  }}
-/>
-
+        {bookings.length === 0 ? (
+          <Text style={styles.empty}>No trips found</Text>
+        ) : (
+          bookings.map(booking => (
+            <TripCard
+              key={booking._id}
+              trip={{
+                id: booking.bookingId,
+                tripType:
+                  booking.bookingType === 'ONE_WAY'
+                    ? 'One Way Trip'
+                    : booking.bookingType === 'ROUND_TRIP'
+                    ? 'Round Trip'
+                    : 'Hourly Rental',
+                carType: `${booking.vehicleType} (AC) (4+1 seater)`, // adjust if you have real seats info
+                address: `${booking.pickupLocation.city}, ${booking.pickupLocation.address}`,
+                dateTime: new Date(booking.startDateTime).toLocaleString('en-GB', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                }),
+                paymentStatus: booking.paymentStatus,
+                image: '', // you can add vehicle image later
+              }}
+            />
+          ))
+        )}
       </ScrollView>
     </ThemedView>
   );
 }
 
+/* ────── Styles ────── */
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -46,80 +75,26 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 8,
     elevation: 5,
-
-
   },
   scrollContent: {
     paddingHorizontal: scaleWidth(24),
     paddingVertical: scaleHeight(30),
   },
-  inputWrapper: {
-    marginBottom: scaleHeight(40),
-
-  },
-  labelRow: {
-    flexDirection: 'row',
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: scaleHeight(8),
+    backgroundColor: '#fff',
   },
-  label: {
-    fontSize: scaleFont(18),
-    fontWeight: '600',
-  color: '#000000',
-    // color: '#333',/
-  },
-  required: {
+  loadingText: {
+    marginTop: scaleHeight(12),
     fontSize: scaleFont(16),
-    color: '#000',
-    marginLeft: 4,
-    marginTop: -5,
+    color: '#555',
   },
-  input: {
-    fontSize: scaleFont(13),
-    paddingVertical: scaleHeight(10),
-    color: '#000',
-    borderBottomWidth: 0.4,
-    borderBottomColor:'#000000',
-  },
-  underline: {
-    height: 0.4,
-    backgroundColor: '#000000',
-  },
-  contactWrapper: {
-    marginTop: scaleHeight(30),
-    marginBottom: scaleHeight(10),
-  },
- contactRow: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  marginBottom: scaleHeight(18),
-  paddingVertical: scaleHeight(6),
-},
- contactWrapper1: {
-
-    marginBottom: scaleHeight(20),
-  },
- contactRow1: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  marginBottom: scaleHeight(12),
-  // paddingVertical: scaleHeight(6),
-},
-contactRowUnderline: {
-  borderBottomWidth: 0.4,
-  borderBottomColor: '#000000',
-  paddingBottom: scaleHeight(16),
-  
-},
-contactTextLabel: {
-  fontSize: scaleFont(18),
-  color: '#000000',
-  marginLeft: scaleWidth(8),
-  fontWeight: '600',
-},
-
-  contactBold: {
-    fontWeight: '700',
-    color: '#000',
+  empty: {
+    textAlign: 'center',
+    marginTop: scaleHeight(40),
+    fontSize: scaleFont(16),
+    color: '#777',
   },
 });

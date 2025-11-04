@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react';
 export function useCitySearch() {
   const [suggestions, setSuggestions] = useState<any[]>([]);
 
-  // 🔍 Debounced search using OpenStreetMap (Nominatim)
+  // ⚡ Fast, free Photon API (compatible with your existing code)
   const fetchCities = useCallback(
     debounce(async (query: string): Promise<void> => {
       if (!query.trim()) {
@@ -14,11 +14,22 @@ export function useCitySearch() {
       }
 
       try {
-        const res = await axios.get('https://nominatim.openstreetmap.org/search', {
-          params: { q: query, format: 'json', addressdetails: 1, limit: 10 },
+        const res = await axios.get('https://photon.komoot.io/api/', {
+          params: { q: query, limit: 10 },
           headers: { 'User-Agent': 'expo-app' },
         });
-        setSuggestions(res.data);
+
+        // 🔄 Normalize Photon response to match Nominatim fields
+        const formatted = res.data.features.map((f: any, index: number) => ({
+          place_id: f.properties.osm_id || index,
+          display_name: f.properties.name
+            ? `${f.properties.name}, ${f.properties.country}`
+            : f.properties.country || 'Unknown',
+          lat: f.geometry.coordinates[1],
+          lon: f.geometry.coordinates[0],
+        }));
+
+        setSuggestions(formatted);
       } catch (err) {
         console.error('Error fetching cities:', err);
       }
