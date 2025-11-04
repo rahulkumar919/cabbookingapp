@@ -1,15 +1,17 @@
-import { ThemedText } from '@/components/themed';
-import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+// src/utils/SIngleInputSelector.tsx
 import React, { useState } from 'react';
 import {
-  FlatList,
   Modal,
   StyleSheet,
   TextInput,
   TouchableOpacity,
   View,
+  FlatList,
 } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { ThemedText } from '@/components/themed';
+import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import { useCitySearch } from '@/services/fetchcities';
 
 interface City {
   id: string;
@@ -19,17 +21,19 @@ interface City {
 }
 
 interface CitySelectorProps {
-  label: string; // e.g. "From", "To", "Via"
-  cities: City[];
+  label: string;
+  cities?: City[];                    // optional – not used when live search
   selectedCity?: string;
-  onSelect: (city: string) => void;
+  onSelect: (data: {
+    city: string;
+    coordinates?: { lat: number; lng: number };
+  }) => void;
   dotColor?: string;
   placeholder?: string;
 }
 
 export const SingleInputSelector: React.FC<CitySelectorProps> = ({
   label,
-  cities,
   selectedCity = '',
   onSelect,
   dotColor = '#060000',
@@ -37,16 +41,28 @@ export const SingleInputSelector: React.FC<CitySelectorProps> = ({
 }) => {
   const [showModal, setShowModal] = useState(false);
   const [search, setSearch] = useState('');
+  const { suggestions, fetchCities } = useCitySearch();
 
-  const handleSelect = (cityName: string) => {
-    onSelect(cityName);
+  const handleSearchChange = (text: string) => {
+    setSearch(text);
+    fetchCities(text);
+  };
+
+  const handleSelect = (place: any) => {
+    const cityName = place.display_name.split(',')[0].trim();
+    const coordinates = {
+      lat: parseFloat(place.lat),
+      lng: parseFloat(place.lon),
+    };
+
+    onSelect({ city: cityName, coordinates });
     setShowModal(false);
     setSearch('');
   };
 
-  const filteredCities = cities.filter((item) =>
-    item.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const handleClear = () => {
+    onSelect({ city: '' });
+  };
 
   return (
     <View style={styles.inputRow}>
@@ -56,7 +72,7 @@ export const SingleInputSelector: React.FC<CitySelectorProps> = ({
         <View style={styles.dottedLineBelow} />
       </View>
 
-      {/* Text and Input */}
+      {/* Label + Input */}
       <View style={styles.textContainer}>
         <ThemedText style={styles.label}>{label}:</ThemedText>
         <TouchableOpacity
@@ -67,12 +83,8 @@ export const SingleInputSelector: React.FC<CitySelectorProps> = ({
           <ThemedText style={styles.inputText}>
             {selectedCity || placeholder}
           </ThemedText>
-
           {selectedCity ? (
-            <TouchableOpacity
-              onPress={() => onSelect('')}
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            >
+            <TouchableOpacity onPress={handleClear} hitSlop={8}>
               <MaterialCommunityIcons
                 name="close-circle-outline"
                 size={26}
@@ -80,16 +92,12 @@ export const SingleInputSelector: React.FC<CitySelectorProps> = ({
               />
             </TouchableOpacity>
           ) : (
-            <MaterialCommunityIcons
-              name="chevron-down"
-              size={26}
-              color="#555"
-            />
+            <MaterialCommunityIcons name="chevron-down" size={26} color="#555" />
           )}
         </TouchableOpacity>
       </View>
 
-      {/* City Picker Modal */}
+      {/* Live Search Modal */}
       <Modal visible={showModal} animationType="slide" transparent>
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
@@ -98,30 +106,34 @@ export const SingleInputSelector: React.FC<CitySelectorProps> = ({
               <TextInput
                 placeholder="Search city..."
                 value={search}
-                onChangeText={setSearch}
+                onChangeText={handleSearchChange}
                 style={styles.searchInput}
                 placeholderTextColor="#888"
+                autoFocus
               />
               <TouchableOpacity onPress={() => setShowModal(false)}>
                 <ThemedText style={styles.cancelText}>Cancel</ThemedText>
               </TouchableOpacity>
             </View>
 
-            {/* City List */}
+            {/* Results */}
             <FlatList
-              data={filteredCities}
-              keyExtractor={(item) => item.id}
+              data={suggestions}
+              keyExtractor={(item) => item.place_id.toString()}
               renderItem={({ item }) => (
                 <TouchableOpacity
                   style={styles.cityItem}
-                  onPress={() => handleSelect(item.name)}
+                  onPress={() => handleSelect(item)}
                 >
-                  <ThemedText style={styles.cityName}>{item.name}</ThemedText>
+                  <ThemedText style={styles.cityName}>
+                    {item.display_name.split(',')[0]}
+                  </ThemedText>
                   <ThemedText style={styles.cityDetails}>
-                    {item.state} • {item.pincode}
+                    {item.display_name}
                   </ThemedText>
                 </TouchableOpacity>
               )}
+              keyboardShouldPersistTaps="handled"
             />
           </View>
         </View>
@@ -146,16 +158,14 @@ const styles = StyleSheet.create({
     borderRadius: scaleWidth(8),
   },
   dottedLineBelow: {
-    // width: 1,
-    // height: scaleHeight(50),
-    // // borderStyle: 'dashed',
-    // borderWidth: 1,
-    // borderColor: '#aaa',
-    // marginTop: scaleHeight(4),
+    width: 1,
+    height: scaleHeight(50),
+    borderStyle: 'dashed',
+    borderWidth: 1,
+    borderColor: '#aaa',
+    marginTop: scaleHeight(4),
   },
-  textContainer: {
-    flex: 1,
-  },
+  textContainer: { flex: 1 },
   label: {
     fontSize: scaleFont(17),
     fontWeight: '500',
@@ -211,12 +221,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#eee',
   },
-  cityName: {
-    fontSize: scaleFont(16),
-    fontWeight: '600',
-  },
-  cityDetails: {
-    fontSize: scaleFont(14),
-    color: '#555',
-  },
+  cityName: { fontSize: scaleFont(16), fontWeight: '600' },
+  cityDetails: { fontSize: scaleFont(14), color: '#555' },
 });
