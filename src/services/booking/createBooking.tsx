@@ -1,3 +1,4 @@
+// src/services/booking/createBooking.ts
 import { axiosInstance } from '@/shared/api/axiosInstance';
 import { handleApiError } from '@/shared/utils/errorHandler.utils';
 
@@ -9,7 +10,20 @@ export interface CreateBookingPayload {
   endDateTime?: string;
   vehicleType: string;
   passengerDetails?: { name: string; phone: string; email?: string };
-  fareDetails: { baseFare: number; gst: number; finalAmount: number };
+  fareDetails: {
+    vehicleType: string;
+    bookingType: string;
+    baseFare: number;
+    distance: number;
+    perKmRate: number;
+    nightCharges: number;
+    subtotal: number;
+    gst: number;
+    gstRate: string;
+    totalFare: number;
+    finalAmount: number;
+    driverAllowance?: number;
+  };
   specialRequests?: string[];
   notes?: string;
   searchId?: string;
@@ -28,18 +42,14 @@ export interface BookingResponse {
 export const createBooking = async (
   payload: CreateBookingPayload
 ): Promise<BookingResponse> => {
-  try{
-  const { data } = await axiosInstance.post('/bookings/createBooking', payload);
-  console.log('createBooking raw →', data);
+  try {
+    const { data } = await axiosInstance.post('/bookings/createBooking', payload);
+    console.log('createBooking raw →', data);
 
-  // API shape: { success, message, data: { …booking } }
-  const booking = data?.data;
-  if (!booking?.id) throw new Error('Invalid booking payload');
-
-  return booking;
-
-   } catch (error: any) {
-      // This will show toast + re-throw a handled error
-      throw handleApiError(error);
-    }
+    const booking = data?.data;
+    if (!booking?.id) throw new Error('Invalid booking response');
+    return booking;
+  } catch (error: any) {
+    throw handleApiError(error);
+  }
 };

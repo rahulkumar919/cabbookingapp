@@ -21,7 +21,7 @@ import FrequentRiderPlanCard from '../component/FrequentRiderCard';
 import TermsAndDiscountSection from '../component/TermsAndDiscountSection';
 import PaymentSummaryCard from '../component/PaymentSummaryCard';
 import { useRoute, useNavigation } from '@react-navigation/native';
-import { createBooking } from '@/services/booking/createBooking';
+import { createBooking, CreateBookingPayload } from '@/services/booking/createBooking';
 import { CabOption } from '@/services/booking/searchCabs';
 
 export default function RoundTripBuyScreen() {
@@ -38,6 +38,7 @@ export default function RoundTripBuyScreen() {
 
   const [option] = useState<CabOption | null>(selectedOption ?? null);
   const fare = option?.fareDetails;
+  const breakdown = fare?.breakdown;
 
   const [modalVisible, setModalVisible] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -50,26 +51,50 @@ export default function RoundTripBuyScreen() {
 
     setLoading(true);
     try {
-      const payload = {
+      const payload: CreateBookingPayload = {
         bookingType: 'ROUND_TRIP',
-        pickupLocation: { city: fromCity },
-        dropLocation: { city: toCity },
+        pickupLocation: {
+          city: fromCity,
+          address: `${fromCity} City Center`,
+        },
+        dropLocation: {
+          city: toCity,
+          address: `${toCity} City Center`,
+        },
         startDateTime: pickupDate,
         endDateTime: returnDate,
         vehicleType: option.vehicleType,
-        fareDetails: {
-          baseFare: fare.baseFare,
-          gst: fare.gst,
-          finalAmount: fare.finalAmount,
+        passengerDetails: {
+          name: 'Guest User',
+          phone: '9999999999',
+          email: 'guest@example.com',
         },
+        fareDetails: {
+          vehicleType: option.vehicleType,
+          bookingType: 'ROUND_TRIP',
+          baseFare: fare.baseFare,
+          distance: fare.distance,
+          perKmRate: fare.perKmRate,
+          nightCharges: fare.nightCharges || 0,
+          subtotal: fare.subtotal || fare.baseFare,
+          gst: fare.gst,
+          gstRate: fare.gstRate || '5%',
+          totalFare: fare.totalFare || fare.finalAmount,
+          finalAmount: fare.finalAmount,
+          driverAllowance: 300,
+        },
+        specialRequests: ['AC must be working'],
+        notes: 'Booked via mobile app',
       };
 
       const booking = await createBooking(payload);
-      Alert.alert('Success', `Booking ${booking.id} confirmed!`, [
+      console.log(booking,'---------')
+
+      Alert.alert('Booking Confirmed!', `ID: ${booking.id}`, [
         { text: 'OK', onPress: () => navigation.replace('Home') },
       ]);
     } catch (err: any) {
-      Alert.alert('Failed', err.message || 'Try again');
+      Alert.alert('Booking Failed', err.message || 'Please try again');
     } finally {
       setLoading(false);
       setModalVisible(false);
@@ -90,40 +115,73 @@ export default function RoundTripBuyScreen() {
 
       <ImageBackground source={loginpage} style={styles.background} resizeMode="cover">
         <ThemedView style={styles.container}>
+          {/* Header */}
           <View style={styles.headerFixed}>
             <BuyHeaderSection
               screen="RoundTripBuyScreen"
-            
-              cars=  {`${option.modelExamples} or Similar`}
+              cars={`${option.modelExamples?.join(', ')} or Similar`}
               subtitle="Round Trip"
             />
           </View>
 
           <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
-          <View style={{ marginTop: 1 }}>
+            <View style={styles.content}>
+
+              {/* Price */}
               <TripPriceCard
                 oldPrice={`₹${fare.totalFare}`}
                 newPrice={`₹${fare.finalAmount}`}
               />
 
-              {/* Show night charges if applicable
-              {fare.isNightTime && (
+              {/* Night Charges */}
+              {/* {fare.isNightTime && (
                 <View style={styles.section}>
                   <Text style={styles.sectionTitle}>Night Charges Applied</Text>
-                  <Text>• ₹{fare.nightCharges} (included in total)</Text>
+                  <Text style={styles.listItem}>• ₹{fare.nightCharges} (included)</Text>
                 </View>
-              )}
+              )} */}
 
-              <View style={styles.section}>
+              {/* Fare Breakdown */}
+              {/* {breakdown && (
+                <View style={styles.section}>
+                  <Text style={styles.sectionTitle}>Fare Breakdown</Text>
+                  <Text style={styles.listItem}>• {breakdown.calculation}</Text>
+                  {fare.nightCharges > 0 && (
+                    <Text style={styles.listItem}>• {breakdown.nightCharges}</Text>
+                  )}
+                  <Text style={styles.listItem}>• {breakdown.gst}</Text>
+                  <Text style={styles.listItem}>• {breakdown.total}</Text>
+                </View>
+              )} */}
+
+              {/* Trip Details */}
+              {/* <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Trip Details</Text>
-                <Text>• Distance: {fare.distance} km</Text>
-                <Text>• Est. Time: {fare.estimatedTravelTime}</Text>
-                <Text>• Night Trip: {fare.isNightTime ? 'Yes' : 'No'}</Text>
+                <Text style={styles.listItem}>• Distance: {fare.distance} km</Text>
+                <Text style={styles.listItem}>• Est. Time: {fare.estimatedTravelTime}</Text>
+                <Text style={styles.listItem}>• Night Trip: {fare.isNightTime ? 'Yes' : 'No'}</Text>
               </View> */}
 
+              {/* Inclusions */}
+              {/* <View style={styles.section}>
+                <Text style={styles.sectionTitle}>Inclusions</Text>
+                {fare.inclusions.map((item, i) => (
+                  <Text key={i} style={styles.listItem}>• {item}</Text>
+                ))}
+              </View> */}
+
+              {/* Exclusions */}
+              {/* <View style={styles.section}>
+                <Text style={styles.sectionTitle}>Exclusions</Text>
+                {fare.exclusions.map((item, i) => (
+                  <Text key={i} style={styles.listItem}>• {item}</Text>
+                ))}
+              </View> */}
+
+              {/* Frequent Rider Plan */}
               <FrequentRiderPlanCard
-                includedKm={`${fare.distance}Km`}
-                extraFare={`₹${fare.perKmRate}/Km`}
+                includedKm={`${fare.distance} km`}
+                extraFare={`₹${fare.perKmRate}/km`}
                 onBuyNow={() => setModalVisible(true)}
               />
 
@@ -176,8 +234,10 @@ const styles = StyleSheet.create({
   headerFixed: {},
   scrollContainer: { flex: 1 },
   content: { padding: 16 },
+
   section: { marginVertical: 12 },
   sectionTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 6, color: '#333' },
+  listItem: { fontSize: 14, color: '#444', marginLeft: 8, marginBottom: 2 },
 
   modal: { justifyContent: 'center', margin: 0 },
   modalContent: { backgroundColor: '#fff', marginHorizontal: 30, borderRadius: 16, padding: 24, alignItems: 'center' },
