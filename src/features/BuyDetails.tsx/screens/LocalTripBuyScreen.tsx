@@ -23,6 +23,7 @@ import PaymentSummaryCard from '../component/PaymentSummaryCard';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { createBooking, CreateBookingPayload } from '@/services/booking/createBooking';
 import { CabOption } from '@/services/booking/searchCabs';
+import { scaleWidth } from '@/shared/theme/scaling.constant';
 
 export default function LocalTripBuyScreen() {
   const route = useRoute<any>();

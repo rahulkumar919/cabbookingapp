@@ -1,18 +1,92 @@
-import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
-import { cities } from '@/shared/utils/cities.utils';
-import { items2 } from '@/shared/utils/singleselectinline.utils';
+// src/screens/AirportTransferForm.tsx
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View, Alert } from 'react-native';
+import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import PickupDateTime from '../../utils/Pickupdatetime';
 import { InlineSingleSelect } from '../../utils/SingleSelect';
 import { SingleInputSelector } from '../../utils/SIngleInputSelector';
 import GetPrices from '../../utils/GetPrices';
-
+import { useNavigation } from '@react-navigation/native';
+import { searchCabs, SearchCabsPayload, SearchCabsResponse } from '@/services/booking/searchCabs';
+import { items2 } from '@/shared/utils/singleselectinline.utils';
 
 export default function AirportTransferForm() {
-  const [selected, setSelected] = useState('');
-  const [airport, setAirport] = useState('');
-  const [city, setCity] = useState('');
+  const navigation = useNavigation<any>();
+
+  const [pickupDateTime, setPickupDateTime] = useState<Date>(new Date());
+  const [direction, setDirection] = useState<string>('');
+  const [airport, setAirport] = useState<string>('');
+  const [city, setCity] = useState<string>('');
+  const [airportCoords, setAirportCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [cityCoords, setCityCoords] = useState<{ lat: number; lng: number } | null>(null);
+
+  const directionToType: Record<string, string> = {
+    'To Airport': 'AIRPORT_DROP',
+    'From Airport': 'AIRPORT_PICKUP',
+  };
+
+  const handleGetPrices = async () => {
+    if (!direction) {
+      Alert.alert('Missing', 'Please select To/From Airport');
+      return;
+    }
+    if (!airport) {
+      Alert.alert('Missing', 'Please select airport');
+      return;
+    }
+    if (!city) {
+      Alert.alert('Missing', 'Please select city');
+      return;
+    }
+
+    const type = directionToType[direction];
+    if (!type) {
+      Alert.alert('Error', 'Invalid direction selected');
+      return;
+    }
+
+    const isDrop = type === 'AIRPORT_DROP';
+    const from = isDrop ? city : airport;
+    const to = isDrop ? airport : city;
+    const fromCoords = isDrop ? cityCoords : airportCoords;
+    const toCoords = isDrop ? airportCoords : cityCoords;
+
+    console.log('Direction:', direction);
+    console.log('From:', from, '→ To:', to);
+    console.log('From Coords:', fromCoords);
+    console.log('To Coords:', toCoords);
+
+    const payload: SearchCabsPayload = {
+      from,
+      to,
+      type,
+      startDateTime: pickupDateTime.toISOString(),
+      ...(fromCoords && { fromCoordinates: fromCoords }),
+      ...(toCoords && { toCoordinates: toCoords }),
+    };
+
+    console.log('API Payload:', JSON.stringify(payload, null, 2));
+
+    try {
+      const result: SearchCabsResponse = await searchCabs(payload);
+      console.log('API Success! Search ID:', result.searchId);
+      console.log('Options Count:', result.options.length);
+
+      navigation.navigate('AirportTransferTrip', {
+        searchResult: result,
+        from,
+        to,
+        pickupDate: pickupDateTime.toISOString(),
+        direction,
+        type,
+        fromCoords,
+        toCoords,
+      });
+    } catch (e: any) {
+      console.error('API Error:', e.message);
+      Alert.alert('Error', e.message || 'Failed to fetch prices');
+    }
+  };
 
   return (
     <ScrollView
@@ -20,69 +94,66 @@ export default function AirportTransferForm() {
       contentContainerStyle={styles.scrollContent}
       showsVerticalScrollIndicator={false}
     >
-      {/* Pickup Date and Time */}
+      {/* Pickup Date & Time */}
       <View style={styles.section}>
-        <PickupDateTime />
+        <PickupDateTime date={pickupDateTime} onDateChange={setPickupDateTime} />
       </View>
 
-      {/* Select To/From Airport */}
+      {/* To/From Airport */}
       <View style={styles.section}>
         <InlineSingleSelect
           label="Select To/From:"
           items={items2}
-          selectedItem={selected}
-          onSelect={setSelected}
+          selectedItem={direction}
+          onSelect={(item) => {
+            const name = typeof item === 'string' ? item : item.name;
+            setDirection(name);
+            console.log('Direction Selected:', name);
+          }}
         />
       </View>
 
       {/* Airport Selector */}
       <View style={styles.section}>
         <SingleInputSelector
-          label="Select Airport"
-          cities={cities}
+          label={direction === 'To Airport' ? 'To Airport' : 'From Airport'}
           selectedCity={airport}
-          onSelect={setAirport}
+          onSelect={({ city, coordinates }) => {
+            setAirport(city);
+            setAirportCoords(coordinates ?? null);
+            console.log('Airport Selected:', city);
+            if (coordinates) console.log('Airport Coords:', coordinates);
+          }}
           dotColor="#000"
           placeholder="Select Airport"
         />
       </View>
 
-      {/* Conditionally show Select City once Airport is selected */}
-      {airport !== '' && (
+      {/* City Selector (only after airport) */}
+      {airport && (
         <View style={styles.section}>
           <SingleInputSelector
-            label="Select City"
-            cities={cities}
+            label={direction === 'To Airport' ? 'From City' : 'To City'}
             selectedCity={city}
-            onSelect={setCity}
+            onSelect={({ city, coordinates }) => {
+              setCity(city);
+              setCityCoords(coordinates ?? null);
+              console.log('City Selected:', city);
+              if (coordinates) console.log('City Coords:', coordinates);
+            }}
             dotColor="#000"
             placeholder="Select City"
           />
         </View>
       )}
 
-      <GetPrices navigateTo='AirportTransferTrip'/>
+      <GetPrices text="Get Prices" onPress={handleGetPrices} />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingHorizontal: scaleWidth(16),
-  },
-  scrollContent: {
-    paddingBottom: scaleHeight(60),
-  },
-  section: {
-    marginBottom: scaleHeight(22),
-  },
-  title: {
-    fontSize: scaleFont(20),
-    fontWeight: '700',
-    marginTop: scaleHeight(10),
-    marginBottom: scaleHeight(20),
-    color: '#111',
-    textAlign: 'center',
-  },
+  container: { flex: 1, paddingHorizontal: scaleWidth(16) },
+  scrollContent: { paddingBottom: scaleHeight(60) },
+  section: { marginBottom: scaleHeight(22) },
 });

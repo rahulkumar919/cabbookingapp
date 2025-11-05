@@ -1,16 +1,15 @@
-// src/features/Home/sidebar/screen/DrawerMenu.tsx
 import { useAuthStore } from "@/shared/store/useAuthStore";
 import { scaleFont, scaleHeight, scaleWidth } from "@/shared/theme/scaling.constant";
 import { useNavigation } from "@react-navigation/native";
-import React, { useEffect } from "react";
-import { FlatList, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import React, { useEffect, useState } from "react";
+import { FlatList, Linking, Modal, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import LogOutButton from "../../Maintab/utils/LogoutButton";
+import customColors from "@/shared/theme/style.constant";
 
 const menuItems = [
   { title: "Home", route: "Home" },
   { title: "Profile", route: "Profile" },
   { title: "Your Trips", route: "MyTrip" },
-  { title: "Trip Planner", route: "TripPlanner" },
   { title: "FAQ", route: "FAQ" },
   { title: "Refer and Earn", route: "ReferAndEarn" },
   { title: "Privacy Policy", route: "PrivacyPolicy" },
@@ -22,17 +21,29 @@ const menuItems = [
 export default function DrawerMenu({ onClose }: { onClose: () => void }) {
   const navigation = useNavigation<any>();
   const { user, refreshUser, isLoading } = useAuthStore();
+  const [showContactModal, setShowContactModal] = useState(false);
 
-  // Refresh user every time drawer opens
   useEffect(() => {
     refreshUser();
   }, [refreshUser]);
 
   const handleNavigate = (route: string) => {
+    if (route === "ContactUs") {
+      setShowContactModal(true);
+      return;
+    }
     onClose();
     setTimeout(() => {
       navigation.navigate(route);
     }, 200);
+  };
+
+  const handleCall = () => {
+    Linking.openURL("tel:+919354864420");
+  };
+
+  const handleMail = () => {
+    Linking.openURL("mailto:support@taxibazar.com");
   };
 
   return (
@@ -46,12 +57,8 @@ export default function DrawerMenu({ onClose }: { onClose: () => void }) {
           </>
         ) : (
           <>
-            <Text style={styles.userName}>
-              {user?.name || "Guest User"}
-            </Text>
-            <Text style={styles.userEmail}>
-              {user?.email || "No email provided"}
-            </Text>
+            <Text style={styles.userName}>{user?.name || "Guest User"}</Text>
+            <Text style={styles.userEmail}>{user?.email || "No email provided"}</Text>
           </>
         )}
       </View>
@@ -81,6 +88,33 @@ export default function DrawerMenu({ onClose }: { onClose: () => void }) {
         )}
         contentContainerStyle={{ paddingBottom: scaleHeight(20) }}
       />
+
+      {/* Contact Us Modal */}
+      <Modal
+        transparent
+        visible={showContactModal}
+        animationType="fade"
+        onRequestClose={() => setShowContactModal(false)}
+      >
+        <View style={styles.modalBackground}>
+          <View style={styles.modalContainer}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Contact Us</Text>
+              <TouchableOpacity onPress={() => setShowContactModal(false)}>
+                <Text style={styles.closeButton}>×</Text>
+              </TouchableOpacity>
+            </View>
+            <View style={styles.modalContent}>
+              <TouchableOpacity onPress={handleCall}>
+                <Text style={styles.contactText}>📞 +91-9354864420</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={handleMail}>
+                <Text style={styles.contactText}>✉️ support@taxibazar.com</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -118,5 +152,45 @@ const styles = StyleSheet.create({
   logoutWrapper: {
     marginTop: scaleHeight(10),
     paddingHorizontal: scaleWidth(20),
+  },
+  // Modal styles
+  modalBackground: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContainer: {
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    width: "80%",
+    paddingVertical: scaleHeight(20),
+    paddingHorizontal: scaleWidth(20),
+    elevation: 5,
+  },
+  modalHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    borderBottomWidth: 1,
+    borderBottomColor: "#ddd",
+    paddingBottom: scaleHeight(10),
+  },
+  modalTitle: {
+    fontSize: scaleFont(20),
+    fontWeight: "600",
+    color: "#000",
+  },
+  closeButton: {
+    fontSize: scaleFont(24),
+    color: "#000",
+  },
+  modalContent: {
+    marginTop: scaleHeight(15),
+  },
+  contactText: {
+    fontSize: scaleFont(18),
+    color: customColors.gray700,
+    marginVertical: scaleHeight(8),
   },
 });
