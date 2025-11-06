@@ -31,6 +31,7 @@ import AirportTransferBuyScreen from "@/features/BuyDetails.tsx/screens/AirportT
 import LocalTripBuyScreen from "@/features/BuyDetails.tsx/screens/LocalTripBuyScreen";
 import OneWayBuyTripScreen from "@/features/BuyDetails.tsx/screens/OneWayBuyTripScreen";
 import RoundTripBuyScreen from "@/features/BuyDetails.tsx/screens/RoundtripbuyScreen";
+import RazorpayWebViewScreen from "@/components/RazorPayWebViewScreen";
 
 const Stack = createStackNavigator();
 
@@ -89,6 +90,13 @@ useEffect(() => {
         <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Signup" component={SignupScreen} options={{ headerShown: false }} />
         <Stack.Screen name="Otp" component={OtpScreen} options={{ headerShown: false }} />
+
+
+<Stack.Screen
+  name="RazorpayWebViewScreen"
+  component={RazorpayWebViewScreen}
+  options={{ headerShown: true, title: 'Payment' }}
+/>
 
         {/* /////// Home /////// */}
         <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />

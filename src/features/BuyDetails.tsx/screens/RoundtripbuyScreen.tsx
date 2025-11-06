@@ -1,4 +1,3 @@
-// src/screens/RoundTripBuyScreen.tsx
 import React, { useState, useCallback } from 'react';
 import {
   ImageBackground,
@@ -29,17 +28,9 @@ export default function RoundTripBuyScreen() {
   const route = useRoute<any>();
   const navigation = useNavigation<any>();
 
-  const {
-    selectedOption,
-    pickupDate,
-    returnDate,
-    fromCity,
-    toCity,
-  } = route.params || {};
-
+  const { selectedOption, pickupDate, returnDate, fromCity, toCity } = route.params || {};
   const [option] = useState<CabOption | null>(selectedOption ?? null);
   const fare = option?.fareDetails;
-  const breakdown = fare?.breakdown;
 
   const [modalVisible, setModalVisible] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -56,11 +47,11 @@ export default function RoundTripBuyScreen() {
         bookingType: 'ROUND_TRIP',
         pickupLocation: {
           city: fromCity,
-          address: `${fromCity} City Center`,
+          address: `${fromCity}`,
         },
         dropLocation: {
           city: toCity,
-          address: `${toCity} City Center`,
+          address: `${toCity}`,
         },
         startDateTime: pickupDate,
         endDateTime: returnDate,
@@ -82,18 +73,37 @@ export default function RoundTripBuyScreen() {
           gstRate: fare.gstRate || '5%',
           totalFare: fare.totalFare || fare.finalAmount,
           finalAmount: fare.finalAmount,
-          
         },
         specialRequests: ['AC must be working'],
         notes: 'Booked via mobile app',
       };
 
       const booking = await createBooking(payload);
-      console.log(booking,'---------')
+      console.log('Booking response:', booking);
 
-      Alert.alert('Booking Confirmed!', `ID: ${booking.id}`, [
-        { text: 'OK', onPress: () => navigation.replace('Home') },
-      ]);
+      // Ensure amount and orderId are valid
+      // const amountPaise = Math.round(booking.fareDetails?.finalAmount * 100);
+      const amountPaise = Math.round(booking.fareDetails?.finalAmount * 100);
+      const razorpayKey = booking.razorpayKey || 'rzp_test_T6t4cN2O1DkEbh'; // ✅ test key
+      const orderId = booking.orderId || 'order_test123';
+
+      if (!amountPaise || amountPaise <= 0) {
+        Alert.alert('Payment Error', 'Invalid booking amount.');
+        return;
+      }
+
+      navigation.navigate('RazorpayWebViewScreen', {
+        orderId,
+        bookingId: booking.bookingId,
+        amount: amountPaise,
+        currency: booking.currency || 'INR',
+        prefill: booking.prefill || {
+          name: 'Guest User',
+          email: 'guest@example.com',
+          contact: '9999999999',
+        },
+        razorpayKey,
+      });
     } catch (err: any) {
       Alert.alert('Booking Failed', err.message || 'Please try again');
     } finally {
@@ -113,10 +123,8 @@ export default function RoundTripBuyScreen() {
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>
       <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
-
       <ImageBackground source={loginpage} style={styles.background} resizeMode="cover">
         <ThemedView style={styles.container}>
-          {/* Header */}
           <View style={styles.headerFixed}>
             <BuyHeaderSection
               screen="RoundTripBuyScreen"
@@ -126,84 +134,30 @@ export default function RoundTripBuyScreen() {
           </View>
 
           <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
-            <View style={{marginTop:scaleWidth(1)}}>
-
-              {/* Price */}
-              <TripPriceCard
-                oldPrice={`₹${fare.totalFare}`}
-                newPrice={`₹${fare.finalAmount}`}
-              />
-
-              {/* Night Charges */}
-              {/* {fare.isNightTime && (
-                <View style={styles.section}>
-                  <Text style={styles.sectionTitle}>Night Charges Applied</Text>
-                  <Text style={styles.listItem}>• ₹{fare.nightCharges} (included)</Text>
-                </View>
-              )} */}
-
-              {/* Fare Breakdown */}
-              {/* {breakdown && (
-                <View style={styles.section}>
-                  <Text style={styles.sectionTitle}>Fare Breakdown</Text>
-                  <Text style={styles.listItem}>• {breakdown.calculation}</Text>
-                  {fare.nightCharges > 0 && (
-                    <Text style={styles.listItem}>• {breakdown.nightCharges}</Text>
-                  )}
-                  <Text style={styles.listItem}>• {breakdown.gst}</Text>
-                  <Text style={styles.listItem}>• {breakdown.total}</Text>
-                </View>
-              )} */}
-
-              {/* Trip Details */}
-              {/* <View style={styles.section}>
-                <Text style={styles.sectionTitle}>Trip Details</Text>
-                <Text style={styles.listItem}>• Distance: {fare.distance} km</Text>
-                <Text style={styles.listItem}>• Est. Time: {fare.estimatedTravelTime}</Text>
-                <Text style={styles.listItem}>• Night Trip: {fare.isNightTime ? 'Yes' : 'No'}</Text>
-              </View> */}
-
-              {/* Inclusions */}
-              {/* <View style={styles.section}>
-                <Text style={styles.sectionTitle}>Inclusions</Text>
-                {fare.inclusions.map((item, i) => (
-                  <Text key={i} style={styles.listItem}>• {item}</Text>
-                ))}
-              </View> */}
-
-              {/* Exclusions */}
-              {/* <View style={styles.section}>
-                <Text style={styles.sectionTitle}>Exclusions</Text>
-                {fare.exclusions.map((item, i) => (
-                  <Text key={i} style={styles.listItem}>• {item}</Text>
-                ))}
-              </View> */}
-
-              {/* Frequent Rider Plan */}
+            <View style={{ marginTop: scaleWidth(1) }}>
+              <TripPriceCard oldPrice={`₹${fare.totalFare}`} newPrice={`₹${fare.finalAmount}`} />
               <FrequentRiderPlanCard
                 includedKm={`${fare.distance} km`}
                 extraFare={`₹${fare.perKmRate}/km`}
                 onBuyNow={() => setModalVisible(true)}
               />
-
               <TermsAndDiscountSection onApplyCoupon={(c) => Alert.alert('Coupon', c)} />
-
-              <PaymentSummaryCard
-                amount={fare.finalAmount}
-                onAddressChange={console.log}
-              />
+              <PaymentSummaryCard amount={fare.finalAmount} onAddressChange={console.log} />
             </View>
           </ScrollView>
         </ThemedView>
       </ImageBackground>
 
-      {/* Confirm Modal */}
-      <Modal isVisible={modalVisible} onBackdropPress={() => setModalVisible(false)} style={styles.modal}>
+      <Modal
+        isVisible={modalVisible}
+        onBackdropPress={() => setModalVisible(false)}
+        style={styles.modal}
+      >
         <View style={styles.modalContent}>
           <Text style={styles.modalTitle}>Confirm Booking</Text>
           <Text style={styles.modalText}>
-            {option.displayName}{'\n'}
-            Total: ₹{fare.finalAmount}
+            {option.displayName}
+            {'\n'}Total: ₹{fare.finalAmount}
           </Text>
 
           <View style={styles.modalButtons}>
@@ -212,7 +166,7 @@ export default function RoundTripBuyScreen() {
               onPress={() => setModalVisible(false)}
               disabled={loading}
             >
-              <Text style={styles.btnText}>Cancel</Text>
+              <Text style={{ color: '#000', fontWeight: '600' }}>Cancel</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -220,7 +174,11 @@ export default function RoundTripBuyScreen() {
               onPress={handleConfirm}
               disabled={loading}
             >
-              {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Confirm & Pay</Text>}
+              {loading ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.btnText}>Confirm & Pay</Text>
+              )}
             </TouchableOpacity>
           </View>
         </View>
@@ -234,14 +192,14 @@ const styles = StyleSheet.create({
   background: { flex: 1, width: '100%', height: '100%' },
   headerFixed: {},
   scrollContainer: { flex: 1 },
-  content: { padding: 16 },
-
-  section: { marginVertical: 12 },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 6, color: '#333' },
-  listItem: { fontSize: 14, color: '#444', marginLeft: 8, marginBottom: 2 },
-
   modal: { justifyContent: 'center', margin: 0 },
-  modalContent: { backgroundColor: '#fff', marginHorizontal: 30, borderRadius: 16, padding: 24, alignItems: 'center' },
+  modalContent: {
+    backgroundColor: '#fff',
+    marginHorizontal: 30,
+    borderRadius: 16,
+    padding: 24,
+    alignItems: 'center',
+  },
   modalTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 12 },
   modalText: { fontSize: 15, textAlign: 'center', marginBottom: 20, color: '#444' },
   modalButtons: { flexDirection: 'row', gap: 12, width: '100%' },

@@ -41,17 +41,59 @@ export interface BookingResponse {
 
 export const createBooking = async (
   payload: CreateBookingPayload
-): Promise<BookingResponse> => {
+): Promise<any> => {
   try {
     const { data } = await axiosInstance.post('/bookings/createBooking', payload);
     console.log('createBooking raw →', data);
 
-const booking = data?.data?.booking;
+    // 1️⃣ If backend returned 'booking' object
+    if (data?.data?.booking) {
+      const booking = data.data.booking;
+      return {
+        id: booking._id || booking.id,
+        bookingId: booking.bookingId,
+        bookingType: booking.bookingType,
+        status: booking.status,
+        vehicleType: booking.vehicleType,
+        startDateTime: booking.startDateTime,
+        createdAt: booking.createdAt,
+        fareDetails: booking.fareDetails,
+        orderId: null,
+        amount: booking.fareDetails?.finalAmount || null,
+        currency: 'INR',
+        razorpayKey: null,
+        prefill: booking.passengerDetails
+          ? {
+              name: booking.passengerDetails.name,
+              email: booking.passengerDetails.email,
+              contact: booking.passengerDetails.phone,
+            }
+          : null,
+      };
+    }
 
-if (!booking?._id && !booking?.id) throw new Error('Invalid booking response');
+    // 2️⃣ If backend returned Razorpay payment info
+    if (data?.data?.orderId) {
+      return {
+        id: data.data.bookingDbId,
+        bookingId: data.data.bookingId,
+        bookingType: data.data.fareDetails?.bookingType,
+        status: 'PENDING_PAYMENT',
+        vehicleType: data.data.fareDetails?.vehicleType,
+        startDateTime: '', // optional
+        createdAt: '',     // optional
+        fareDetails: data.data.fareDetails,
+        orderId: data.data.orderId,
+        amount: data.data.amount,
+        currency: data.data.currency,
+        razorpayKey: data.data.razorpayKey,
+        prefill: data.data.prefill,
+      };
+    }
 
-    return booking;
+    throw new Error('Invalid booking response from server');
   } catch (error: any) {
     throw handleApiError(error);
   }
 };
+
