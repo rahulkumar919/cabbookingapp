@@ -26,6 +26,7 @@ export default function AirportTransferForm() {
   };
 
   const handleGetPrices = async () => {
+    // --- Required Field Checks ---
     if (!direction) {
       Alert.alert('Missing', 'Please select To/From Airport');
       return;
@@ -45,6 +46,7 @@ export default function AirportTransferForm() {
       return;
     }
 
+    // --- Determine "from" & "to" based on direction ---
     const isDrop = type === 'AIRPORT_DROP';
     const from = isDrop ? city : airport;
     const to = isDrop ? airport : city;
@@ -56,20 +58,35 @@ export default function AirportTransferForm() {
     console.log('From Coords:', fromCoords);
     console.log('To Coords:', toCoords);
 
+    // --- Coordinate Validation ---
+    if (
+      !fromCoords ||
+      !toCoords ||
+      isNaN(fromCoords.lat) ||
+      isNaN(fromCoords.lng) ||
+      isNaN(toCoords.lat) ||
+      isNaN(toCoords.lng)
+    ) {
+      Alert.alert('Invalid Coordinates', 'Please select valid locations with coordinates.');
+      console.warn('Invalid coordinates detected:', { fromCoords, toCoords });
+      return;
+    }
+
+    // --- Build Payload ---
     const payload: SearchCabsPayload = {
       from,
       to,
       type,
       startDateTime: pickupDateTime.toISOString(),
-      ...(fromCoords && { fromCoordinates: fromCoords }),
-      ...(toCoords && { toCoordinates: toCoords }),
+      fromCoordinates: fromCoords,
+      toCoordinates: toCoords,
     };
 
-    console.log('API Payload:', JSON.stringify(payload, null, 2));
+    console.log('API Request Payload:', JSON.stringify(payload, null, 2));
 
     try {
       const result: SearchCabsResponse = await searchCabs(payload);
-      console.log('API Success! Search ID:', result.searchId);
+      console.log('✅ API Success! Search ID:', result.searchId);
       console.log('Options Count:', result.options.length);
 
       navigation.navigate('AirportTransferTrip', {
@@ -83,7 +100,8 @@ export default function AirportTransferForm() {
         toCoords,
       });
     } catch (e: any) {
-      console.error('API Error:', e.message);
+      console.error('❌ API Error:', e.message || 'Unknown error');
+      console.error('Full Error:', e);
       Alert.alert('Error', e.message || 'Failed to fetch prices');
     }
   };
@@ -100,6 +118,8 @@ export default function AirportTransferForm() {
       </View>
 
       {/* To/From Airport */}
+      {/* for dot selector */}
+      
       <View style={styles.section}>
         <InlineSingleSelect
           label="Select To/From:"
@@ -114,6 +134,7 @@ export default function AirportTransferForm() {
       </View>
 
       {/* Airport Selector */}
+      
       <View style={styles.section}>
         <SingleInputSelector
           label={direction === 'To Airport' ? 'To Airport' : 'From Airport'}
@@ -121,8 +142,11 @@ export default function AirportTransferForm() {
           onSelect={({ city, coordinates }) => {
             setAirport(city);
             setAirportCoords(coordinates ?? null);
+
             console.log('Airport Selected:', city);
-            if (coordinates) console.log('Airport Coords:', coordinates);
+            if (coordinates) {
+              console.log('Airport Coords:', `${coordinates.lat}, ${coordinates.lng}`);
+            }
           }}
           dotColor="#000"
           placeholder="Select Airport"
@@ -138,8 +162,11 @@ export default function AirportTransferForm() {
             onSelect={({ city, coordinates }) => {
               setCity(city);
               setCityCoords(coordinates ?? null);
+
               console.log('City Selected:', city);
-              if (coordinates) console.log('City Coords:', coordinates);
+              if (coordinates) {
+                console.log('City Coords:', `${coordinates.lat}, ${coordinates.lng}`);
+              }
             }}
             dotColor="#000"
             placeholder="Select City"

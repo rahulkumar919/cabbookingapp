@@ -52,7 +52,7 @@ export const SingleInputSelector: React.FC<CitySelectorProps> = ({
     const cityName = place.display_name.split(',')[0].trim();
     const coordinates = {
       lat: parseFloat(place.lat),
-      lng: parseFloat(place.lon),
+      lng: parseFloat(place.lng),
     };
 
     onSelect({ city: cityName, coordinates });

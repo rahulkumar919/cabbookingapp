@@ -65,7 +65,7 @@ export default function LocalRentalMain({ searchResult }: Props) {
                     type: opt.displayName,
                     model: opt.modelExamples?.join(', ') ?? '',
                     priceCurrent: `₹${fare.baseFare}`,
-                    priceOld: fare.baseFare > 0 ? `₹${fare.baseFare * 1.5}` : undefined,
+                    priceOld: fare.baseFare > 0 ? `₹${fare.baseFare * 2}` : undefined,
                   }}
                   pickupTime={pickupFormatted}
                   fromCity={pickupCity}
