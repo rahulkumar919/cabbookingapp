@@ -72,7 +72,7 @@ export default function LocalRentalMain({ searchResult }: Props) {
                   toCity={pickupCity}
                   extraInfo={`${pkg?.hours} hrs / ${pkg?.km} km`}
                   navigationTargetConfirm="LocalTripBuyScreen"
-                  navigationTargetModify="LocalRentalForm"
+                  navigationTargetModify="Home"
                   onConfirm={() => {
                     navigation.navigate('LocalTripBuyScreen', {
                       selectedOption: opt,

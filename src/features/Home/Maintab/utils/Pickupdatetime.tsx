@@ -1,18 +1,24 @@
-// src/components/PickupDateTime.tsx
 import { ThemedText, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 
 type Props = {
-  date: Date;                     // <-- controlled by parent
-  onDateChange: (d: Date) => void; // <-- notify parent
+  date: Date;                     // controlled by parent
+  onDateChange: (d: Date) => void; // notify parent
 };
 
 export default function PickupDateTime({ date, onDateChange }: Props) {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [showTimePicker, setShowTimePicker] = useState(false);
+
+  // ensure +1 day is set on initial render or whenever `date` changes
+  useEffect(() => {
+    const nextDay = new Date(date);
+    nextDay.setDate(nextDay.getDate() + 1);
+    onDateChange(nextDay);
+  }, []);
 
   const handleDateChange = (_: any, selected?: Date) => {
     setShowDatePicker(Platform.OS === 'ios');

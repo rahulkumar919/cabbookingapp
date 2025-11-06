@@ -82,7 +82,7 @@ export default function RoundTripBuyScreen() {
           gstRate: fare.gstRate || '5%',
           totalFare: fare.totalFare || fare.finalAmount,
           finalAmount: fare.finalAmount,
-          driverAllowance: 300,
+          
         },
         specialRequests: ['AC must be working'],
         notes: 'Booked via mobile app',

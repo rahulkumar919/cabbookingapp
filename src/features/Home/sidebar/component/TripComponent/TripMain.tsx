@@ -43,7 +43,7 @@ export default function TripMain({ bookings, loading }: Props) {
                     ? 'Round Trip'
                     : 'Hourly Rental',
                 carType: `${booking.vehicleType} (AC) (4+1 seater)`, // adjust if you have real seats info
-                address: `${booking.pickupLocation.city}, ${booking.pickupLocation.address}`,
+                address: `${booking.pickupLocation.address} to ${booking.dropLocation?.address}`,
                 dateTime: new Date(booking.startDateTime).toLocaleString('en-GB', {
                   day: 'numeric',
                   month: 'short',

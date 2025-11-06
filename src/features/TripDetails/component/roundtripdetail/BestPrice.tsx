@@ -72,7 +72,7 @@ export default function BestPrice({ options }: Props) {
       fromCity={fromCity}
       toCity={toCity}
       navigationTargetConfirm="RoundTripBuyScreen"
-      navigationTargetModify="RoundTripForm"
+      navigationTargetModify="Home"
       // NEW: Pass full cab data on confirm
       onConfirm={() => {
         navigation.navigate('RoundTripBuyScreen', {

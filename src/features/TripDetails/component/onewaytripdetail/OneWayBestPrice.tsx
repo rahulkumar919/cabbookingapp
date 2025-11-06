@@ -61,7 +61,7 @@ export default function OneWayBestPrice({ options }: Props) {
             fromCity={fromCity}
             toCity={toCity}
             navigationTargetConfirm="OneWayBuyTripScreen"
-            navigationTargetModify="OneWayForm"
+            navigationTargetModify="Home"
             onConfirm={() => {
               navigation.navigate('OneWayBuyTripScreen', {
                 selectedOption: opt,

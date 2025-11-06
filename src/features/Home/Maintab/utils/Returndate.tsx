@@ -1,8 +1,7 @@
-// src/components/ReturnDate.tsx
 import { ThemedText, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 
 type Props = {
@@ -12,6 +11,13 @@ type Props = {
 
 export default function ReturnDate({ date, onDateChange }: Props) {
   const [showDatePicker, setShowDatePicker] = useState(false);
+
+  // ⬇️ Automatically set +1 day when the component mounts
+  useEffect(() => {
+    const nextDay = new Date(date);
+    nextDay.setDate(nextDay.getDate() + 1);
+    onDateChange(nextDay);
+  }, []);
 
   const handleDateChange = (_: any, selected?: Date) => {
     setShowDatePicker(Platform.OS === 'ios');

@@ -81,29 +81,32 @@ const { suggestions, fetchCities } = useCitySearch(); // ✅ Use the hook
     setSearch('');
   };
 
-  const handleClearCity = (field: string, index?: number) => {
-    if (field === 'from') {
-      setFromCity('');
-      setSelectedCoords((prev: any) => ({ ...prev, from: null }));
-    } else if (field === 'to') {
-      setToCity('');
-      setSelectedCoords((prev: any) => ({ ...prev, to: null }));
-    } else if (field === 'via' && index !== undefined) {
-      const newVia = [...viaCities];
-      const newViaCoords = [...(selectedCoords.via || [])];
-      newVia.splice(index, 1);
-      newViaCoords.splice(index, 1);
-      setViaCities(newVia);
-      setSelectedCoords((prev: any) => ({ ...prev, via: newViaCoords }));
-    }
-  };
+const handleClearCity = (field: string, index?: number) => {
+  if (field === 'from') {
+    setFromCity('');
+    setSelectedCoords((prev: any) => ({ ...prev, from: null }));
+  } else if (field === 'to') {
+    setToCity('');
+    setSelectedCoords((prev: any) => ({ ...prev, to: null }));
+  } 
+  // ✅ Updated for VIA:
+  else if (field === 'via' && index !== undefined) {
+    setViaCities((prev) => prev.filter((_, i) => i !== index)); // removes the entire input
+    setSelectedCoords((prev: any) => ({
+      ...prev,
+      via: (prev.via || []).filter((_: any, i: number) => i !== index),
+    }));
+  }
+};
 
-  const handleAddMoreCity = () => {
-    const newIndex = viaCities.length;
-    setViaCities((prev) => [...prev, '']);
-    setActiveField(`via-${newIndex}`);
-    setShowModal(true);
-  };
+
+const handleAddMoreCity = () => {
+  const newIndex = viaCities.length;
+  setViaCities((prev) => [...prev, '']); // adds one empty slot → new input becomes visible
+  setActiveField(`via-${newIndex}`);
+  setShowModal(true);
+};
+
 
   
 const renderCityInput = (

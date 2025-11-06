@@ -46,8 +46,10 @@ export const createBooking = async (
     const { data } = await axiosInstance.post('/bookings/createBooking', payload);
     console.log('createBooking raw →', data);
 
-    const booking = data?.data;
-    if (!booking?.id) throw new Error('Invalid booking response');
+const booking = data?.data?.booking;
+
+if (!booking?._id && !booking?.id) throw new Error('Invalid booking response');
+
     return booking;
   } catch (error: any) {
     throw handleApiError(error);
