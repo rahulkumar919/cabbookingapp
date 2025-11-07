@@ -40,9 +40,5 @@ yarn-error.*
 /ios
 /android
 
-# Android build outputs
-*.apk
-*.aab
 
-# Firebase config
-google-services.json
+
