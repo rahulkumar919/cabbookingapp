@@ -95,6 +95,7 @@ export default function RoundTripBuyScreen() {
       navigation.navigate('RazorpayWebViewScreen', {
         orderId,
         bookingId: booking.bookingId,
+          bookingDbId: booking.id, 
         amount: amountPaise,
         currency: booking.currency || 'INR',
         prefill: booking.prefill || {

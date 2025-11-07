@@ -25,7 +25,7 @@ export const verifyBookingPayment = async (
 ): Promise<VerifyPaymentResponse> => {
   try {
     const { data } = await axiosInstance.post(
-      '/bookings/verify-payment',
+      '/bookings/verifyBookingPayment',
       payload
     );
     console.log('verifyBookingPayment raw response →', data);
