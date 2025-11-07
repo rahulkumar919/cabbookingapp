@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import { ThemedTouchable, ThemedText } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import { EvilIcons } from '@expo/vector-icons';
+import customColors from '@/shared/theme/style.constant';
 
 interface GetPricesProps {
   text?: string;
@@ -23,7 +24,7 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fdb813',
+    backgroundColor: customColors.main,
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(8),
     paddingHorizontal: scaleWidth(20),

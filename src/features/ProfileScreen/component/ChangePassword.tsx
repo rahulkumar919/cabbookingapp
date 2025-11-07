@@ -1,5 +1,6 @@
 import { ThemedText, ThemedTouchable } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 
 import { useNavigation } from '@react-navigation/native';
 import React from 'react';
@@ -44,7 +45,7 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fdb813',
+    backgroundColor: customColors.main,
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(20),

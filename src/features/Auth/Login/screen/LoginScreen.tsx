@@ -21,7 +21,7 @@ import { useNavigation } from '@react-navigation/native';
 import MobileNumberInput from '../component/MobileNumberInput';
 import CaptchaInput from '../component/CaptchaInput';
 import StartButton from '../component/StartButton';
-import loginpage from '@/assets/images/Loginperfect.png';
+import loginpage from '@/assets/images/joincablogin.jpeg';
 import { sendOtp } from '@/services/auth/login';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 

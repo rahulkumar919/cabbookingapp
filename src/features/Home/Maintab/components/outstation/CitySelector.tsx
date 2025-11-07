@@ -14,6 +14,7 @@ import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import { ThemedText, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import { useCitySearch } from '@/services/fetchcities';
+import customColors from '@/shared/theme/style.constant';
 type CitySelectorProps = {
   onCityDataChange: (data: {
     fromCity: string;
@@ -267,7 +268,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginTop: scaleHeight(14),
     borderWidth: 2,
-    borderColor: '#fdb813',
+    borderColor: customColors.main,
     backgroundColor: '#000',
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(12),
@@ -277,7 +278,7 @@ const styles = StyleSheet.create({
     marginLeft: scaleWidth(6),
     fontSize: scaleFont(15),
     fontWeight: '500',
-    color: '#fdb813',
+    color: customColors.main,
   },
   modalOverlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.3)' },
   modalContainer: {

@@ -5,6 +5,7 @@ import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
 
 import AirportTransferMain from '../component/airporttransportdetails/AirportTransferMain';
+import customColors from '@/shared/theme/style.constant';
 
 export default function AirportTransferTripScreen() {
   return (
@@ -35,7 +36,7 @@ export default function AirportTransferTripScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fdb813', // yellowish background
+    backgroundColor:customColors.main, // yellowish background
   },
   listWrapper: {
     flex: 1,

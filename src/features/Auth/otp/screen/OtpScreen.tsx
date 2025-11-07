@@ -11,13 +11,14 @@ import {
   Alert,
   ActivityIndicator,
 } from "react-native";
-import otppage from "@/assets/images/Loginperfect.png";
+import otppage from "@/assets/images/joincablogin.jpeg";
 import { ThemedText, ThemedView } from "@/components/themed";
 import { scaleFont, scaleHeight, scaleWidth } from "@/shared/theme/scaling.constant";
 import SafeAreaWrapper from "@/components/SafeAreaWrapper";
 import { useNavigation, useRoute, RouteProp, NavigationProp } from "@react-navigation/native";
 import { verifyOtp } from "@/services/auth/otpverify";
 import { useAuthStore } from "@/shared/store/useAuthStore";
+import customColors from "@/shared/theme/style.constant";
 
 export default function OtpScreen() {
   const navigation = useNavigation<NavigationProp<any>>();
@@ -188,7 +189,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#fdb813",
+    backgroundColor: customColors.main,
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(12),
     alignSelf: "center",

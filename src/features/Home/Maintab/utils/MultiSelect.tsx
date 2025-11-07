@@ -1,5 +1,6 @@
 import { ThemedText, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 import React, { JSX, useState } from 'react';
 import {
   FlatList,
@@ -87,7 +88,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                         styles.dot,
                         {
                           backgroundColor: selectedItems.includes(item.name)
-                            ? '#fdb813'
+                            ? customColors.main
                             : '#ccc',
                         },
                       ]}

@@ -6,6 +6,7 @@ import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
 import OneWayTripMain from '../component/onewaytripdetail/OneWayTripMain';
 import { SearchCabsResponse } from '@/services/booking/searchCabs';
+import customColors from '@/shared/theme/style.constant';
 
 type Props = {
   route: {
@@ -59,5 +60,5 @@ export default function OneWayTripScreen({ route }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fdb813' },
+  container: { flex: 1, backgroundColor: customColors.main, },
 });

@@ -4,6 +4,7 @@ import {
   scaleHeight,
   scaleWidth,
 } from '@/shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import React from 'react';
@@ -39,7 +40,7 @@ const styles = StyleSheet.create({
     paddingTop: scaleHeight(30), // reduced top space
     paddingBottom: scaleHeight(80), // increased bottom space
     paddingHorizontal: scaleWidth(20),
-    backgroundColor: '#fdb813',
+    backgroundColor: customColors.main,
 
     justifyContent: 'center',
   },

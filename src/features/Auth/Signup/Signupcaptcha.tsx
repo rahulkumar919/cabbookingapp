@@ -1,5 +1,6 @@
 import { ThemedView, ThemedText, ThemedInput, ThemedTouchable } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 import React, { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
     gap: scaleWidth(12),
   },
   captchaBox: {
-    backgroundColor: '#fdb813',
+    backgroundColor: customColors.main,
     paddingHorizontal: scaleWidth(30),
     paddingVertical: scaleHeight(2),
     justifyContent: 'center',

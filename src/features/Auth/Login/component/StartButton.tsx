@@ -10,6 +10,7 @@ import {
   scaleHeight,
   scaleWidth,
 } from '../../../../shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 
 interface StartButtonProps {
   text?: string;
@@ -50,7 +51,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fdb813',
+    backgroundColor: customColors.main,
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(10),
     paddingHorizontal: scaleWidth(15),

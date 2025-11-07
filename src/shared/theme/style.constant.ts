@@ -1,5 +1,6 @@
 const customColors = {
-  main:'#ffb300',
+main: '#4DA2B7', // soft light blue
+
   // Primary Colors
   primary: '#007BFF', // Main action buttons, primary highlights
   secondary: '#8000FF', // Secondary buttons, less prominent highlights

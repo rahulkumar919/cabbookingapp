@@ -10,7 +10,7 @@ import {
   View,
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
-import loginpage from "@/assets/images/Loginperfect.png";
+import loginpage from "@/assets/images/joincablogin.jpeg";
 import SafeAreaWrapper from "@/components/SafeAreaWrapper";
 import { scaleWidth } from "@/shared/theme/scaling.constant";
 import DrawerMenu from "../../sidebar/screen/Sidebar";

@@ -11,6 +11,7 @@ import {
   scaleHeight,
   scaleWidth,
 } from '../../../../shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 
 export default function SignupCaptchaInput() {
   const [numberInput, setNumberInput] = useState('');
@@ -81,7 +82,7 @@ const styles = StyleSheet.create({
     gap: scaleWidth(12),
   },
   captchaBox: {
-    backgroundColor: '#fdb813',
+    backgroundColor: customColors.main,
     paddingHorizontal: scaleWidth(30),
     paddingVertical: scaleHeight(2),
     justifyContent: 'center',

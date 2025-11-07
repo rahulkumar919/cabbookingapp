@@ -1,4 +1,5 @@
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -65,7 +66,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   activeTab: {
-    backgroundColor: '#fdb813',
+    backgroundColor: customColors.main,
   },
   inactiveTab: {
     backgroundColor: '#fff',

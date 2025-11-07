@@ -5,6 +5,7 @@ import { Image, Modal, StyleSheet, TouchableOpacity, View, TouchableWithoutFeedb
 import * as ImagePicker from 'expo-image-picker';
 import profileimage from "@/assets/images/profileimageupload.png";
 import { AntDesign, MaterialCommunityIcons } from '@expo/vector-icons';
+import customColors from '@/shared/theme/style.constant';
 
 export default function ProfileImageSection() {
   const [modalVisible, setModalVisible] = useState(false);
@@ -115,7 +116,7 @@ const styles = StyleSheet.create({
     width: scaleWidth(100),
     height: scaleWidth(100),
     borderRadius: scaleWidth(60),
-    backgroundColor: '#ffb300',
+    backgroundColor: customColors.main,
     justifyContent: 'center',
     alignItems: 'center',
   },

@@ -4,6 +4,7 @@ import {
   scaleHeight,
   scaleWidth,
 } from '@/shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 import { EvilIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import React from 'react';
@@ -42,7 +43,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fdb813',
+    backgroundColor: customColors.main,
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(10),
     paddingHorizontal: scaleWidth(15),

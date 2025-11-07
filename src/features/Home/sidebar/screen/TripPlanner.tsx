@@ -4,6 +4,7 @@ import { ThemedView } from '@/components/themed';
 
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
+import customColors from '@/shared/theme/style.constant';
 
 
 
@@ -34,6 +35,6 @@ export default function TripPlannerScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffb300',
+    backgroundColor: customColors.main,
   },
 });

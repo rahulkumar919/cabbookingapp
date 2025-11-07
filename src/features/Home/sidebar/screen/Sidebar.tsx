@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
   },
   header: {
-    backgroundColor: "#fdb813",
+    backgroundColor: customColors.main,
     paddingVertical: scaleHeight(30),
     paddingHorizontal: scaleWidth(20),
     justifyContent: "center",

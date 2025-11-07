@@ -1,4 +1,3 @@
-// src/screens/LocalTripBuyScreen.tsx
 import React, { useState, useCallback } from 'react';
 import {
   ImageBackground,
@@ -7,11 +6,9 @@ import {
   ScrollView,
   View,
   Text,
-  TouchableOpacity,
-  ActivityIndicator,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
-import Modal from 'react-native-modal';
 import { ThemedView } from '@/components/themed';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import loginpage from '@/assets/images/confirmationpage.png';
@@ -24,6 +21,7 @@ import { useRoute, useNavigation } from '@react-navigation/native';
 import { createBooking, CreateBookingPayload } from '@/services/booking/createBooking';
 import { CabOption } from '@/services/booking/searchCabs';
 import { scaleWidth } from '@/shared/theme/scaling.constant';
+import PaymentMethodModal from '@/components/PaymentMethodModal'; // 🟢 Reusable Payment Modal
 
 export default function LocalTripBuyScreen() {
   const route = useRoute<any>();
@@ -42,52 +40,91 @@ export default function LocalTripBuyScreen() {
 
   const [modalVisible, setModalVisible] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [loadingMethod, setLoadingMethod] = useState<'CASH' | 'RAZORPAY' | null>(null);
 
-  const handleConfirm = useCallback(async () => {
-    if (!option || !fare) return Alert.alert('Error', 'No cab selected');
+  // 🟢 Create booking with selected payment method
+  const createBookingWithMethod = useCallback(
+    async (paymentMethod: 'CASH' | 'RAZORPAY') => {
+      if (!option || !fare)
+        return Alert.alert('Error', 'No cab selected');
 
-    setLoading(true);
-    try {
-      const payload: CreateBookingPayload = {
-        bookingType: packageType,
-        pickupLocation: { city: pickupCity, address: `${pickupCity} City Center` },
-        dropLocation: { city: pickupCity, address: `${pickupCity} City Center` },
-        startDateTime: pickupDate,
-        vehicleType: option.vehicleType,
-        passengerDetails: {
-          name: 'Guest User',
-          phone: '9999999999',
-          email: 'guest@example.com',
-        },
-        fareDetails: {
-          vehicleType: option.vehicleType,
+      setLoading(true);
+      setLoadingMethod(paymentMethod);
+
+      try {
+        const payload: CreateBookingPayload = {
           bookingType: packageType,
-          baseFare: fare.baseFare,
-          packageDetails: pkg,
-          extraKmRate: fare.extraKmRate,
-          extraHourRate: fare.extraHourRate,
-          subtotal: fare.subtotal,
-          gst: fare.gst,
-          gstRate: fare.gstRate,
-          totalFare: fare.totalFare,
-          finalAmount: fare.finalAmount,
-          driverAllowance: 300,
-        },
-        specialRequests: ['AC must be working'],
-        notes: 'Local package booking',
-      };
+          pickupLocation: {
+            city: pickupCity,
+            address: `${pickupCity} City Center`,
+          },
+          dropLocation: {
+            city: pickupCity,
+            address: `${pickupCity} City Center`,
+          },
+          startDateTime: pickupDate,
+          vehicleType: option.vehicleType,
+          passengerDetails: {
+            name: 'Guest User',
+            phone: '9999999999',
+            email: 'guest@example.com',
+          },
+          fareDetails: {
+            vehicleType: option.vehicleType,
+            bookingType: packageType,
+            baseFare: fare.baseFare,
+            packageDetails: pkg,
+            extraKmRate: fare.extraKmRate,
+            extraHourRate: fare.extraHourRate,
+            subtotal: fare.subtotal,
+            gst: fare.gst,
+            gstRate: fare.gstRate,
+            totalFare: fare.totalFare,
+            finalAmount: fare.finalAmount,
+            driverAllowance: 300,
+          },
+          paymentMethod,
+          specialRequests: ['AC must be working'],
+          notes: 'Local package booking',
+        };
 
-      const booking = await createBooking(payload);
-      Alert.alert('Booking Confirmed!', `ID: ${booking.id}`, [
-        { text: 'OK', onPress: () => navigation.replace('Home') },
-      ]);
-    } catch (err: any) {
-      Alert.alert('Booking Failed', err.message || 'Please try again');
-    } finally {
-      setLoading(false);
-      setModalVisible(false);
-    }
-  }, [option, fare, pkg, pickupCity, pickupDate, packageType, navigation]);
+        const booking = await createBooking(payload);
+        console.log('Booking →', booking);
+
+        if (paymentMethod === 'CASH') {
+          Alert.alert('Booking Confirmed ✅', 'Please pay the driver after the trip.');
+          navigation.navigate('BookingSuccessScreen', {
+            bookingId: booking.bookingId,
+          });
+        } else {
+          // 💳 Razorpay Flow
+          const amountPaise = Math.round(booking.fareDetails?.finalAmount * 100);
+          if (!amountPaise || amountPaise <= 0)
+            return Alert.alert('Payment Error', 'Invalid amount.');
+
+          navigation.navigate('RazorpayWebViewScreen', {
+            orderId: booking.orderId,
+            bookingId: booking.bookingId,
+            bookingDbId: booking.id,
+            amount: amountPaise,
+            currency: booking.currency || 'INR',
+            prefill: booking.prefill || {
+              name: 'Guest User',
+              email: 'guest@example.com',
+              contact: '9999999999',
+            },
+            razorpayKey: booking.razorpayKey,
+          });
+        }
+      } catch (err: any) {
+        Alert.alert('Booking Failed', err.message || 'Please try again');
+      } finally {
+        setLoading(false);
+        setModalVisible(false);
+      }
+    },
+    [option, fare, pkg, pickupCity, pickupDate, packageType, navigation]
+  );
 
   if (!option || !fare) {
     return (
@@ -111,46 +148,35 @@ export default function LocalTripBuyScreen() {
           </View>
 
           <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
-           <View style={{marginTop:scaleWidth(1)}}>
-              <TripPriceCard oldPrice={`₹${fare.totalFare}`} newPrice={`₹${fare.finalAmount}`} />
+            <View style={{ marginTop: scaleWidth(1) }}>
+              <TripPriceCard
+                oldPrice={`₹${fare.totalFare}`}
+                newPrice={`₹${fare.finalAmount}`}
+              />
               <FrequentRiderPlanCard
                 includedKm={`${pkg?.km} km`}
                 extraFare={`₹${fare.extraKmRate}/km | ₹${fare.extraHourRate}/hr`}
-                onBuyNow={() => setModalVisible(true)}
+                onBuyNow={() => setModalVisible(true)} // 🟢 Opens Razorpay / Cash Modal
               />
               <TermsAndDiscountSection onApplyCoupon={(c) => Alert.alert('Coupon', c)} />
-              <PaymentSummaryCard amount={fare.finalAmount} onAddressChange={console.log} />
+              <PaymentSummaryCard
+                amount={fare.finalAmount}
+                onAddressChange={console.log}
+              />
             </View>
           </ScrollView>
         </ThemedView>
       </ImageBackground>
 
-      <Modal isVisible={modalVisible} onBackdropPress={() => setModalVisible(false)} style={styles.modal}>
-        <View style={styles.modalContent}>
-          <Text style={styles.modalTitle}>Confirm Booking</Text>
-          <Text style={styles.modalText}>
-            {option.displayName}{'\n'}
-            {selectedPackage}{'\n'}
-            Total: ₹{fare.finalAmount}
-          </Text>
-          <View style={styles.modalButtons}>
-            <TouchableOpacity
-              style={[styles.modalBtn, styles.cancelBtn]}
-              onPress={() => setModalVisible(false)}
-              disabled={loading}
-            >
-              <Text style={styles.btnText}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.modalBtn, styles.buyBtn]}
-              onPress={handleConfirm}
-              disabled={loading}
-            >
-              {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Confirm & Pay</Text>}
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
+      {/* 🟢 Reusable Payment Method Modal */}
+      <PaymentMethodModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        onSelectPayment={createBookingWithMethod}
+        loading={loading}
+        optionName={option?.displayName}
+        finalAmount={fare?.finalAmount}
+      />
     </SafeAreaWrapper>
   );
 }

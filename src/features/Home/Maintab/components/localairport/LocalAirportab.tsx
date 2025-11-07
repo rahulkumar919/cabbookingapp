@@ -1,4 +1,5 @@
 import { scaleFont, scaleHeight } from '@/shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
@@ -65,7 +66,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   activeText: {
-    color: '#fdb813',
+    color: customColors.main,
     fontWeight: '600',
   },
   inactiveText: {

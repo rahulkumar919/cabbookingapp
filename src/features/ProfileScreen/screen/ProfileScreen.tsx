@@ -6,6 +6,7 @@ import ProfileImageSection from '../component/ProfileImageSection';
 import FormSection from '../component/FormSection';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import { scaleHeight } from '@/shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 
 
 
@@ -37,6 +38,6 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffb300',
+    backgroundColor: customColors.main,
   },
 });

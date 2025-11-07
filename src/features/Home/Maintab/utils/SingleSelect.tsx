@@ -1,5 +1,6 @@
 import { ThemedText, ThemedView } from '@/components/themed';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 import React from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
@@ -38,7 +39,7 @@ export const InlineSingleSelect: React.FC<InlineSingleSelectProps> = ({
                 styles.checkbox,
                 {
                   borderColor:
-                    selectedItem === item.name ? '#fdb813' : '#fdb813',
+                    selectedItem === item.name ? customColors.main: customColors.main,
                 },
               ]}
             >
@@ -110,6 +111,6 @@ const styles = StyleSheet.create({
     width: scaleWidth(10),
     height: scaleWidth(10),
     borderRadius: scaleWidth(5),
-    backgroundColor: '#fdb813',
+    backgroundColor:customColors.main,
   },
 });

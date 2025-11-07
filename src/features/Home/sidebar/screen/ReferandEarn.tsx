@@ -6,6 +6,7 @@ import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 
 import BuyHeaderSection from '@/components/BuyHeader';
 import ReferMain from '../component/ReferEarnComponent/ReferMain';
+import customColors from '@/shared/theme/style.constant';
 
 
 
@@ -35,6 +36,6 @@ export default function ReferAndEarnScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffb300',
+    backgroundColor: customColors.main,
   },
 });

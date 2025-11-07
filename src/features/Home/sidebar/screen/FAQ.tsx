@@ -6,6 +6,7 @@ import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 
 import BuyHeaderSection from '@/components/BuyHeader';
 import FAQMain from '../component/FAQComponent/FaqMain';
+import customColors from '@/shared/theme/style.constant';
 
 
 export default function FAQScreen() {
@@ -32,6 +33,6 @@ export default function FAQScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffb300',
+    backgroundColor:customColors.main,
   },
 });

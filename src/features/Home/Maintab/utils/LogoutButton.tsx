@@ -5,6 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import { ThemedText, ThemedTouchable } from "@/components/themed";
 import { scaleFont, scaleHeight, scaleWidth } from "@/shared/theme/scaling.constant";
 import { logout } from "@/services/auth/logout"; // ✅ import your logout API service
+import customColors from "@/shared/theme/style.constant";
 
 interface LogOutButtonProps {
   text?: string;
@@ -79,7 +80,7 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#fdb813",
+    backgroundColor: customColors.main,
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(20),

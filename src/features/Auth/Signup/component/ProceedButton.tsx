@@ -11,6 +11,7 @@ import {
   scaleHeight,
   scaleWidth,
 } from '../../../../shared/theme/scaling.constant';
+import customColors from '@/shared/theme/style.constant';
 
 interface ProceedButtonProps {
   text?: string;
@@ -41,7 +42,7 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fdb813',
+    backgroundColor: customColors.main,
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(8),
     paddingHorizontal: scaleWidth(20), // add some horizontal padding

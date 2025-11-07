@@ -9,6 +9,7 @@ import BuyHeaderSection from '@/components/BuyHeader';
 import { handleApiError } from '@/shared/utils/errorHandler.utils';
 import { Booking, getMyBookings } from '@/services/booking/getBooking';
 import TripMain from '../component/TripComponent/TripMain';
+import customColors from '@/shared/theme/style.constant';
 
 export default function MyTripScreen() {
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -70,7 +71,7 @@ export default function MyTripScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffb300',
+    backgroundColor: customColors.main,
   },
   errorOverlay: {
     ...StyleSheet.absoluteFillObject,

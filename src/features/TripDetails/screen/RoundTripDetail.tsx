@@ -6,6 +6,7 @@ import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
 import RoundTripMain from '../component/roundtripdetail/RoundTripMain';
 import { SearchCabsResponse } from '@/services/booking/searchCabs';
+import customColors from '@/shared/theme/style.constant';
 
 type Props = {
   route: {
@@ -77,6 +78,6 @@ export default function RoundTripScreen({ route }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fdb813',
+    backgroundColor: customColors.main,
   },
 });

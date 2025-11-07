@@ -7,6 +7,7 @@ import SignupCaptchaInput from './Signupcaptcha';
 import { useNavigation } from '@react-navigation/native';
 import { register } from '@/services/user/register';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import customColors from '@/shared/theme/style.constant';
 
 export default function FormSection({ phoneNumber }: { phoneNumber?: string }) {
   const navigation = useNavigation<any>();
@@ -223,7 +224,7 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fdb813',
+    backgroundColor: customColors.main,
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(24),
