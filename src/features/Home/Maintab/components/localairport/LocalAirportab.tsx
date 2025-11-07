@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   activeText: {
-    color: customColors.main,
+    color: customColors.white,
     fontWeight: '600',
   },
   inactiveText: {

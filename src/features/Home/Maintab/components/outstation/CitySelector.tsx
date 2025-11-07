@@ -168,7 +168,7 @@ const renderCityInput = (
 
         {fromCity && (
           <TouchableOpacity style={styles.addCityButton} onPress={handleAddMoreCity}>
-            <MaterialIcons name="add-location" size={24} color="#fdb813" />
+            <MaterialIcons name="add-location" size={24} color={customColors.main} />
             <Text style={styles.addCityText}>Add More City</Text>
           </TouchableOpacity>
         )}

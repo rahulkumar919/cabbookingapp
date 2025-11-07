@@ -57,7 +57,7 @@ export default function TermsAndDiscountSection({
             <Feather
               name={selectedOption === 'rewards' ? 'disc' : 'circle'}
               size={scaleFont(20)}
-              color='#ffb300'
+              color={customColors.main}
             />
             <Text style={styles.optionText}>Rewards Discount - ₹200</Text>
           </TouchableOpacity>
@@ -73,7 +73,7 @@ export default function TermsAndDiscountSection({
             <Feather
               name={selectedOption === 'coupon' ? 'disc' : 'circle'}
               size={scaleFont(20)}
-              color='#ffb300'
+              color={customColors.main}
             />
             <Text style={styles.optionText}>Apply Coupon</Text>
           </TouchableOpacity>
@@ -131,7 +131,7 @@ export default function TermsAndDiscountSection({
           >
             <View style={styles.checkbox}>
               {addOns.includes(item) && (
-                <Feather name="check" size={scaleFont(16)} color="#ffb300" />
+                <Feather name="check" size={scaleFont(16)} color={customColors.main} />
               )}
             </View>
             <Text style={styles.checkboxText}>{item}</Text>
@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
     width: scaleWidth(20),
     height: scaleWidth(20),
     borderWidth: 1,
-    borderColor: '#FFD700',
+    borderColor: customColors.main,
     justifyContent: 'center',
     alignItems: 'center',
   },

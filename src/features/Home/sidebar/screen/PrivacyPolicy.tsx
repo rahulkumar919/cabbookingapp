@@ -15,7 +15,7 @@ import customColors from '@/shared/theme/style.constant';
 import BlackHeaderBar from '@/components/BlackHeader';
 import { scaleWidth } from '@/shared/theme/scaling.constant';
 
-import bannerImg from '@/assets/images/privacylogo1.png';
+import bannerImg from '@/assets/images/joincabhomelogo.png';
 import DrawerMenu from '../../sidebar/screen/Sidebar'; // ensure correct path
 import PrivacyContent from '../component/PrivacyComponeny/PrivacyContent';
 import { policyData } from '@/shared/utils/cities.utils';
@@ -44,7 +44,9 @@ export default function PrivacyPolicyScreen() {
         <BlackHeaderBar title="Privacy Policy" onMenuPress={() => setDrawerOpen(true)} />
 
         {/* Banner Image */}
-        <Image source={bannerImg} style={styles.bannerImage} resizeMode="cover" />
+<View style={styles.bannerContainer}>
+  <Image source={bannerImg} style={styles.bannerImage} resizeMode="cover" />
+</View>
 
         {/* Scrollable content */}
         <ScrollView
@@ -72,18 +74,38 @@ export default function PrivacyPolicyScreen() {
 }
 
 const styles = StyleSheet.create({
+  
   container: {
     flex: 1,
     backgroundColor: customColors.white,
     position: 'relative',
   },
-  bannerImage: {
-    width: '100%',
-    height: scaleWidth(100),
-  },
+  // bannerImage: {
+  //   width: '100%',
+  //   height: scaleWidth(100),
+  // },
   scrollView: {
     flex: 1,
   },
+  bannerContainer: {
+  width: '100%',
+  height: scaleWidth(100), // adjust height as needed (e.g., 120 or 150 for larger banners)
+  backgroundColor: '#EAF4F7', // soft bluish background
+  borderRadius: 12,
+  overflow: 'hidden', // ensures image respects border radius
+  justifyContent: 'center',
+  alignItems: 'center',
+  shadowColor: '#000', // optional: adds subtle shadow
+  shadowOpacity: 0.1,
+  shadowOffset: { width: 0, height: 2 },
+  shadowRadius: 4,
+  elevation: 3, // for Android shadow
+},
+
+bannerImage: {
+  width: '100%',
+  height: '100%',
+},
   scrollContent: {
     paddingBottom: scaleWidth(40),
   },

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 // import { Menu } from 'lucide-react-native';
-import logo from '@/assets/images/homelogo.jpg';
+import logo from '@/assets/images/joincabhomelogo.png';
 import { scaleWidth } from '@/shared/theme/scaling.constant';
 import { EvilIcons } from '@expo/vector-icons';
 export default function HeaderBar({ onMenuPress }: { onMenuPress: () => void }) {
@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     marginTop: scaleWidth(20),
   },
   logo: {
-    width: scaleWidth(100),  // original width of your logo
+    width: scaleWidth(110),  // original width of your logo
     height: scaleWidth(60),  
     marginLeft:scaleWidth(200)// original height ratio
 

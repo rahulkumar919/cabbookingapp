@@ -16,6 +16,7 @@ import ChangePasswordButton from "./ChangePassword";
 import { useAuthStore } from "@/shared/store/useAuthStore";
 import { updateProfile } from "@/services/user/updateprofile"; // Uses PUT + updateUserLocally
 import { showError, showSuccess } from "@/shared/utils/toast.utils";
+import customColors from "@/shared/theme/style.constant";
 
 export default function FormSection() {
   const { user } = useAuthStore(); // Only read user
@@ -71,9 +72,9 @@ showSuccess("updated")
         disabled={loading}
       >
         {editable ? (
-          <Feather name="save" size={26} color={loading ? "#ccc" : "#fdb813"} />
+          <Feather name="save" size={26} color={loading ? "#ccc" :customColors.main } />
         ) : (
-          <Feather name="edit" size={26} color="#fdb813" />
+          <Feather name="edit" size={26} color={customColors.main} />
         )}
       </TouchableOpacity>
 
@@ -135,24 +136,24 @@ showSuccess("updated")
         {/* Contact Info */}
         <View style={styles.contactWrapper}>
           <View style={[styles.contactRow, styles.contactRowUnderline]}>
-            <Icon source="ticket-percent-outline" size={24} color="#fdb813" />
+            <Icon source="ticket-percent-outline" size={24} color={customColors.main} />
             <ThemedText style={styles.contactTextLabel}>Voucher</ThemedText>
           </View>
 
           <View style={[styles.contactRow, styles.contactRowUnderline]}>
-            <FontAwesome5 name="headset" size={24} color="#fdb813" />
+            <FontAwesome5 name="headset" size={24} color={customColors.main} />
             <ThemedText style={styles.contactTextLabel}>Contact Us:</ThemedText>
           </View>
         </View>
 
         <View style={styles.contactWrapper1}>
           <View style={styles.contactRow1}>
-            <Feather name="phone-call" size={24} color="#fdb813" />
+            <Feather name="phone-call" size={24} color={customColors.main} />
             <ThemedText style={styles.contactTextLabel}>7777880880</ThemedText>
           </View>
 
           <View style={styles.contactRow1}>
-            <Entypo name="mail" size={24} color="#fdb813" />
+            <Entypo name="mail" size={24} color={customColors.main} />
             <ThemedText style={styles.contactTextLabel}>support@cabbazar.com</ThemedText>
           </View>
         </View>
@@ -213,7 +214,7 @@ const styles = StyleSheet.create({
     borderBottomColor: "#000000",
   },
   editableInput: {
-    borderBottomColor: "#fdb813",
+    borderBottomColor: customColors.main,
     borderBottomWidth: 1.5,
   },
   contactWrapper: {
