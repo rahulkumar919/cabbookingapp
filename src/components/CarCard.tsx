@@ -8,7 +8,7 @@ import {
   Modal,
   Image,
 } from 'react-native';
-import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 import { useNavigation } from '@react-navigation/native';
 
@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   card2: {
     flex: 1,
     alignSelf: 'flex-start',
-    borderRadius: 12,
+    borderRadius: scaleWidth(12),
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(12),
     marginBottom: scaleHeight(16),
@@ -159,21 +159,21 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     paddingHorizontal: scaleWidth(11),
     paddingVertical: scaleHeight(6),
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
+    borderTopLeftRadius: scaleWidth(12),
+    borderTopRightRadius: scaleWidth(12),
   },
-  discountText: { fontSize: 12, fontWeight: 'bold', color: 'black' },
+  discountText: { fontSize: scaleFont(12), fontWeight: 'bold', color: 'black' },
   iconContainer: {
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: scaleHeight(8),
   },
   carType: {
-    fontSize: 16,
+    fontSize: scaleFont(16),
     color: '#000000',
   },
   carName: {
-    fontSize: 18,
+    fontSize: scaleFont(18),
     color: 'gray',
     marginBottom: scaleHeight(8),
   },
@@ -182,8 +182,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: scaleWidth(10),
   },
-  priceCurrent: { color: 'black', fontWeight: 'bold', fontSize: 20 },
-  priceOld: { color: customColors.main, textDecorationLine: 'line-through', fontSize: 20 },
+  priceCurrent: { color: 'black', fontWeight: 'bold', fontSize: scaleFont(20) },
+  priceOld: {
+    color: customColors.main,
+    textDecorationLine: 'line-through',
+    fontSize: scaleFont(20),
+  },
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.4)',
@@ -194,7 +198,7 @@ const styles = StyleSheet.create({
   modalContent: {
     width: '90%',
     backgroundColor: 'white',
-    borderRadius: 20,
+    borderRadius: scaleWidth(20),
     padding: scaleWidth(20),
     alignItems: 'center',
   },
@@ -203,21 +207,29 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     width: '100%',
   },
-  modalTitle: { fontSize: 16, fontWeight: 'bold' },
-  closeButton: { fontSize: 20, fontWeight: 'bold' },
-  modalText: { fontSize: 16, marginVertical: 6, textAlign: 'center' },
-  arrow: { fontSize: 20, textAlign: 'center', marginVertical: 6 },
+  modalTitle: { fontSize: scaleFont(16), fontWeight: 'bold' },
+  closeButton: { fontSize: scaleFont(20), fontWeight: 'bold' },
+  modalText: {
+    fontSize: scaleFont(16),
+    marginVertical: scaleHeight(6),
+    textAlign: 'center',
+  },
+  arrow: {
+    fontSize: scaleFont(20),
+    textAlign: 'center',
+    marginVertical: scaleHeight(6),
+  },
   modalButtons: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 20,
+    marginTop: scaleHeight(20),
     gap: scaleWidth(12),
   },
   modifyButton: {
     flex: 1,
     backgroundColor: 'black',
     paddingVertical: scaleHeight(12),
-    borderRadius: 30,
+    borderRadius: scaleWidth(30),
     alignItems: 'center',
   },
   modifyText: { color: 'white', fontWeight: 'bold' },
@@ -225,8 +237,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: customColors.main,
     paddingVertical: scaleHeight(12),
-    borderRadius: 30,
+    borderRadius: scaleWidth(30),
     alignItems: 'center',
   },
   confirmText: { color: 'black', fontWeight: 'bold' },
 });
+

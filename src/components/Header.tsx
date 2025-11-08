@@ -1,10 +1,11 @@
-import { ThemedText } from '@/components/themed';
+
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import React  from 'react';
 import { StyleSheet, TouchableOpacity, View, FlatList, TextInput } from 'react-native';
+import ThemedText from './themed/ThemedText';
 
 interface HeaderProps {
   screen: 'RoundTrip' | 'OneWayTrip' | 'AirportTransfer' | 'LocalTrip'|'MyTrip';
@@ -91,7 +92,7 @@ const styles = StyleSheet.create({
   },
   backButton: {
     marginRight: scaleWidth(10),
-    marginTop:scaleWidth(-70)
+    marginTop: scaleHeight(-70)
   },
   shareButton: {
     marginLeft: scaleWidth(12),
@@ -105,8 +106,8 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(5),
     fontSize: scaleFont(16),
     color: customColors.gray300,
-    backgroundColor:'black',
-borderRadius:scaleWidth(30),
+    backgroundColor: 'black',
+    borderRadius: scaleWidth(30),
     width: scaleWidth(150),
     textAlign: 'center',
     paddingVertical: scaleHeight(5),
@@ -121,10 +122,9 @@ borderRadius:scaleWidth(30),
     marginVertical: scaleHeight(2),
   },
   timeText: {
-        textAlign: 'center',
+    textAlign: 'center',
     fontSize: scaleFont(16),
     color: '#000000',
     marginTop: scaleHeight(10),
-
   },
 });

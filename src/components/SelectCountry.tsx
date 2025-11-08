@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
   },
   flagIcon: {
     width: scaleWidth(20),
-    height: scaleWidth(20),
+    height: scaleHeight(20),
     borderRadius: scaleWidth(12.5),
     marginRight: scaleWidth(5),
   },

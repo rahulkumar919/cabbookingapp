@@ -1,10 +1,12 @@
-import { ThemedText, ThemedTouchable } from '@/components/themed';
+
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 import { EvilIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
+import ThemedTouchable from './themed/TouchableOpacity';
+import ThemedText from './themed/ThemedText';
 
 interface CustomButtonProps {
   title?: string;           // button text
@@ -51,7 +53,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: scaleWidth(15),
     alignSelf: 'center',
     marginTop: scaleHeight(20),
-    width:'100%'
+    width: '100%'
   },
   text: {
     color: '#000000',

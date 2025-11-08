@@ -1,3 +1,4 @@
+import { scaleWidth, scaleFont, scaleHeight } from '@/shared/theme/scaling.constant';
 import React from 'react';
 import {
   View,
@@ -75,27 +76,42 @@ const styles = StyleSheet.create({
   modal: { justifyContent: 'center', margin: 0 },
   modalContent: {
     backgroundColor: '#fff',
-    marginHorizontal: 30,
-    borderRadius: 16,
-    padding: 24,
+    marginHorizontal: scaleWidth(30),
+    borderRadius: scaleWidth(16),
+    padding: scaleWidth(24),
     alignItems: 'center',
   },
-  modalTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 12 },
+  modalTitle: { 
+    fontSize: scaleFont(20), 
+    fontWeight: 'bold', 
+    marginBottom: scaleHeight(12) 
+  },
   modalText: {
-    fontSize: 15,
+    fontSize: scaleFont(15),
     textAlign: 'center',
-    marginBottom: 20,
+    marginBottom: scaleHeight(20),
     color: '#444',
   },
-  modalButtons: { flexDirection: 'row', gap: 12, width: '100%' },
+  modalButtons: { 
+    flexDirection: 'row', 
+    gap: scaleWidth(12), 
+    width: '100%' 
+  },
   modalBtn: {
     flex: 1,
-    paddingVertical: 14,
-    borderRadius: 12,
+    paddingVertical: scaleHeight(14),
+    borderRadius: scaleWidth(12),
     alignItems: 'center',
   },
   cashBtn: { backgroundColor: '#f1f1f1' },
   onlineBtn: { backgroundColor: '#1976d2' },
-  cashText: { color: '#000', fontWeight: '600' },
-  onlineText: { color: '#fff', fontWeight: '600', fontSize: 16 },
+  cashText: { 
+    color: '#000', 
+    fontWeight: '600' 
+  },
+  onlineText: { 
+    color: '#fff', 
+    fontWeight: '600', 
+    fontSize: scaleFont(16) 
+  },
 });

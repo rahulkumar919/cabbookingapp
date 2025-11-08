@@ -2,11 +2,11 @@ import React from 'react';
 import {
   StyleSheet,
   TouchableOpacity,
-  View,
+
   TextInput,
   ImageBackground,
 } from 'react-native';
-import { ThemedText } from '@/components/themed';
+
 import {
   scaleFont,
   scaleHeight,
@@ -15,6 +15,9 @@ import {
 import { Feather, Ionicons, FontAwesome5 } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import customColors from '@/shared/theme/style.constant';
+
+import ThemedText from './themed/ThemedText';
+import ThemedView from './themed/ThemedView';
 
 interface HeaderProps {
   screen:
@@ -155,9 +158,9 @@ export default function BuyHeaderSection({
     config[screen];
 
   const HeaderContent = () => (
-    <View style={styles.contentContainer}>
+    <ThemedView style={styles.contentContainer}>
       {/* Header Row */}
-      <View style={styles.headerContainer}>
+      <ThemedView style={styles.headerContainer}>
         {/* Back Button */}
         {showBack ? (
           <TouchableOpacity
@@ -171,11 +174,11 @@ export default function BuyHeaderSection({
             />
           </TouchableOpacity>
         ) : (
-          <View style={{ width: scaleWidth(40) }} />
+          <ThemedView style={{ width: scaleWidth(40) }} />
         )}
 
         {/* Title & Subtitle */}
-        <View style={styles.titleContainer}>
+        <ThemedView style={styles.titleContainer}>
           <ThemedText style={styles.heading}>{title}</ThemedText>
           {onSubtitleChange && (
             <TextInput
@@ -186,7 +189,7 @@ export default function BuyHeaderSection({
               style={styles.subtitleInput}
             />
           )}
-        </View>
+        </ThemedView>
 
         {/* Share Button */}
         {showShare ? (
@@ -198,20 +201,20 @@ export default function BuyHeaderSection({
             />
           </TouchableOpacity>
         ) : (
-          <View style={{ width: scaleWidth(40) }} />
+          <ThemedView style={{ width: scaleWidth(40) }} />
         )}
-      </View>
+      </ThemedView>
 
       {/* ✅ Conditional Center Car Icon */}
       {showCarIcon && (
-        <View style={styles.centerIconContainer}>
+        <ThemedView style={styles.centerIconContainer}>
           <FontAwesome5 name="car" size={scaleFont(50)} color="#000000" />
-        </View>
+        </ThemedView>
       )}
 
       {/* ✅ Conditional Countries List */}
       {showCars && (
-        <View style={styles.listContainer}>
+        <ThemedView style={styles.listContainer}>
           {/* <FlatList
             data={countries}
             keyExtractor={(item, index) => item + index}
@@ -220,9 +223,9 @@ export default function BuyHeaderSection({
             )}
           /> */}
           <ThemedText style={styles.timeText}>{cars}</ThemedText>
-        </View>
+        </ThemedView>
       )}
-    </View>
+    </ThemedView>
   );
 
   return showBackground && backgroundImage ? (

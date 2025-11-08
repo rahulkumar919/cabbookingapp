@@ -1,7 +1,9 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import {  TouchableOpacity, StyleSheet } from 'react-native';
 import { EvilIcons } from '@expo/vector-icons';
-import { scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import ThemedView from './themed/ThemedView';
+import ThemedText from './themed/ThemedText';
 
 interface HeaderBarProps {
   title: string;
@@ -10,30 +12,29 @@ interface HeaderBarProps {
 
 const BlackHeaderBar: React.FC<HeaderBarProps> = ({ title, onMenuPress }) => {
   return (
-    <View style={styles.container}>
+    <ThemedView style={styles.container}>
       {/* Left - Menu icon */}
       <TouchableOpacity onPress={onMenuPress} style={styles.menuButton}>
         <EvilIcons name="navicon" size={30} color="#fff" />
       </TouchableOpacity>
 
       {/* Middle - Title */}
-      <Text style={styles.title}>{title}</Text>
+      <ThemedText style={styles.title}>{title}</ThemedText>
 
       {/* Right - Placeholder to keep title centered */}
-      <View style={styles.rightPlaceholder} />
-    </View>
+      <ThemedView style={styles.rightPlaceholder} />
+    </ThemedView>
   );
 };
 
 export default BlackHeaderBar;
-
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#000', // black background
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: scaleWidth(12),
+    paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(16),
     borderBottomWidth: 1,
     borderBottomColor: '#222',
@@ -43,7 +44,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: '#fff',
-    fontSize: scaleWidth(18),
+    fontSize: scaleFont(18),
     fontWeight: '700',
     textAlign: 'center',
     flex: 1,
