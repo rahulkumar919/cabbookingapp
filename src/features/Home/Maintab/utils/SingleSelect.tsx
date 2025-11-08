@@ -1,4 +1,6 @@
-import { ThemedText, ThemedView } from '@/components/themed';
+
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedView from '@/components/themed/ThemedView';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 import React from 'react';
@@ -76,7 +78,7 @@ const styles = StyleSheet.create({
   listContainer: {
     // borderWidth: 1,
     // borderColor: '#ccc',
-    borderRadius: 8,
+    borderRadius: scaleWidth(8),
     paddingHorizontal: scaleWidth(10),
     paddingVertical: scaleHeight(6),
   },
@@ -100,7 +102,7 @@ const styles = StyleSheet.create({
   },
   checkbox: {
     width: scaleWidth(20),
-    height: scaleWidth(20),
+    height: scaleHeight(20),
     borderRadius: scaleWidth(10),
     borderWidth: 2,
     alignItems: 'center',
@@ -109,8 +111,8 @@ const styles = StyleSheet.create({
   },
   checkboxDot: {
     width: scaleWidth(10),
-    height: scaleWidth(10),
+    height: scaleHeight(10),
     borderRadius: scaleWidth(5),
-    backgroundColor:customColors.main,
+    backgroundColor: customColors.main,
   },
 });

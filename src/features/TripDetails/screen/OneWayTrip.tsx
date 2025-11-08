@@ -1,12 +1,13 @@
 // src/screens/OneWayTripScreen.tsx
 import React from 'react';
 import { StatusBar, StyleSheet } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
 import OneWayTripMain from '../component/onewaytripdetail/OneWayTripMain';
 import { SearchCabsResponse } from '@/services/booking/searchCabs';
 import customColors from '@/shared/theme/style.constant';
+import ThemedView from '@/components/themed/ThemedView';
 
 type Props = {
   route: {

@@ -1,7 +1,11 @@
-import { ThemedInput, ThemedText, ThemedTouchable, ThemedView } from '@/components/themed';
+
+import ThemedInput from '@/components/themed/ThemedInput';
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedView from '@/components/themed/ThemedView';
+import ThemedTouchable from '@/components/themed/TouchableOpacity';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { StyleSheet } from 'react-native';
 
 interface CaptchaInputProps {
@@ -14,7 +18,6 @@ interface CaptchaInputProps {
 
 export default function CaptchaInput({
   captchaCode,
-  onChangeCode,
   onRefresh,
   userInput,
   setUserInput,

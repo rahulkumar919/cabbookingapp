@@ -4,10 +4,10 @@ import {
   StatusBar,
   StyleSheet,
   ScrollView,
-  View,
+
   Alert,
 } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import loginpage from '@/assets/images/confirmationpage.png';
 import BuyHeaderSection from '@/components/BuyHeader';
@@ -22,6 +22,8 @@ import {
 } from '@/services/booking/createBooking';
 import { CabOption } from '@/services/booking/searchCabs';
 import PaymentMethodModal from '@/components/PaymentMethodModal'; // 🟢 Import reusable modal
+import ThemedView from '@/components/themed/ThemedView';
+import { scaleWidth, scaleFont, scaleHeight } from '@/shared/theme/scaling.constant';
 
 export default function RoundTripBuyScreen() {
   const route = useRoute<any>();
@@ -179,26 +181,38 @@ const styles = StyleSheet.create({
   modal: { justifyContent: 'center', margin: 0 },
   modalContent: {
     backgroundColor: '#fff',
-    marginHorizontal: 30,
-    borderRadius: 16,
-    padding: 24,
+    marginHorizontal: scaleWidth(30),
+    borderRadius: scaleWidth(16),
+    padding: scaleWidth(24),
     alignItems: 'center',
   },
-  modalTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 12 },
+  modalTitle: { 
+    fontSize: scaleFont(20), 
+    fontWeight: 'bold', 
+    marginBottom: scaleHeight(12) 
+  },
   modalText: {
-    fontSize: 15,
+    fontSize: scaleFont(15),
     textAlign: 'center',
-    marginBottom: 20,
+    marginBottom: scaleHeight(20),
     color: '#444',
   },
-  modalButtons: { flexDirection: 'row', gap: 12, width: '100%' },
+  modalButtons: { 
+    flexDirection: 'row', 
+    gap: scaleWidth(12), 
+    width: '100%' 
+  },
   modalBtn: {
     flex: 1,
-    paddingVertical: 14,
-    borderRadius: 12,
+    paddingVertical: scaleHeight(14),
+    borderRadius: scaleWidth(12),
     alignItems: 'center',
   },
   cashBtn: { backgroundColor: '#f1f1f1' },
   onlineBtn: { backgroundColor: '#1976d2' },
-  btnText: { color: '#fff', fontWeight: '600', fontSize: 16 },
+  btnText: { 
+    color: '#fff', 
+    fontWeight: '600', 
+    fontSize: scaleFont(16) 
+  },
 });

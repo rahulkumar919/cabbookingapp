@@ -1,17 +1,16 @@
 import React, { useState } from 'react';
 import { StyleSheet } from 'react-native';
-import {
-  ThemedInput,
-  ThemedText,
-  ThemedTouchable,
-  ThemedView,
-} from '../../../../components/themed';
+
 import {
   scaleFont,
   scaleHeight,
   scaleWidth,
 } from '../../../../shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
+import ThemedInput from '@/components/themed/ThemedInput';
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedView from '@/components/themed/ThemedView';
+import ThemedTouchable from '@/components/themed/TouchableOpacity';
 
 export default function SignupCaptchaInput() {
   const [numberInput, setNumberInput] = useState('');
@@ -56,7 +55,7 @@ const styles = StyleSheet.create({
   container: {
     // marginTop: scaleHeight(30),
     width: '100%',
-    alignItems: 'flex-start', // ✅ stays at left
+    alignItems: 'flex-start', // stays at left
   },
   label: {
     fontSize: scaleFont(13),
@@ -75,8 +74,8 @@ const styles = StyleSheet.create({
   },
   captchaContainer: {
     flexDirection: 'row',
-    alignItems: 'center', // ✅ aligned horizontally
-    justifyContent: 'flex-start', // ✅ stays at left
+    alignItems: 'center', // aligned horizontally
+    justifyContent: 'flex-start', // stays at left
     marginTop: scaleHeight(20),
     width: '100%',
     gap: scaleWidth(12),
@@ -88,24 +87,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
- captchaText: {
-  fontFamily: 'DM Sans',
-  fontSize: scaleFont(32),
-  fontWeight: '700',
-  color: '#595858',
-  letterSpacing: 4,
-  textShadowColor: 'rgba(0, 0, 0, 0.4)',
-  textShadowOffset: { width: 1, height: 1 },
-  textShadowRadius: 3,
-  transform: [
-    { rotate: '-3deg' },
-    { skewX: '3deg' },
-    { skewY: '1deg' },
-  ],
-  opacity: 0.85,
-},
+  captchaText: {
+    fontFamily: 'DM Sans',
+    fontSize: scaleFont(32),
+    fontWeight: '700',
+    color: '#595858',
+    letterSpacing: 4,
+    textShadowColor: 'rgba(0, 0, 0, 0.4)',
+    textShadowOffset: { width: 1, height: 1 },
+    textShadowRadius: 3,
+    transform: [
+      { rotate: '-3deg' },
+      { skewX: '3deg' },
+      { skewY: '1deg' },
+    ],
+    opacity: 0.85,
+  },
   refreshButton: {
-    // padding: scaleWidth(8),
+    padding: scaleWidth(8),
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: scaleWidth(6),

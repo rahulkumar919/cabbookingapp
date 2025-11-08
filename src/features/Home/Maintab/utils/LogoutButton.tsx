@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import { Alert, ActivityIndicator, StyleSheet, View } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
-import { ThemedText, ThemedTouchable } from "@/components/themed";
+
 import { scaleFont, scaleHeight, scaleWidth } from "@/shared/theme/scaling.constant";
 import { logout } from "@/services/auth/logout"; // ✅ import your logout API service
 import customColors from "@/shared/theme/style.constant";
+import ThemedTouchable from "@/components/themed/TouchableOpacity";
+import ThemedText from "@/components/themed/ThemedText";
 
 interface LogOutButtonProps {
   text?: string;

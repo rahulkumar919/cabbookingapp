@@ -9,14 +9,15 @@ import {
   Animated,
   TouchableWithoutFeedback,
 } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import customColors from '@/shared/theme/style.constant';
 import BlackHeaderBar from '@/components/BlackHeader';
-import { scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 
 import bannerImg from '@/assets/images/joincabhomelogo.png';
 import DrawerMenu from '../../sidebar/screen/Sidebar'; // ensure correct path
+import ThemedView from '@/components/themed/ThemedView';
 
 
 const { width } = Dimensions.get('window');
@@ -72,54 +73,50 @@ export default function TermsAndConditionScreen() {
     </SafeAreaWrapper>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: customColors.white,
     position: 'relative',
   },
-bannerContainer: {
-  width: '100%',
-  height: scaleWidth(100), // adjust height as needed (e.g., 120 or 150 for larger banners)
-  backgroundColor: '#EAF4F7', // soft bluish background
-  borderRadius: 12,
-  overflow: 'hidden', // ensures image respects border radius
-  justifyContent: 'center',
-  alignItems: 'center',
-  shadowColor: '#000', // optional: adds subtle shadow
-  shadowOpacity: 0.1,
-  shadowOffset: { width: 0, height: 2 },
-  shadowRadius: 4,
-  elevation: 3, // for Android shadow
-},
-
-bannerImage: {
-  width: '100%',
-  height: '100%',
-},
-
-
+  bannerContainer: {
+    width: '100%',
+    height: scaleHeight(100),
+    backgroundColor: '#EAF4F7',
+    borderRadius: scaleWidth(12),
+    overflow: 'hidden',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: scaleWidth(4),
+    elevation: 3,
+  },
+  bannerImage: {
+    width: '100%',
+    height: '100%',
+  },
   scrollView: {
     flex: 1,
   },
   scrollContent: {
-    paddingBottom: scaleWidth(40),
+    paddingBottom: scaleHeight(40),
   },
   drawer: {
     position: 'absolute',
     top: 0,
     left: 0,
     bottom: 0,
-    width: width * 0.8,
+    width: scaleWidth(width * 0.8),
     height: '100%',
     zIndex: 20,
   },
   overlay: {
     position: 'absolute',
     top: 0,
-    left: width * 0.8,
-    width: width * 0.2,
+    left: scaleWidth(width * 0.8),
+    width: scaleWidth(width * 0.2),
     height: '100%',
     backgroundColor: 'rgba(0,0,0,0.3)',
     zIndex: 15,

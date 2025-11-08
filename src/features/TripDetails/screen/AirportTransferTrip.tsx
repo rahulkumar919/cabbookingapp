@@ -1,11 +1,13 @@
 import React from 'react';
 import { StatusBar, StyleSheet, View } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
 
 import AirportTransferMain from '../component/airporttransportdetails/AirportTransferMain';
 import customColors from '@/shared/theme/style.constant';
+import ThemedView from '@/components/themed/ThemedView';
+import { scaleHeight } from '@/shared/theme/scaling.constant';
 
 export default function AirportTransferTripScreen() {
   return (
@@ -36,10 +38,10 @@ export default function AirportTransferTripScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor:customColors.main, // yellowish background
+    backgroundColor: customColors.main, // yellowish background
   },
   listWrapper: {
     flex: 1,
-    marginTop: 10, // adds space between header and car list
+    marginTop: scaleHeight(10), // adds space between header and car list
   },
 });

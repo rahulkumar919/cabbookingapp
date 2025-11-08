@@ -12,13 +12,15 @@ import {
   ActivityIndicator,
 } from "react-native";
 import otppage from "@/assets/images/joincablogin.jpeg";
-import { ThemedText, ThemedView } from "@/components/themed";
+
 import { scaleFont, scaleHeight, scaleWidth } from "@/shared/theme/scaling.constant";
 import SafeAreaWrapper from "@/components/SafeAreaWrapper";
 import { useNavigation, useRoute, RouteProp, NavigationProp } from "@react-navigation/native";
 import { verifyOtp } from "@/services/auth/otpverify";
 import { useAuthStore } from "@/shared/store/useAuthStore";
 import customColors from "@/shared/theme/style.constant";
+import ThemedText from "@/components/themed/ThemedText";
+import ThemedView from "@/components/themed/ThemedView";
 
 export default function OtpScreen() {
   const navigation = useNavigation<NavigationProp<any>>();

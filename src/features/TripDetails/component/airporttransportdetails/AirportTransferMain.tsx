@@ -46,21 +46,21 @@ const styles = StyleSheet.create({
   outerContainer: {
     flex: 1,
     backgroundColor: 'white',
-    borderTopLeftRadius: 45,
-    borderTopRightRadius: 45,
+    borderTopLeftRadius: scaleWidth(45),
+    borderTopRightRadius: scaleWidth(45),
 
     // shadow for container
     shadowColor: '#000',
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
-    shadowRadius: 8,
+    shadowRadius: scaleWidth(8),
     elevation: 5,
 
     overflow: 'hidden', // keeps rounded corners visible on Android
   },
   scrollContent: {
     paddingHorizontal: scaleWidth(16),
-    paddingTop: scaleHeight(25), // 👈 space below the rounded edge
+    paddingTop: scaleHeight(25), // space below the rounded edge
     paddingBottom: scaleHeight(20),
   },
   listContainer: {

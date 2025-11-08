@@ -50,7 +50,6 @@ const styles = StyleSheet.create({
   },
   input: {
     backgroundColor: '#fff',
-
     marginTop: scaleHeight(10),
     paddingHorizontal: scaleWidth(12),
     paddingVertical: scaleHeight(8),

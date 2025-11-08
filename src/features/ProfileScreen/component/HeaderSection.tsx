@@ -1,4 +1,5 @@
-import { ThemedText } from '@/components/themed';
+
+import ThemedText from '@/components/themed/ThemedText';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';

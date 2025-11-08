@@ -1,12 +1,14 @@
 // src/screens/RoundTripScreen.tsx
 import React from 'react';
 import { StatusBar, StyleSheet } from 'react-native';
-import { ThemedText, ThemedView } from '@/components/themed';
+
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
 import RoundTripMain from '../component/roundtripdetail/RoundTripMain';
 import { SearchCabsResponse } from '@/services/booking/searchCabs';
 import customColors from '@/shared/theme/style.constant';
+import ThemedView from '@/components/themed/ThemedView';
+import ThemedText from '@/components/themed/ThemedText';
 
 type Props = {
   route: {

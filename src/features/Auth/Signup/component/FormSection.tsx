@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 import { Icon } from 'react-native-paper';
-import { ThemedText, ThemedView } from '../../../../components/themed';
+
 import {
   scaleFont,
   scaleHeight,
@@ -9,6 +9,8 @@ import {
 } from '../../../../shared/theme/scaling.constant';
 import ProceedButton from './ProceedButton';
 import SignupCaptchaInput from './Signupcaptcha';
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedView from '@/components/themed/ThemedView';
 
 export default function FormSection() {
   const [agreed, setAgreed] = useState(false);
@@ -79,19 +81,19 @@ const styles = StyleSheet.create({
   formContainer: {
     flex: 1,
     backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
+    borderTopLeftRadius: scaleWidth(32),
+    borderTopRightRadius: scaleWidth(32),
     paddingHorizontal: scaleWidth(24),
     paddingVertical: scaleHeight(30),
     marginTop: -scaleHeight(40),
     shadowColor: '#000',
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
-    shadowRadius: 8,
+    shadowRadius: scaleWidth(8),
     elevation: 5,
   },
 
-  // 📋 Inputs
+  // Inputs
   inputWrapper: {
     width: '100%',
     marginBottom: scaleHeight(40),
@@ -109,8 +111,8 @@ const styles = StyleSheet.create({
   required: {
     fontSize: scaleFont(16),
     color: '#000',
-    marginLeft: 4,
-    marginTop: -2,
+    marginLeft: scaleWidth(4),
+    marginTop: scaleHeight(-2),
   },
   input: {
     borderBottomWidth: 1,
@@ -120,7 +122,7 @@ const styles = StyleSheet.create({
     color: '#000',
   },
 
-  // ✅ Terms section (clean alignment)
+  // Terms section (clean alignment)
   termsWrapper: {
     flexDirection: 'row',
     alignItems: 'flex-start', // align icon with first text line
@@ -128,7 +130,7 @@ const styles = StyleSheet.create({
   },
   textContainer: {
     flex: 1,
-    marginLeft: 10,
+    marginLeft: scaleWidth(10),
     flexWrap: 'wrap',
     flexDirection: 'row',
     alignItems: 'center',
@@ -140,7 +142,7 @@ const styles = StyleSheet.create({
   policyText: {
     marginTop: scaleHeight(5),
     fontSize: scaleFont(14),
-    color: '#800080', // 💜 Purple for "Cancellation Policy"
+    color: '#800080', // Purple for "Cancellation Policy"
     fontWeight: '600',
   },
 });

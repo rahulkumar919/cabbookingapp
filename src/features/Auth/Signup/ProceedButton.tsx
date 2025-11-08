@@ -1,4 +1,6 @@
-import { ThemedTouchable, ThemedText } from '@/components/themed';
+
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedTouchable from '@/components/themed/TouchableOpacity';
 import { scaleFont, scaleWidth, scaleHeight } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 import { EvilIcons } from '@expo/vector-icons';
@@ -36,12 +38,12 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor:customColors.main,
+    backgroundColor: customColors.main,
     borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(8),
     paddingHorizontal: scaleWidth(20), // add some horizontal padding
     marginTop: scaleHeight(30),
-    alignSelf: 'flex-start', // ✅ ensures button does NOT stretch full width
+    alignSelf: 'flex-start', // ensures button does NOT stretch full width
   },
   text: {
     color: '#000000',
@@ -50,6 +52,6 @@ const styles = StyleSheet.create({
     marginRight: scaleWidth(8),
   },
   icon: {
-    marginTop: 0, // aligned with text baseline
+    marginTop: scaleHeight(0), // aligned with text baseline
   },
 });

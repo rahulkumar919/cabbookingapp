@@ -1,6 +1,6 @@
 import React from 'react';
 import { ImageBackground, StatusBar, StyleSheet, ScrollView, View } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 
 import loginpage from '@/assets/images/confirmationpage.png';
@@ -9,6 +9,7 @@ import TripPriceCard from '../component/TripPriceCard';
 import FrequentRiderPlanCard from '../component/FrequentRiderCard';
 import TermsAndDiscountSection from '../component/TermsAndDiscountSection';
 import PaymentSummaryCard from '../component/PaymentSummaryCard';
+import ThemedView from '@/components/themed/ThemedView';
 
 
 export default function AirportTransferBuyScreen() {
@@ -60,7 +61,7 @@ export default function AirportTransferBuyScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    // backgroundColor:'black'
+    // backgroundColor: 'black'
   },
   background: {
     flex: 1,

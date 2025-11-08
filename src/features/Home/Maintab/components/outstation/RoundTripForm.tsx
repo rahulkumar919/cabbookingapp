@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ScrollView, StyleSheet, Alert } from 'react-native';
-import { ThemedView } from '@/components/themed';
-import { scaleHeight } from '@/shared/theme/scaling.constant';
+
+import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import { useNavigation } from '@react-navigation/native';
 import {
   searchCabs,
@@ -12,6 +12,7 @@ import GetPrices from '../../utils/GetPrices';
 import PickupDateTime from '../../utils/Pickupdatetime';
 import ReturnDate from '../../utils/Returndate';
 import CitySelector from './CitySelector';
+import ThemedView from '@/components/themed/ThemedView';
 
 const RoundTripForm = () => {
   const navigation = useNavigation<any>();
@@ -97,8 +98,8 @@ const styles = StyleSheet.create({
   scrollContainer: { flexGrow: 1, paddingBottom: scaleHeight(60) },
   container: {
     width: '100%',
-    padding: scaleHeight(16),
-    borderRadius: scaleHeight(12),
+    padding: scaleWidth(16),
+    borderRadius: scaleWidth(12),
     gap: scaleHeight(40),
   },
 });

@@ -82,11 +82,11 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(6),
     color: '#000',
   },
-  poster:{
-backgroundColor:'white',
-borderWidth:scaleWidth(1),
-borderColor:customColors.main,
-borderRadius:scaleWidth(10)
+  poster: {
+    backgroundColor: 'white',
+    borderWidth: scaleWidth(1),
+    borderColor: customColors.main,
+    borderRadius: scaleWidth(10)
   },
   subtitle: {
     fontSize: scaleFont(16),
@@ -95,15 +95,13 @@ borderRadius:scaleWidth(10)
     marginBottom: scaleHeight(10),
   },
   buyNowButton: {
-
     backgroundColor: customColors.main,
     paddingHorizontal: scaleWidth(20),
     paddingVertical: scaleHeight(10),
-    width:'100%'
-  
+    width: '100%'
   },
   buyNowText: {
-    textAlign:'center',
+    textAlign: 'center',
     color: '#000',
     fontWeight: '700',
     fontSize: scaleFont(16),
@@ -111,7 +109,7 @@ borderRadius:scaleWidth(10)
   listContainer: {
     marginVertical: scaleHeight(16),
     gap: scaleHeight(12),
-    marginHorizontal:scaleWidth(26),
+    marginHorizontal: scaleWidth(26),
   },
   row: {
     flexDirection: 'row',
@@ -120,15 +118,15 @@ borderRadius:scaleWidth(10)
     // borderBottomColor: '#C0C0C0',
     paddingVertical: scaleHeight(4),
   },
-//    row2: {
-//     flexDirection: 'row',
-//     justifyContent: 'space-between',
-//     // borderBottomWidth: 0.5,
-//     // borderBottomColor: '#C0C0C0',
-//     borderRadius:scaleWidth(30),
-//     backgroundColor:customColors.white,
-//     paddingVertical: scaleHeight(14),
-//   },
+  // row2: {
+  //   flexDirection: 'row',
+  //   justifyContent: 'space-between',
+  //   // borderBottomWidth: 0.5,
+  //   // borderBottomColor: '#C0C0C0',
+  //   borderRadius: scaleWidth(30),
+  //   backgroundColor: customColors.white,
+  //   paddingVertical: scaleHeight(14),
+  // },
   label: {
     fontSize: scaleFont(20),
     color: '#000',

@@ -1,4 +1,6 @@
-import { ThemedText, ThemedView } from '@/components/themed';
+
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedView from '@/components/themed/ThemedView';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import React, { useEffect, useState } from 'react';
@@ -77,7 +79,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     left: 0,
-    height: scaleWidth(1),
+    height: 1,
     backgroundColor: '#ddd9d9',
     width: '100%',
   },

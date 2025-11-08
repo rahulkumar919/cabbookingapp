@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     backgroundColor: "#fff",
-    borderRadius: 12,
+    borderRadius: scaleWidth(12),
     width: "80%",
     paddingVertical: scaleHeight(20),
     paddingHorizontal: scaleWidth(20),

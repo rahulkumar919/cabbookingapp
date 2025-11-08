@@ -3,9 +3,10 @@ import { ScrollView, StyleSheet } from 'react-native';
 import HeaderSection from '../HeaderSection';
 import FormSection from '../FormSection';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
-import { ThemedView } from '@/components/themed';
+
 import { useRoute } from '@react-navigation/native';
 import customColors from '@/shared/theme/style.constant';
+import ThemedView from '@/components/themed/ThemedView';
 
 export default function SignupScreen() {
   const route = useRoute<any>();

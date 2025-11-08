@@ -1,10 +1,11 @@
 // src/component/TripComponent/TripMain.tsx
 import React from 'react';
 import { ScrollView, StyleSheet, ActivityIndicator, Text } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 import { scaleHeight, scaleWidth, scaleFont } from '@/shared/theme/scaling.constant';
 import TripCard from './TripList';
 import { Booking } from '@/services/booking/getBooking';
+import ThemedView from '@/components/themed/ThemedView';
 
 
 interface Props {
@@ -67,13 +68,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 70,
-    borderTopRightRadius: 70,
+    borderTopLeftRadius: scaleWidth(70),
+    borderTopRightRadius: scaleWidth(70),
     marginTop: scaleHeight(40),
     shadowColor: '#000',
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
-    shadowRadius: 8,
+    shadowRadius: scaleWidth(8),
     elevation: 5,
   },
   scrollContent: {

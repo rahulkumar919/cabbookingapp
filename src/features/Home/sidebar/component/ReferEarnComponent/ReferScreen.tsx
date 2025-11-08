@@ -8,7 +8,7 @@ import {
   Image,
   ScrollView,
 } from 'react-native';
-import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 
 interface ReferralCodeBoxProps {
@@ -105,8 +105,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: customColors.white,
-    borderTopLeftRadius: 70,
-    borderTopRightRadius: 70,
+    borderTopLeftRadius: scaleWidth(70),
+    borderTopRightRadius: scaleWidth(70),
   },
   header: {
     backgroundColor: customColors.white,
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(46),
   },
   headerTitle: {
-    fontSize: 20,
+    fontSize: scaleFont(20),
     fontWeight: 'bold',
     color: '#000',
   },
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-evenly',
     margin: scaleHeight(26),
-     padding: scaleWidth(30),
+    padding: scaleWidth(30),
     alignItems: 'center',
   },
   optionOuter: {
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   },
   optionInner: {
     backgroundColor: customColors.white,
-    borderRadius: 30,
+    borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(8),
     paddingHorizontal: scaleWidth(30),
     justifyContent: 'center',
@@ -141,32 +141,31 @@ const styles = StyleSheet.create({
     backgroundColor: customColors.white,
     padding: scaleWidth(6),
     borderRadius: scaleWidth(16),
-    fontSize: 16,
+    fontSize: scaleFont(16),
     fontWeight: '600',
     color: '#000',
   },
   greySection: {
     backgroundColor: '#f2f2f2',
-    borderRadius: 10,
-
+    borderRadius: scaleWidth(10),
     padding: scaleWidth(30),
     alignItems: 'center',
   },
   greyHeading: {
-    fontSize: 16,
+    fontSize: scaleFont(16),
     fontWeight: 'bold',
     textAlign: 'center',
     color: '#000',
   },
   noteText: {
-    fontSize: 13,
+    fontSize: scaleFont(13),
     color: '#555',
     textAlign: 'center',
     marginVertical: scaleHeight(6),
   },
   codeBox: {
     // backgroundColor: customColors.white,
-    borderRadius: 10,
+    borderRadius: scaleWidth(10),
     paddingVertical: scaleHeight(40),
     paddingHorizontal: scaleWidth(80),
     marginVertical: scaleHeight(10),
@@ -174,20 +173,20 @@ const styles = StyleSheet.create({
     borderColor: '#000000',
   },
   codeText: {
-    fontSize: 18,
+    fontSize: scaleFont(18),
     fontWeight: 'bold',
     color: '#000',
   },
   buttonPrimary: {
     backgroundColor: customColors.main,
-    borderRadius: 30,
+    borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(12),
     paddingHorizontal: scaleWidth(40),
     alignItems: 'center',
     marginTop: scaleHeight(13),
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: scaleFont(16),
     fontWeight: 'bold',
     color: '#000',
   },
@@ -198,13 +197,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   subHeading: {
-    fontSize: 16,
+    fontSize: scaleFont(16),
     fontWeight: 'bold',
     textAlign: 'center',
     color: '#000',
   },
   smallText: {
-    fontSize: 13,
+    fontSize: scaleFont(13),
     color: '#555',
     marginTop: scaleHeight(8),
   },
@@ -215,36 +214,36 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(8),
   },
   input: {
-    fontSize: 15,
+    fontSize: scaleFont(15),
     paddingVertical: scaleHeight(12),
     color: '#000',
   },
   greySectionBottom: {
     backgroundColor: '#f2f2f2',
-    borderRadius: 10,
+    borderRadius: scaleWidth(10),
     marginHorizontal: scaleWidth(16),
     padding: scaleWidth(16),
     alignItems: 'center',
     marginVertical: scaleHeight(20),
   },
   image: {
-    width: 100,
-    height: 100,
+    width: scaleWidth(100),
+    height: scaleHeight(100),
     resizeMode: 'contain',
     marginVertical: scaleHeight(10),
   },
   optionInnerRow: {
     backgroundColor: customColors.main,
-    borderRadius: 30,
+    borderRadius: scaleWidth(30),
     paddingVertical: scaleHeight(8),
     paddingHorizontal: scaleWidth(10),
-    justifyContent: 'space-between', // ← space between label and value
-    flexDirection: 'row', // ← horizontal layout
+    justifyContent: 'space-between',
+    flexDirection: 'row',
     alignItems: 'center',
-    width: scaleWidth(120), // adjust width as needed
+    width: scaleWidth(120),
   },
   optionValue: {
-    fontSize: 16,
+    fontSize: scaleFont(16),
     fontWeight: 'bold',
     color: '#000',
   },

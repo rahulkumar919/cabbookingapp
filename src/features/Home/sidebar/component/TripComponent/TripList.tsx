@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image } from 'react-native';
-import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 
 interface Trip {
@@ -89,13 +89,13 @@ export default function TripCard({ trip }: TripCardProps) {
 
 const styles = StyleSheet.create({
   container: {
-marginTop:scaleHeight(20),
-    marginHorizontal:scaleWidth(10),
+    marginTop: scaleHeight(20),
+    marginHorizontal: scaleWidth(10),
     backgroundColor: customColors.white,
   },
   tripIdText: {
     fontWeight: 'bold',
-    fontSize: 16,
+    fontSize: scaleFont(16),
     color: '#000',
     marginBottom: scaleHeight(8),
   },
@@ -109,15 +109,15 @@ marginTop:scaleHeight(20),
     width: scaleWidth(100),
   },
   carType: {
-    fontSize: 12,
+    fontSize: scaleFont(12),
     color: 'gray',
     textAlign: 'center',
     marginTop: scaleHeight(4),
   },
-   failed: {
+  failed: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center', // 👈 keeps text vertically centered in one line
+    alignItems: 'center',
     marginTop: scaleHeight(8),
     paddingHorizontal: scaleWidth(4),
   },
@@ -125,37 +125,37 @@ marginTop:scaleHeight(20),
     // flex: 1,
     justifyContent: 'flex-start',
   },
-  leftaddSection:{
-//   flex: 1,
+  leftaddSection: {
+    // flex: 1,
     justifyContent: 'flex-end',
   },
   carName: {
-    fontSize: 18,
+    fontSize: scaleFont(18),
     fontWeight: 'bold',
     color: '#000',
   },
   address: {
-    fontSize: 14,
+    fontSize: scaleFont(14),
     color: '#555',
     marginTop: scaleHeight(4),
   },
   dateTime: {
-    fontSize: 14,
+    fontSize: scaleFont(14),
     color: '#555',
     marginTop: scaleHeight(4),
   },
   paymentStatus: {
-    fontSize: 16,
+    fontSize: scaleFont(16),
     fontWeight: 'bold',
     textAlign: 'right',
   },
- underline: {
+  underline: {
     height: 1,
     backgroundColor: '#ccc',
     marginTop: scaleHeight(12),
   },
-    paymentLabel: {
-    fontSize: 16,
+  paymentLabel: {
+    fontSize: scaleFont(16),
     color: '#000',
     fontWeight: '500',
   },

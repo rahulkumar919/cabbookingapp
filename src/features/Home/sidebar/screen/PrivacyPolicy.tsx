@@ -9,7 +9,7 @@ import {
   Animated,
   TouchableWithoutFeedback,
 } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import customColors from '@/shared/theme/style.constant';
 import BlackHeaderBar from '@/components/BlackHeader';
@@ -19,6 +19,7 @@ import bannerImg from '@/assets/images/joincabhomelogo.png';
 import DrawerMenu from '../../sidebar/screen/Sidebar'; // ensure correct path
 import PrivacyContent from '../component/PrivacyComponeny/PrivacyContent';
 import { policyData } from '@/shared/utils/cities.utils';
+import ThemedView from '@/components/themed/ThemedView';
 
 const { width } = Dimensions.get('window');
 

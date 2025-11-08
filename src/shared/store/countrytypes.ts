@@ -1,5 +1,6 @@
 // src/types/zego-uikit-prebuilt-live-streaming.d.ts
-import { ComponentType, JSX } from 'react';
+
+import { JSX } from 'react';
 import { TextStyle } from 'react-native';
 
 // declare module '@zegocloud/zego-uikit-prebuilt-live-streaming-rn' {

@@ -11,10 +11,12 @@ import {
 } from 'react-native';
 
 import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
-import { ThemedText, ThemedView } from '@/components/themed';
+
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import { useCitySearch } from '@/services/fetchcities';
 import customColors from '@/shared/theme/style.constant';
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedView from '@/components/themed/ThemedView';
 type CitySelectorProps = {
   onCityDataChange: (data: {
     fromCity: string;
@@ -235,7 +237,7 @@ const styles = StyleSheet.create({
   },
   dot: {
     width: scaleWidth(16),
-    height: scaleWidth(16),
+    height: scaleHeight(16),
     borderRadius: scaleWidth(8),
   },
   dottedLineBelow: {
@@ -283,8 +285,8 @@ const styles = StyleSheet.create({
   modalOverlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.3)' },
   modalContainer: {
     backgroundColor: '#fff',
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
+    borderTopLeftRadius: scaleWidth(16),
+    borderTopRightRadius: scaleWidth(16),
     padding: scaleWidth(16),
     height: '60%',
   },
@@ -293,7 +295,7 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     borderColor: '#ccc',
-    borderRadius: 8,
+    borderRadius: scaleWidth(8),
     paddingHorizontal: scaleWidth(10),
     paddingVertical: scaleHeight(8),
   },

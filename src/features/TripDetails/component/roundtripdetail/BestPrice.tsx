@@ -5,9 +5,9 @@ import {
   StyleSheet,
   View,
   Text,
-  TouchableOpacity,
+
 } from 'react-native';
-import { scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleFont, scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
 import { CabOption } from '@/services/booking/searchCabs'; // ← Ensure correct import
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -92,6 +92,6 @@ export default function BestPrice({ options }: Props) {
 
 const styles = StyleSheet.create({
   container: { paddingHorizontal: scaleWidth(16) },
-  empty: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
-  emptyText: { fontSize: 16, color: '#666' },
+  empty: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: scaleWidth(20) },
+  emptyText: { fontSize: scaleFont(16), color: '#666' },
 });

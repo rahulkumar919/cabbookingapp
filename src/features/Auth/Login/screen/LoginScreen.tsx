@@ -1,5 +1,5 @@
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
-import { ThemedText, ThemedView } from '@/components/themed';
+
 import {
   scaleFont,
   scaleHeight,
@@ -9,7 +9,6 @@ import {
   ImageBackground,
   Keyboard,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -24,6 +23,8 @@ import StartButton from '../component/StartButton';
 import loginpage from '@/assets/images/joincablogin.jpeg';
 import { sendOtp } from '@/services/auth/login';
 import { useAuthStore } from '@/shared/store/useAuthStore';
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedView from '@/components/themed/ThemedView';
 
 export default function LoginScreen() {
   const navigation = useNavigation<any>();

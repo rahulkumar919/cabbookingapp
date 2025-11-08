@@ -4,6 +4,7 @@ import { StyleSheet, Button } from 'react-native';
 import ThemedView from '@/components/themed/ThemedView';
 import ThemedText from '@/components/themed/ThemedText';
 import * as Updates from 'expo-updates';
+import { scaleWidth, scaleFont, scaleHeight } from '../theme/scaling.constant';
 
 interface Props {
   children: ReactNode;
@@ -59,20 +60,20 @@ render() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
+    padding: scaleWidth(24),
     justifyContent: 'center',
     alignItems: 'center',
   },
   title: {
-    fontSize: 20,
+    fontSize: scaleFont(20),
     fontWeight: 'bold',
-    marginBottom: 10,
+    marginBottom: scaleHeight(10),
   },
   error: {
-    fontSize: 14,
+    fontSize: scaleFont(14),
     color: 'red',
     textAlign: 'center',
-    marginBottom: 16,
+    marginBottom: scaleHeight(16),
   },
 });
 

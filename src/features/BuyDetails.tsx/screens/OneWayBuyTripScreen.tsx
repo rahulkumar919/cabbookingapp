@@ -9,7 +9,7 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import loginpage from '@/assets/images/confirmationpage.png';
 import BuyHeaderSection from '@/components/BuyHeader';
@@ -25,6 +25,7 @@ import {
 import { CabOption } from '@/services/booking/searchCabs';
 import { scaleWidth } from '@/shared/theme/scaling.constant';
 import PaymentMethodModal from '@/components/PaymentMethodModal'; // 🟢 Reusable Modal Component
+import ThemedView from '@/components/themed/ThemedView';
 
 export default function OneWayBuyTripScreen() {
   const route = useRoute<any>();

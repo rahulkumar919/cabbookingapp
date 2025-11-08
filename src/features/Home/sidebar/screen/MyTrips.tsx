@@ -1,7 +1,7 @@
 // src/screens/MyTripScreen.tsx
 import React, { useEffect, useState } from 'react';
 import { StatusBar, StyleSheet } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import BuyHeaderSection from '@/components/BuyHeader';
 
@@ -10,6 +10,8 @@ import { handleApiError } from '@/shared/utils/errorHandler.utils';
 import { Booking, getMyBookings } from '@/services/booking/getBooking';
 import TripMain from '../component/TripComponent/TripMain';
 import customColors from '@/shared/theme/style.constant';
+import ThemedView from '@/components/themed/ThemedView';
+import { scaleWidth, scaleFont } from '@/shared/theme/scaling.constant';
 
 export default function MyTripScreen() {
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -78,11 +80,11 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.6)',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 30,
+    paddingHorizontal: scaleWidth(30),
   },
   errorText: {
     color: '#fff',
-    fontSize: 16,
+    fontSize: scaleFont(16),
     textAlign: 'center',
   },
 });

@@ -2,16 +2,15 @@ import { EvilIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import {
-  ThemedText,
-  ThemedTouchable,
-} from '../../../../components/themed';
+
 import {
   scaleFont,
   scaleHeight,
   scaleWidth,
 } from '../../../../shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedTouchable from '@/components/themed/TouchableOpacity';
 
 interface ProceedButtonProps {
   text?: string;
@@ -47,7 +46,7 @@ const styles = StyleSheet.create({
     paddingVertical: scaleHeight(8),
     paddingHorizontal: scaleWidth(20), // add some horizontal padding
     marginTop: scaleHeight(30),
-    alignSelf: 'flex-start', // ✅ ensures button does NOT stretch full width
+    alignSelf: 'flex-start', // ensures button does NOT stretch full width
   },
   text: {
     color: '#000000',
@@ -56,6 +55,6 @@ const styles = StyleSheet.create({
     marginRight: scaleWidth(8),
   },
   icon: {
-    marginTop: 0, // aligned with text baseline
+    marginTop: scaleHeight(0), // aligned with text baseline
   },
 });

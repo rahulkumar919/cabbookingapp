@@ -1,9 +1,8 @@
-import {
-  ThemedInput,
-  ThemedText,
-  ThemedTouchable,
-  ThemedView,
-} from '@/components/themed';
+
+import ThemedInput from '@/components/themed/ThemedInput';
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedView from '@/components/themed/ThemedView';
+import ThemedTouchable from '@/components/themed/TouchableOpacity';
 import {
   scaleFont,
   scaleHeight,
@@ -193,7 +192,7 @@ const styles = StyleSheet.create({
   flagImage: {
     width: scaleWidth(22),
     height: scaleHeight(16),
-    borderRadius: 3,
+    borderRadius: scaleWidth(3),
   },
   dialCode: {
     fontSize: scaleFont(15),

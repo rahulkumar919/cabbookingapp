@@ -1,9 +1,8 @@
-import {
-  ThemedInput,
-  ThemedText,
-  ThemedTouchable,
-  ThemedView,
-} from '@/components/themed';
+
+import ThemedInput from '@/components/themed/ThemedInput';
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedView from '@/components/themed/ThemedView';
+import ThemedTouchable from '@/components/themed/TouchableOpacity';
 import {
   scaleFont,
   scaleHeight,

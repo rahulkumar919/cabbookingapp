@@ -1,12 +1,13 @@
 import React from 'react';
 import { KeyboardAvoidingView, StatusBar, StyleSheet } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 import HeaderSection from '../component/HeaderSection';
 import ProfileImageSection from '../component/ProfileImageSection';
 import FormSection from '../component/FormSection';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import { scaleHeight } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
+import ThemedView from '@/components/themed/ThemedView';
 
 
 

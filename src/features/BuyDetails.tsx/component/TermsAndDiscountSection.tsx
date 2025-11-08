@@ -154,8 +154,6 @@ const styles = StyleSheet.create({
     // backgroundColor: '#fff',
     padding: scaleWidth(16),
     borderRadius: scaleWidth(8),
-
-
   },
   heading: {
     fontSize: scaleFont(22),
@@ -164,21 +162,17 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#000',
     alignSelf: 'center',
-    marginVertical:scaleHeight(15)
-
+    marginVertical: scaleHeight(15)
   },
-    heading2: {
+  heading2: {
     fontSize: scaleFont(18),
     fontWeight: '400',
     color: '#000',
     borderBottomWidth: 1,
     borderBottomColor: '#000',
     alignSelf: 'center',
-
   },
-
-
-    heading3: {
+  heading3: {
     fontSize: scaleFont(15),
     // fontWeight: '700',
     color: '#000',
@@ -191,11 +185,11 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(16),
   },
   yellowText: {
-        alignSelf: 'center',
+    alignSelf: 'center',
     color: customColors.main,
     fontWeight: '600',
     marginTop: scaleHeight(10),
-        fontSize: scaleFont(18),
+    fontSize: scaleFont(18),
   },
   optionContainer: {
     marginTop: scaleHeight(10),
@@ -211,18 +205,16 @@ const styles = StyleSheet.create({
     fontSize: scaleFont(15),
   },
   couponRow: {
-    borderWidth:scaleWidth(2),
-    borderColor:customColors.main,
+    borderWidth: scaleWidth(2),
+    borderColor: customColors.main,
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: scaleHeight(8),
-    borderRadius:scaleWidth(30)
+    borderRadius: scaleWidth(30)
   },
   couponInput: {
     flex: 1,
-
-
-    borderRadius: 6,
+    borderRadius: scaleWidth(6),
     paddingHorizontal: scaleWidth(10),
     paddingVertical: scaleHeight(6),
     color: '#000',
@@ -231,10 +223,9 @@ const styles = StyleSheet.create({
     backgroundColor: customColors.main,
     paddingVertical: scaleHeight(10),
     paddingHorizontal: scaleWidth(36),
-    margin:scaleHeight(4),
-    borderRadius:  scaleWidth(30),
+    margin: scaleHeight(4),
+    borderRadius: scaleWidth(30),
     marginLeft: scaleWidth(10),
-    
   },
   applyText: {
     color: '#000',
@@ -251,7 +242,7 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 1,
     borderColor: '#000',
-    borderRadius: 6,
+    borderRadius: scaleWidth(6),
     paddingHorizontal: scaleWidth(10),
     paddingVertical: scaleHeight(8),
     color: '#000',
@@ -272,7 +263,7 @@ const styles = StyleSheet.create({
   },
   checkbox: {
     width: scaleWidth(20),
-    height: scaleWidth(20),
+    height: scaleHeight(20),
     borderWidth: 1,
     borderColor: customColors.main,
     justifyContent: 'center',

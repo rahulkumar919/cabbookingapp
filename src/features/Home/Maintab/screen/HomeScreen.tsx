@@ -99,12 +99,19 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, position: "relative", paddingHorizontal: scaleWidth(16) },
   background: { flex: 1, width: "100%", height: "100%" },
-  drawer: { position: "absolute", top: 0, left: 0, bottom: 0, width: width * 0.8, zIndex: 20 },
+  drawer: { 
+    position: "absolute", 
+    top: 0, 
+    left: 0, 
+    bottom: 0, 
+    width: scaleWidth(width * 0.8), 
+    zIndex: 20 
+  },
   overlay: {
     position: "absolute",
     top: 0,
-    left: width * 0.8,
-    width: width * 0.2,
+    left: scaleWidth(width * 0.8),
+    width: scaleWidth(width * 0.2),
     height: "100%",
     backgroundColor: "rgba(0,0,0,0.3)",
     zIndex: 15,

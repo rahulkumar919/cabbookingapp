@@ -1,4 +1,6 @@
-import { ThemedText, ThemedView } from '@/components/themed';
+
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedView from '@/components/themed/ThemedView';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 import React, { JSX, useState } from 'react';
@@ -135,8 +137,8 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     backgroundColor: '#fff',
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
+    borderTopLeftRadius: scaleWidth(16),
+    borderTopRightRadius: scaleWidth(16),
     padding: scaleWidth(16),
     height: '60%',
   },
@@ -149,7 +151,7 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     borderColor: '#ccc',
-    borderRadius: 8,
+    borderRadius: scaleWidth(8),
     paddingHorizontal: scaleWidth(10),
     paddingVertical: scaleHeight(8),
   },
@@ -175,7 +177,7 @@ const styles = StyleSheet.create({
   },
   dot: {
     width: scaleWidth(16),
-    height: scaleWidth(16),
+    height: scaleHeight(16),
     borderRadius: scaleWidth(8),
   },
 });

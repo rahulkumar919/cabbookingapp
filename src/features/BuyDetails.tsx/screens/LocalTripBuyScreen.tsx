@@ -7,9 +7,9 @@ import {
   View,
   Text,
   Alert,
-  ActivityIndicator,
+
 } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import loginpage from '@/assets/images/confirmationpage.png';
 import BuyHeaderSection from '@/components/BuyHeader';
@@ -20,8 +20,9 @@ import PaymentSummaryCard from '../component/PaymentSummaryCard';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { createBooking, CreateBookingPayload } from '@/services/booking/createBooking';
 import { CabOption } from '@/services/booking/searchCabs';
-import { scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import PaymentMethodModal from '@/components/PaymentMethodModal'; // 🟢 Reusable Payment Modal
+import ThemedView from '@/components/themed/ThemedView';
 
 export default function LocalTripBuyScreen() {
   const route = useRoute<any>();
@@ -186,14 +187,42 @@ const styles = StyleSheet.create({
   background: { flex: 1, width: '100%', height: '100%' },
   headerFixed: {},
   scrollContainer: { flex: 1 },
-  content: { padding: 16 },
+  content: { padding: scaleWidth(16) },
   modal: { justifyContent: 'center', margin: 0 },
-  modalContent: { backgroundColor: '#fff', marginHorizontal: 30, borderRadius: 16, padding: 24, alignItems: 'center' },
-  modalTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 12 },
-  modalText: { fontSize: 15, textAlign: 'center', marginBottom: 20, color: '#444' },
-  modalButtons: { flexDirection: 'row', gap: 12, width: '100%' },
-  modalBtn: { flex: 1, paddingVertical: 14, borderRadius: 12, alignItems: 'center' },
+  modalContent: { 
+    backgroundColor: '#fff', 
+    marginHorizontal: scaleWidth(30), 
+    borderRadius: scaleWidth(16), 
+    padding: scaleWidth(24), 
+    alignItems: 'center' 
+  },
+  modalTitle: { 
+    fontSize: scaleFont(20), 
+    fontWeight: 'bold', 
+    marginBottom: scaleHeight(12) 
+  },
+  modalText: { 
+    fontSize: scaleFont(15), 
+    textAlign: 'center', 
+    marginBottom: scaleHeight(20), 
+    color: '#444' 
+  },
+  modalButtons: { 
+    flexDirection: 'row', 
+    gap: scaleWidth(12), 
+    width: '100%' 
+  },
+  modalBtn: { 
+    flex: 1, 
+    paddingVertical: scaleHeight(14), 
+    borderRadius: scaleWidth(12), 
+    alignItems: 'center' 
+  },
   cancelBtn: { backgroundColor: '#e0e0e0' },
   buyBtn: { backgroundColor: '#1976d2' },
-  btnText: { color: '#fff', fontWeight: '600', fontSize: 16 },
+  btnText: { 
+    color: '#fff', 
+    fontWeight: '600', 
+    fontSize: scaleFont(16) 
+  },
 });

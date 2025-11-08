@@ -1,4 +1,4 @@
-import { scaleFont, scaleHeight } from '@/shared/theme/scaling.constant';
+import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
@@ -49,14 +49,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: scaleHeight(20),
     backgroundColor: '#e0e0e0', // grey background
-    borderRadius: scaleHeight(30),
-    padding: scaleHeight(4),
+    borderRadius: scaleWidth(30),
+    padding: scaleWidth(4),
   },
   subTab: {
     flex: 1,
     alignItems: 'center',
     paddingVertical: scaleHeight(12),
-    borderRadius: scaleHeight(30),
+    borderRadius: scaleWidth(30),
   },
   activeSubTab: {
     backgroundColor: '#000',

@@ -1,12 +1,13 @@
 import React from 'react';
 import { StatusBar, StyleSheet } from 'react-native';
-import { ThemedView } from '@/components/themed';
+
 
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 
 import BuyHeaderSection from '@/components/BuyHeader';
 import ReferMain from '../component/ReferEarnComponent/ReferMain';
 import customColors from '@/shared/theme/style.constant';
+import ThemedView from '@/components/themed/ThemedView';
 
 
 

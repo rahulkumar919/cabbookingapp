@@ -1,8 +1,9 @@
-import {  ThemedView } from '@/components/themed';
+
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import FaqList from './FaqList';
+import ThemedView from '@/components/themed/ThemedView';
 
 
 

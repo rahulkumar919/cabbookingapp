@@ -1,16 +1,15 @@
 import { EvilIcons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, ActivityIndicator } from 'react-native';
-import {
-  ThemedText,
-  ThemedTouchable,
-} from '../../../../components/themed';
+
 import {
   scaleFont,
   scaleHeight,
   scaleWidth,
 } from '../../../../shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedTouchable from '@/components/themed/TouchableOpacity';
 
 interface StartButtonProps {
   text?: string;

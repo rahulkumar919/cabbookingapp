@@ -1,7 +1,7 @@
 // src/component/onewaytripdetail/OneWayBestPrice.tsx
 import React from 'react';
 import { ScrollView, StyleSheet, View, Text } from 'react-native';
-import { scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleFont, scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
 import { CabOption } from '@/services/booking/searchCabs';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -79,6 +79,6 @@ export default function OneWayBestPrice({ options }: Props) {
 
 const styles = StyleSheet.create({
   container: { paddingHorizontal: scaleWidth(16) },
-  empty: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
-  emptyText: { fontSize: 16, color: '#666' },
+  empty: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: scaleWidth(20) },
+  emptyText: { fontSize: scaleFont(16), color: '#666' },
 });

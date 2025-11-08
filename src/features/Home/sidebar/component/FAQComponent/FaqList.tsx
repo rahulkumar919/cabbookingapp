@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 
 interface SubItem {
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(16),
   },
   heading: {
-    fontSize: 18,
+    fontSize: scaleFont(18),
     // fontWeight: 'bold',
     color: '#000',
     marginBottom: scaleHeight(6),
@@ -61,13 +61,13 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(4),
   },
   bullet: {
-    fontSize: 18,
+    fontSize: scaleFont(18),
     color: '#000',
     marginRight: scaleWidth(8),
   },
   subText: {
     flex: 1,
-    fontSize: 15,
+    fontSize: scaleFont(15),
     color: '#333',
     flexWrap: 'wrap',
   },

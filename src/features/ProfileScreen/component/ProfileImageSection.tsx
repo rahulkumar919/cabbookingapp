@@ -1,4 +1,4 @@
-import { ThemedText } from '@/components/themed';
+
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import React, { useState } from 'react';
 import { Image, Modal, StyleSheet, TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native';
@@ -6,6 +6,7 @@ import * as ImagePicker from 'expo-image-picker';
 import profileimage from "@/assets/images/profileimageupload.png";
 import { AntDesign, MaterialCommunityIcons } from '@expo/vector-icons';
 import customColors from '@/shared/theme/style.constant';
+import ThemedText from '@/components/themed/ThemedText';
 
 export default function ProfileImageSection() {
   const [modalVisible, setModalVisible] = useState(false);
@@ -114,7 +115,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: '#FFFFFF',
     width: scaleWidth(100),
-    height: scaleWidth(100),
+    height: scaleHeight(100),
     borderRadius: scaleWidth(60),
     backgroundColor: customColors.main,
     justifyContent: 'center',
@@ -125,7 +126,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     right: scaleWidth(130),
     width: scaleWidth(35),
-    height: scaleWidth(35),
+    height: scaleHeight(35),
     borderRadius: scaleWidth(20),
     backgroundColor: '#ff0015df',
     justifyContent: 'center',
@@ -140,7 +141,7 @@ const styles = StyleSheet.create({
   modalContainer: {
     width: scaleWidth(300),
     backgroundColor: '#FFFFFF',
-    borderRadius: 10,
+    borderRadius: scaleWidth(10),
     padding: scaleWidth(20),
     alignItems: 'center',
   },
@@ -163,7 +164,7 @@ const styles = StyleSheet.create({
   image: {
     marginTop: scaleHeight(10),
     width: scaleWidth(90),
-    height: scaleWidth(90),
+    height: scaleHeight(90),
     borderRadius: scaleWidth(45),
   },
 });

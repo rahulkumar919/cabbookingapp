@@ -1,4 +1,5 @@
-import { ThemedText } from '@/components/themed';
+
+import ThemedText from '@/components/themed/ThemedText';
 import {
   scaleFont,
   scaleHeight,
@@ -34,14 +35,12 @@ export default function HeaderSection() {
     </View>
   );
 }
-
 const styles = StyleSheet.create({
   headerContainer: {
     paddingTop: scaleHeight(30), // reduced top space
     paddingBottom: scaleHeight(80), // increased bottom space
     paddingHorizontal: scaleWidth(20),
     backgroundColor: customColors.main,
-
     justifyContent: 'center',
   },
   topRow: {

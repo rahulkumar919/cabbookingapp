@@ -1,4 +1,5 @@
-import { ThemedText } from '@/components/themed';
+
+import ThemedText from '@/components/themed/ThemedText';
 import {
   scaleFont,
   scaleHeight,
@@ -41,7 +42,6 @@ const styles = StyleSheet.create({
     paddingBottom: scaleHeight(80), // increased bottom space
     paddingHorizontal: scaleWidth(20),
     backgroundColor: customColors.main,
-
     justifyContent: 'center',
   },
   topRow: {

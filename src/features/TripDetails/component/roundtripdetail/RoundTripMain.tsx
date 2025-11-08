@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import BestPrice from './BestPrice';
 import TollState from './TollState';
-import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 import { SearchCabsResponse } from '@/services/booking/searchCabs';
 
@@ -50,18 +50,17 @@ export default function RoundTripMain({ searchResult }: Props) {
     </View>
   );
 }
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'white',
     paddingHorizontal: scaleWidth(16),
-    borderTopLeftRadius: 45,
-    borderTopRightRadius: 45,
+    borderTopLeftRadius: scaleWidth(45),
+    borderTopRightRadius: scaleWidth(45),
     shadowColor: '#000',
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
-    shadowRadius: 8,
+    shadowRadius: scaleWidth(8),
     elevation: 5,
   },
   tabContainer: {
@@ -73,7 +72,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: scaleHeight(12),
     marginHorizontal: scaleWidth(5),
-    borderRadius: 30,
+    borderRadius: scaleWidth(30),
     borderWidth: 1,
     borderColor: 'black',
     backgroundColor: '#fff',
@@ -85,8 +84,10 @@ const styles = StyleSheet.create({
   tabText: {
     color: 'grey',
     fontWeight: 'bold',
+    fontSize: scaleFont(14),
   },
   activeTabText: {
     color: 'black',
+    fontSize: scaleFont(14),
   },
 });

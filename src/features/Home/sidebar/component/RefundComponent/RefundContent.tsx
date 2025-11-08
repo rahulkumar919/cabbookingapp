@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 
 interface BulletPoint {
@@ -60,16 +60,15 @@ const styles = StyleSheet.create({
     paddingVertical: scaleHeight(20),
   },
   title: {
-  fontSize: 30,
-  fontFamily: 'Inter-Light', // or 'Inter' if using Expo Google Fonts
-  fontStyle: 'italic',       // proper way to make it italic
-  color: '#000',
-  textAlign: 'left',
-  marginBottom: scaleHeight(10),
-},
-
+    fontSize: scaleFont(30),
+    fontFamily: 'Inter-Light',
+    fontStyle: 'italic',
+    color: '#000',
+    textAlign: 'left',
+    marginBottom: scaleHeight(10),
+  },
   lastUpdated: {
-    fontSize: 14,
+    fontSize: scaleFont(14),
     color: '#666',
     textAlign: 'center',
     marginBottom: scaleHeight(20),
@@ -78,15 +77,15 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(20),
   },
   heading: {
-    fontSize: 18,
+    fontSize: scaleFont(18),
     fontWeight: '600',
     color: '#000',
     marginBottom: scaleHeight(6),
   },
   paragraph: {
-    fontSize: 15,
+    fontSize: scaleFont(15),
     color: '#333',
-    lineHeight: 22,
+    lineHeight: scaleHeight(22),
     marginLeft: scaleWidth(10),
     marginBottom: scaleHeight(6),
     textAlign: 'justify',
@@ -98,13 +97,13 @@ const styles = StyleSheet.create({
     marginBottom: scaleHeight(4),
   },
   bullet: {
-    fontSize: 16,
+    fontSize: scaleFont(16),
     color: '#000',
     marginRight: scaleWidth(8),
   },
   bulletText: {
     flex: 1,
-    fontSize: 15,
+    fontSize: scaleFont(15),
     color: '#333',
     flexWrap: 'wrap',
   },

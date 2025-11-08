@@ -7,7 +7,7 @@ import {
   View,
   Alert,
 } from "react-native";
-import { ThemedText, ThemedView } from "@/components/themed";
+
 import { scaleFont, scaleHeight, scaleWidth } from "@/shared/theme/scaling.constant";
 import { Entypo, Feather, FontAwesome5 } from "@expo/vector-icons";
 import { Icon } from "react-native-paper";
@@ -17,6 +17,8 @@ import { useAuthStore } from "@/shared/store/useAuthStore";
 import { updateProfile } from "@/services/user/updateprofile"; // Uses PUT + updateUserLocally
 import { showError, showSuccess } from "@/shared/utils/toast.utils";
 import customColors from "@/shared/theme/style.constant";
+import ThemedText from "@/components/themed/ThemedText";
+import ThemedView from "@/components/themed/ThemedView";
 
 export default function FormSection() {
   const { user } = useAuthStore(); // Only read user
@@ -169,13 +171,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#FFFFFF",
-    borderTopLeftRadius: 70,
-    borderTopRightRadius: 70,
+    borderTopLeftRadius: scaleWidth(70),
+    borderTopRightRadius: scaleWidth(70),
     marginTop: -scaleHeight(50),
     shadowColor: "#000",
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.1,
-    shadowRadius: 8,
+    shadowRadius: scaleWidth(8),
     elevation: 5,
     paddingHorizontal: scaleWidth(30),
   },
@@ -185,8 +187,8 @@ const styles = StyleSheet.create({
     right: scaleWidth(30),
     zIndex: 100,
     backgroundColor: "white",
-    padding: 8,
-    borderRadius: 20,
+    padding: scaleWidth(8),
+    borderRadius: scaleWidth(20),
     elevation: 5,
   },
   scrollContent: {

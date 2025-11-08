@@ -50,13 +50,13 @@ const styles = StyleSheet.create({
   priceStrip: {
     flexDirection: 'row',
     backgroundColor: '#000',
-    // borderRadius: scaleWidth(8),
+    borderRadius: scaleWidth(8),
     paddingHorizontal: scaleWidth(15),
     paddingVertical: scaleHeight(8),
     alignItems: 'center',
     justifyContent: 'center',
     gap: scaleWidth(10),
-    width:'100%'
+    width: '100%'
   },
   newPrice: {
     color: customColors.white, // yellow

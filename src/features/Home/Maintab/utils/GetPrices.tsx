@@ -1,10 +1,12 @@
 // src/components/GetPrices.tsx
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { ThemedTouchable, ThemedText } from '@/components/themed';
+
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import { EvilIcons } from '@expo/vector-icons';
 import customColors from '@/shared/theme/style.constant';
+import ThemedTouchable from '@/components/themed/TouchableOpacity';
+import ThemedText from '@/components/themed/ThemedText';
 
 interface GetPricesProps {
   text?: string;
@@ -31,6 +33,13 @@ const styles = StyleSheet.create({
     marginTop: scaleHeight(10),
     alignSelf: 'center',
   },
-  text: { color: '#000', fontSize: scaleFont(18), fontWeight: '400', marginRight: scaleWidth(8) },
-  icon: { marginTop: 0 },
+  text: { 
+    color: '#000', 
+    fontSize: scaleFont(18), 
+    fontWeight: '400', 
+    marginRight: scaleWidth(8) 
+  },
+  icon: { 
+    marginTop: scaleHeight(0) 
+  },
 });

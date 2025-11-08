@@ -1,4 +1,6 @@
-import { ThemedText, ThemedTouchable } from '@/components/themed';
+
+import ThemedText from '@/components/themed/ThemedText';
+import ThemedTouchable from '@/components/themed/TouchableOpacity';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
 
