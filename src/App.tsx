@@ -96,11 +96,14 @@ const init = async () => {
   if (!ready) {
     return (
       <View style={styles.splashContainer}>
-        <Animated.Image
-          source={require('@/assets/images/logo-bazar.png')}
-          style={[styles.logo, { opacity, transform: [{ scale }] }]}
-          resizeMode="contain"
-        />
+<Animated.Image
+  source={require('@/assets/images/splash-1242.png')}  // ← Use splash image
+  style={[
+    styles.logo,
+    { opacity, transform: [{ scale }] }
+  ]}
+  resizeMode="contain"
+/>
       </View>
     );
   }
@@ -127,7 +130,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logo: {
-    width: 200,
-    height: 200,
+    width: '60%',
+    aspectRatio: 1,        // ← Forces perfect square
+    maxWidth: 300,
+    maxHeight: 300,
   },
 });

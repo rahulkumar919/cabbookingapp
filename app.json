@@ -4,9 +4,9 @@
     "slug": "taxi-bazar",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./src/assets/images/taxi-bazar-logo-1024.png",
+"icon": "./src/assets/images/app-icon-1024.png",
     "splash": {
-      "image": "./src/assets/images/logo-bazar.png",
+"image": "./src/assets/images/splash-1242.png",
       "resizeMode": "contain",
       "backgroundColor": "#000000"
     },
@@ -15,7 +15,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./src/assets/images/taxi-bazar-logo-1024.png",
+"foregroundImage": "./src/assets/images/app-icon-1024.png",
         "backgroundColor": "#000000"
       },
       "edgeToEdgeEnabled": true,
