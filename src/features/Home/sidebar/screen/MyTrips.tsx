@@ -1,64 +1,74 @@
 // src/screens/MyTripScreen.tsx
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { StatusBar, StyleSheet, Text } from 'react-native';
 
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import BuyHeaderSection from '@/components/BuyHeader';
-
 import { handleApiError } from '@/shared/utils/errorHandler.utils';
-
-import TripMain from '../component/TripComponent/TripMain';
 import customColors from '@/shared/theme/style.constant';
 import ThemedView from '@/components/themed/ThemedView';
 import { scaleWidth, scaleFont } from '@/shared/theme/scaling.constant';
-import { Booking, getAllBookings } from '@/services/booking/getBooking';
+import { Booking, getAllBookings, Pagination } from '@/services/booking/getBooking';
+import TripMain from '../component/TripComponent/TripMain';
 
 export default function MyTripScreen() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [pagination, setPagination] = useState<Pagination | null>(null);
 
-  // ------------------------------------------------------------------
-  // 1. Fetch bookings on mount
-  // ------------------------------------------------------------------
-  useEffect(() => {
-    const fetchBookings = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const response = await getAllBookings({
-          // you can add filters here, e.g.
-          // status: ['PENDING','CONFIRMED'],
-          // page: 1, limit: 20,
-        });
+  const fetchBookings = useCallback(async (page = 1) => {
+    try {
+      if (page === 1) setLoading(true);
+      else setLoadingMore(true);
+      setError(null);
+
+      const response = await getAllBookings({
+        sortBy: '-createdAt',
+        page,
+        limit: 10,
+      });
+
+      if (page === 1) {
         setBookings(response.data);
-        console.log(response, "---------------");
-      } catch (err: any) {
-        const friendly = handleApiError(err);
-        setError(friendly);
-      } finally {
-        setLoading(false);
+      } else {
+        setBookings(prev => [...prev, ...response.data]);
       }
-    };
 
-    fetchBookings();
+      setPagination(response.pagination);
+    } catch (err: any) {
+      const friendly = handleApiError(err);
+      setError(friendly);
+    } finally {
+      setLoading(false);
+      setLoadingMore(false);
+    }
   }, []);
 
-  // ------------------------------------------------------------------
-  // 2. Render
-  // ------------------------------------------------------------------
+  useEffect(() => {
+    fetchBookings(1);
+  }, [fetchBookings]);
+
+  const loadMore = () => {
+    if (!loadingMore && pagination?.hasNextPage) {
+      fetchBookings((pagination?.currentPage || 1) + 1);
+    }
+  };
+
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>
       <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
-
       <ThemedView style={styles.container}>
         <BuyHeaderSection screen="MyTrip" cars="" subtitle="Local" />
-
-        {/* Pass data down */}
-        <TripMain bookings={bookings} loading={loading} />
+        <TripMain
+          bookings={bookings}
+          loading={loading}
+          loadingMore={loadingMore}
+          onLoadMore={loadMore}
+        />
       </ThemedView>
 
-      {/* Optional global error UI */}
       {error && (
         <ThemedView style={styles.errorOverlay}>
           <Text style={styles.errorText}>{error}</Text>
@@ -68,7 +78,6 @@ export default function MyTripScreen() {
   );
 }
 
-/* ────── Styles ────── */
 const styles = StyleSheet.create({
   container: {
     flex: 1,

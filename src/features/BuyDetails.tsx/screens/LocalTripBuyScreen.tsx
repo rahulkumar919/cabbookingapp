@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
-import loginpage from '@/assets/images/confirmationpage.png';
+import loginpage from '@/assets/images/buyscrrenbackground.jpeg';
 import BuyHeaderSection from '@/components/BuyHeader';
 import TripPriceCard from '../component/TripPriceCard';
 import FrequentRiderPlanCard from '../component/FrequentRiderCard';

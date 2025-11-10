@@ -1,28 +1,26 @@
 {
   "expo": {
     "name": "joincab",
-    "slug": "joincab",
+    "slug": "taxi-bazar",
     "version": "1.0.0",
     "orientation": "portrait",
-"icon": "./src/assets/images/app-icon-1024.png",
+    "icon": "./src/assets/images/app-icon-1024.png",
     "splash": {
-"image": "./src/assets/images/splash-1242.png",
+      "image": "./src/assets/images/splash-1242.png",
       "resizeMode": "contain",
       "backgroundColor": "#000000"
     },
     "ios": {
-     "bundleIdentifier": "com.joincab.joincabrider"
+      "bundleIdentifier": "com.joincab.joincabrider"
     },
     "android": {
       "adaptiveIcon": {
-"foregroundImage": "./src/assets/images/app-icon-1024.png",
+        "foregroundImage": "./src/assets/images/app-icon-1024.png",
         "backgroundColor": "#000000"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "package": "com.joincab.joincabrider",
-
-
       "versionCode": 1,
       "googleServicesFile": "./google-services.json"
     },
@@ -33,6 +31,7 @@
       "eas": {
         "projectId": "6bb98c79-c815-4756-a9d4-ee915facee61"
       }
-    }
+    },
+    "owner": "chetansingh14"
   }
 }

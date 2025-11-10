@@ -218,10 +218,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderColor: '#999',
+    borderColor: '#000000',
     paddingVertical: scaleHeight(8),
   },
-  inputText: { fontSize: scaleFont(18), fontWeight: '700', color: '#333' },
+  inputText: { fontSize: scaleFont(20), fontWeight: 'bold', color: '#000000da'  },
   addCityButton: {
     flexDirection: 'row',
     alignItems: 'center',

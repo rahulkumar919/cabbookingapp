@@ -1,26 +1,36 @@
 {
   "project_info": {
-    "project_number": "869702217365",
-    "project_id": "taxibazar-d45c2",
-    "storage_bucket": "taxibazar-d45c2.firebasestorage.app"
+    "project_number": "820719574",
+    "project_id": "ajbike-3c68d",
+    "storage_bucket": "ajbike-3c68d.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:869702217365:android:dfca727ce6d971a6f2f59c",
+        "mobilesdk_app_id": "1:820719574:android:6b338900d5a433f20dfe77",
         "android_client_info": {
-          "package_name": "com.taxibazar.app"
+          "package_name": "com.joincab.joincabrider"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "820719574-8c76drvjnvevkqmq25c4rtai2nlp1t4f.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyBfv6-h37DTo3jdqv8DdDq_FoLAOXDNksw"
+          "current_key": "AIzaSyD0H-pBG_A8ZmxmbVm2IpFSmq3JB5uChdU"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "820719574-8c76drvjnvevkqmq25c4rtai2nlp1t4f.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
