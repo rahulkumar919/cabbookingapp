@@ -1,7 +1,9 @@
 import { axiosInstance } from "@/shared/api/axiosInstance";
 import { handleApiError } from "@/shared/utils/errorHandler.utils";
 
-// === Enums (based on your backend) ===
+/* -------------------------------------------------------------------------- */
+/*                                 ENUMS                                      */
+/* -------------------------------------------------------------------------- */
 export enum BookingStatus {
   PENDING = "PENDING",
   CONFIRMED = "CONFIRMED",
@@ -14,16 +16,27 @@ export enum BookingType {
   ONE_WAY = "ONE_WAY",
   ROUND_TRIP = "ROUND_TRIP",
   HOURLY = "HOURLY",
+  AIRPORT_PICKUP = "AIRPORT_PICKUP",
+  AIRPORT_DROP = "AIRPORT_DROP",
 }
 
-// === Types ===
+/* -------------------------------------------------------------------------- */
+/*                               LABEL MAP                                    */
+/* -------------------------------------------------------------------------- */
+export const BOOKING_TYPE_LABELS: Record<string, string> = {
+  ONE_WAY: "One Way Trip",
+  ROUND_TRIP: "Round Trip",
+  HOURLY: "Hourly Rental",
+  AIRPORT_PICKUP: "Airport Pickup",
+  AIRPORT_DROP: "Airport Drop",
+};
+
+/* -------------------------------------------------------------------------- */
+/*                                 TYPES                                      */
+/* -------------------------------------------------------------------------- */
 export interface Location {
   city: string;
   address: string;
-  coordinates: {
-    type: "Point";
-    coordinates: [number, number]; // [longitude, latitude]
-  };
 }
 
 export interface PassengerDetails {
@@ -37,55 +50,58 @@ export interface FareDetails {
   bookingType: string;
   baseFare: number;
   distance: number;
-  nightCharges: number;
-  isNightTime: boolean;
+  nightCharges?: number;
+  isNightTime?: boolean;
   subtotal: number;
   gst: number;
   gstRate: string;
   totalFare: number;
   finalAmount: number;
-  perKmRate: number;
-  tollCharges: number;
-  parkingCharges: number;
-  driverAllowance: number;
-  discountAmount: number;
+  perKmRate?: number;
+  estimatedTravelTime?: string;
+  extraKm?: number;
+  extraKmCharge?: number;
+  tollCharges?: number;
+  stateTax?: number;
+  parkingCharges?: number;
+  driverAllowance?: number;
+  discountAmount?: number;
+  addOnsTotal?: number;
+  minFareApplied?: boolean;
+  duration?: any | null;
 }
 
-export interface VehiclePopulated {
+export interface Payment {
   _id: string;
-  type: string;
-  modelName: string;
-  licensePlate: string;
-  color: string;
+  amount: number;
+  status: "PENDING" | "COMPLETED" | "FAILED";
+  method: "RAZORPAY" | "UPI" | "CASH";
 }
 
 export interface Booking {
   _id: string;
-  id: string;
   userId: string;
-  bookingType: BookingType;
+  bookingType: BookingType | "AIRPORT_DROP" | "ROUND_TRIP"; // backend sends strings
   status: BookingStatus;
   pickupLocation: Location;
-  dropLocation?: Location;
-  startDateTime: string;
+  dropLocation: Location;
+  startDateTime: string;               // ISO string
   endDateTime?: string | null;
-  vehicleType: string;
+  vehicleType: string;                 // SEDAN, SUV, HATCHBACK, PREMIUM_SEDAN …
   driverId?: string | null;
-  vehicleId?: VehiclePopulated | null;
+  vehicleId?: string | null;
   passengerDetails: PassengerDetails;
   fareDetails: FareDetails;
-  paymentStatus: string;
-  paymentMethod: string;
+  paymentId: Payment;
   cancellation?: any | null;
   rating?: number | null;
   trip?: any | null;
   specialRequests: string[];
   notes?: string | null;
+  addOnServices: any[];
   createdAt: string;
   updatedAt: string;
-  bookingId: string;
-  tripDurationMinutes?: number | null;
-  __v: number;
+  bookingId: string;                   // e.g. "BKMHSWPV1FYNQP"
 }
 
 export interface Pagination {
@@ -97,54 +113,49 @@ export interface Pagination {
   hasPrevPage: boolean;
 }
 
-export interface GetMyBookingsResponse {
+export interface GetAllBookingsResponse {
   success: boolean;
   message: string;
   data: Booking[];
   pagination: Pagination;
 }
 
-// === Query Params Interface ===
-export interface GetMyBookingsParams {
-  status?: string | BookingStatus[]; // e.g., "CONFIRMED,CANCELLED" or array
-  bookingType?: BookingType;
-  sortBy?: string; // e.g., "-createdAt", "startDateTime"
+/* -------------------------------------------------------------------------- */
+/*                             QUERY PARAMS                                   */
+/* -------------------------------------------------------------------------- */
+export interface GetAllBookingsParams {
+  status?: BookingStatus | BookingStatus[];
+  bookingType?: BookingType | string;
+  sortBy?: string;      // e.g. "-createdAt"
   page?: number;
   limit?: number;
 }
 
-// === Service Function ===
-export const getMyBookings = async (params: GetMyBookingsParams = {}): Promise<GetMyBookingsResponse> => {
+/* -------------------------------------------------------------------------- */
+/*                               SERVICE                                      */
+/* -------------------------------------------------------------------------- */
+export const getAllBookings = async (
+  params: GetAllBookingsParams = {}
+): Promise<GetAllBookingsResponse> => {
   try {
-    // Build query string manually to match backend expectations
-    const queryParams = new URLSearchParams();
+    const query = new URLSearchParams();
 
     if (params.status) {
-      const statusStr = Array.isArray(params.status)
-        ? params.status.join(',')
-        : params.status;
-      queryParams.append('status', statusStr);
+      const s = Array.isArray(params.status) ? params.status.join(",") : params.status;
+      query.append("status", s);
     }
+    if (params.bookingType) query.append("bookingType", params.bookingType as string);
+    if (params.sortBy) query.append("sortBy", params.sortBy);
+    if (params.page !== undefined) query.append("page", params.page.toString());
+    if (params.limit !== undefined) query.append("limit", params.limit.toString());
 
-    if (params.bookingType) {
-      queryParams.append('bookingType', params.bookingType);
-    }
+    const url = `/bookings/getAllBookings${query.toString() ? `?${query.toString()}` : ""}`;
 
-    if (params.sortBy) {
-      queryParams.append('sortBy', params.sortBy);
-    }
+    const response = await axiosInstance.get<GetAllBookingsResponse>(url, {
+      // The token you showed in Postman – keep it in the interceptor or pass manually
+      // headers: { Authorization: `Bearer ${YOUR_TOKEN}` },
+    });
 
-    if (params.page !== undefined) {
-      queryParams.append('page', params.page.toString());
-    }
-
-    if (params.limit !== undefined) {
-      queryParams.append('limit', params.limit.toString());
-    }
-
-    const url = `/user/getMyBookings${queryParams.toString() ? `?${queryParams.toString()}` : ''}`;
-
-    const response = await axiosInstance.get<GetMyBookingsResponse>(url);
     return response.data;
   } catch (error: any) {
     throw handleApiError(error);

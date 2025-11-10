@@ -4,7 +4,7 @@ import { storage } from "../utils/storage.utits";
 import { useAuthStore } from "../store/useAuthStore";
 
 // Base URL for all API requests
-export const apiUrl = "http://192.168.29.207:3000/api";////////////home
+export const apiUrl = "http://192.168.1.16:3000/api";////////////homer
 // export const apiUrl = "http://192.168.1.16:3000/api";
 //  export const apiUrl = "https://cabbazar-backend-production.up.railway.app/api"
 

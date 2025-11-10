@@ -1,3 +1,4 @@
+// src/component/TripComponent/TripList.tsx
 import React from 'react';
 import { View, Text, StyleSheet, Image } from 'react-native';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
@@ -11,7 +12,7 @@ interface Trip {
   image?: string;
   address?: string;
   dateTime?: string;
-  paymentStatus?: 'SUCCESS' | 'FAILED';
+  paymentStatus?: 'PENDING' | 'COMPLETED' | 'FAILED';
 }
 
 interface TripCardProps {
@@ -45,44 +46,39 @@ export default function TripCard({ trip }: TripCardProps) {
 
         {/* Right side - Info */}
         <View style={styles.rightSection}>
-          {/* <Text style={styles.carName}>{trip.carName || 'Swift Dzire'}</Text> */}
-              <View style={styles.leftaddSection}>
-                 <Text style={styles.address}>
-            {trip.address || 'Noida, Uttar Pradesh'}
-          </Text>
-          <Text style={styles.dateTime}>
-            {trip.dateTime || 'Oct 11, 2025, 06:00'}
-          </Text>
-              </View>
-         
-     
+          <View style={styles.leftaddSection}>
+            <Text style={styles.address}>
+              {trip.address || 'Noida, Uttar Pradesh'}
+            </Text>
+            <Text style={styles.dateTime}>
+              {trip.dateTime || 'Oct 11, 2025, 06:00'}
+            </Text>
+          </View>
         </View>
       </View>
 
       {/* Underline */}
+      <View style={styles.underline} />
 
-{/* Underline */}
-<View style={styles.underline} />
+      {/* Payment Status */}
+      <View style={styles.failed}>
+        <Text style={styles.paymentLabel}>Payment</Text>
+        <Text
+          style={[
+            styles.paymentStatus,
+            {
+              color:
+                trip.paymentStatus === 'FAILED' || trip.paymentStatus === 'PENDING'
+                  ? '#ff4444'
+                  : customColors.main,
+            },
+          ]}
+        >
+          {trip.paymentStatus || 'PENDING'}
+        </Text>
+      </View>
 
-<View style={styles.failed}>
-  <Text style={styles.paymentLabel}>Payment</Text>
-  <Text
-    style={[
-      styles.paymentStatus,
-      {
-        color:
-          trip.paymentStatus === 'FAILED'
-            ? 'red'
-            : customColors.main,
-      },
-    ]}
-  >
-    {trip.paymentStatus || 'FAILED'}
-  </Text>
-</View>
-
-<View style={styles.underline} />
-
+      <View style={styles.underline} />
     </View>
   );
 }
@@ -90,7 +86,7 @@ export default function TripCard({ trip }: TripCardProps) {
 const styles = StyleSheet.create({
   container: {
     marginTop: scaleHeight(20),
-    marginHorizontal: scaleWidth(10),
+
     backgroundColor: customColors.white,
   },
   tripIdText: {
@@ -122,17 +118,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: scaleWidth(4),
   },
   rightSection: {
-    // flex: 1,
+    flex: 1,
     justifyContent: 'flex-start',
+    marginLeft: scaleWidth(12),
   },
   leftaddSection: {
-    // flex: 1,
-    justifyContent: 'flex-end',
-  },
-  carName: {
-    fontSize: scaleFont(18),
-    fontWeight: 'bold',
-    color: '#000',
+    flex: 1,
   },
   address: {
     fontSize: scaleFont(14),

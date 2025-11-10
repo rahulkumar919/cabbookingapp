@@ -1,17 +1,17 @@
 // src/screens/MyTripScreen.tsx
 import React, { useEffect, useState } from 'react';
-import { StatusBar, StyleSheet } from 'react-native';
+import { StatusBar, StyleSheet, Text } from 'react-native';
 
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import BuyHeaderSection from '@/components/BuyHeader';
 
-
 import { handleApiError } from '@/shared/utils/errorHandler.utils';
-import { Booking, getMyBookings } from '@/services/booking/getBooking';
+
 import TripMain from '../component/TripComponent/TripMain';
 import customColors from '@/shared/theme/style.constant';
 import ThemedView from '@/components/themed/ThemedView';
 import { scaleWidth, scaleFont } from '@/shared/theme/scaling.constant';
+import { Booking, getAllBookings } from '@/services/booking/getBooking';
 
 export default function MyTripScreen() {
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -26,16 +26,16 @@ export default function MyTripScreen() {
       try {
         setLoading(true);
         setError(null);
-        const response = await getMyBookings({
+        const response = await getAllBookings({
           // you can add filters here, e.g.
-          // status: ['CONFIRMED','COMPLETED'],
+          // status: ['PENDING','CONFIRMED'],
           // page: 1, limit: 20,
         });
         setBookings(response.data);
-        console.log(response,"---------------")
+        console.log(response, "---------------");
       } catch (err: any) {
-        const friendly = handleApiError(err); // shows toast + returns message
-        setError('friendly');
+        const friendly = handleApiError(err);
+        setError(friendly);
       } finally {
         setLoading(false);
       }
@@ -61,8 +61,7 @@ export default function MyTripScreen() {
       {/* Optional global error UI */}
       {error && (
         <ThemedView style={styles.errorOverlay}>
-          {/* You can replace with a toast component */}
-          <Text style={styles.errorText}>{ error}</Text>
+          <Text style={styles.errorText}>{error}</Text>
         </ThemedView>
       )}
     </SafeAreaWrapper>

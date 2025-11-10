@@ -1,12 +1,12 @@
 // src/component/TripComponent/TripMain.tsx
 import React from 'react';
-import { ScrollView, StyleSheet, ActivityIndicator, Text } from 'react-native';
+import { ScrollView, StyleSheet, ActivityIndicator, Text, View } from 'react-native';
 
 import { scaleHeight, scaleWidth, scaleFont } from '@/shared/theme/scaling.constant';
 import TripCard from './TripList';
-import { Booking } from '@/services/booking/getBooking';
-import ThemedView from '@/components/themed/ThemedView';
 
+import ThemedView from '@/components/themed/ThemedView';
+import { Booking, BOOKING_TYPE_LABELS } from '@/services/booking/getBooking';
 
 interface Props {
   bookings: Booking[];
@@ -25,10 +25,13 @@ export default function TripMain({ bookings, loading }: Props) {
 
   return (
     <ThemedView style={styles.container}>
+
+      <View style={{ height: scaleHeight(20) }} />
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
+        
         {bookings.length === 0 ? (
           <Text style={styles.empty}>No trips found</Text>
         ) : (
@@ -38,13 +41,10 @@ export default function TripMain({ bookings, loading }: Props) {
               trip={{
                 id: booking.bookingId,
                 tripType:
-                  booking.bookingType === 'ONE_WAY'
-                    ? 'One Way Trip'
-                    : booking.bookingType === 'ROUND_TRIP'
-                    ? 'Round Trip'
-                    : 'Hourly Rental',
-                carType: `${booking.vehicleType} (AC) (4+1 seater)`, // adjust if you have real seats info
-                address: `${booking.pickupLocation.address} to ${booking.dropLocation?.address}`,
+                  BOOKING_TYPE_LABELS[booking.bookingType] ||
+                  booking.bookingType.replace('_', ' '),
+                carType: `${booking.vehicleType} (AC) (4+1 seater)`,
+                address: `${booking.pickupLocation.address} → ${booking.dropLocation.address}`,
                 dateTime: new Date(booking.startDateTime).toLocaleString('en-GB', {
                   day: 'numeric',
                   month: 'short',
@@ -52,8 +52,8 @@ export default function TripMain({ bookings, loading }: Props) {
                   hour: '2-digit',
                   minute: '2-digit',
                 }),
-                paymentStatus: booking.paymentStatus,
-                image: '', // you can add vehicle image later
+                paymentStatus: booking.paymentId.status as 'PENDING' | 'COMPLETED' | 'FAILED',
+                image: '',
               }}
             />
           ))
