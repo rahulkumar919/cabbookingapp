@@ -1,13 +1,13 @@
 // src/screens/OneWayTripScreen.tsx
-import React from 'react';
+import React, { useState } from 'react';
 import { StatusBar, StyleSheet } from 'react-native';
-
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
 import OneWayTripMain from '../component/onewaytripdetail/OneWayTripMain';
 import { SearchCabsResponse } from '@/services/booking/searchCabs';
 import customColors from '@/shared/theme/style.constant';
 import ThemedView from '@/components/themed/ThemedView';
+import ThemedText from '@/components/themed/ThemedText';
 
 type Props = {
   route: {
@@ -16,14 +16,26 @@ type Props = {
       fromCity?: string;
       toCity?: string;
       pickupDate?: string;
+      viaCities?: string[];
+      includeTolls?: boolean;
     };
   };
 };
 
 export default function OneWayTripScreen({ route }: Props) {
-  const { searchResult, fromCity, toCity, pickupDate } = route.params || {};
+  const {
+    searchResult,
+    fromCity,
+    toCity,
+    pickupDate,
+    viaCities = [],
+    includeTolls = true,
+  } = route.params || {};
 
-  const routeDisplay = fromCity && toCity ? `${fromCity} to ${toCity}` : 'Select cities';
+  const [currentResult, setCurrentResult] = useState(searchResult);
+
+  const itineraryParts = [fromCity, ...viaCities, toCity].filter(Boolean);
+  const routeDisplay = itineraryParts.length > 1 ? itineraryParts.join(' to ') : 'Select cities';
 
   const formatDate = (d?: string) => {
     if (!d) return '';
@@ -36,6 +48,7 @@ export default function OneWayTripScreen({ route }: Props) {
       hour12: false,
     });
   };
+
   const timeDisplay = formatDate(pickupDate);
 
   return (
@@ -48,11 +61,19 @@ export default function OneWayTripScreen({ route }: Props) {
           time={timeDisplay}
           subtitle="One Way Trip"
         />
-        {searchResult ? (
-          <OneWayTripMain searchResult={searchResult} />
+        {currentResult && fromCity && toCity && pickupDate ? (
+          <OneWayTripMain
+            searchResult={currentResult}
+            fromCity={fromCity}
+            toCity={toCity}
+            pickupDate={pickupDate}
+            viaCities={viaCities}
+            includeTolls={includeTolls}
+            onUpdateSearch={setCurrentResult}
+          />
         ) : (
           <ThemedView style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-            <ThemedView>No search results yet.</ThemedView>
+            <ThemedText>No search results yet.</ThemedText>
           </ThemedView>
         )}
       </ThemedView>
@@ -61,5 +82,5 @@ export default function OneWayTripScreen({ route }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: customColors.main, },
+  container: { flex: 1, backgroundColor: customColors.main },
 });

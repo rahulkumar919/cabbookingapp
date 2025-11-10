@@ -5,21 +5,11 @@ import { scaleFont, scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
 import { CabOption } from '@/services/booking/searchCabs';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-
-type RootStackParamList = {
-  OneWayBuyTripScreen: {
-    selectedOption: CabOption;
-    pickupDate: string;
-    fromCity: string;
-    toCity: string;
-  };
-};
 
 type Props = { options: CabOption[] };
 
 export default function OneWayBestPrice({ options }: Props) {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const { pickupDate, fromCity, toCity } = route.params || {};
 
@@ -34,6 +24,7 @@ export default function OneWayBestPrice({ options }: Props) {
       hour12: false,
     });
   };
+
   const pickupFormatted = formatDate(pickupDate);
 
   if (!options?.length) {
