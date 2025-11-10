@@ -7,6 +7,9 @@ export interface SearchCabsPayload {
   type: string;
   date?: string;
   startDateTime?: string;
+  endDateTime?: string;
+  viaCities?: string[];          // <-- NEW
+  includeTolls?: boolean;
   distance?: number;
   fromCoordinates?: { lat: number; lng: number };
   toCoordinates?: { lat: number; lng: number };

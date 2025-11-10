@@ -1,7 +1,6 @@
 // src/screens/RoundTripScreen.tsx
-import React from 'react';
+import React, { useState } from 'react';
 import { StatusBar, StyleSheet } from 'react-native';
-
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
 import HeaderSection from '@/components/Header';
 import RoundTripMain from '../component/roundtripdetail/RoundTripMain';
@@ -18,24 +17,31 @@ type Props = {
       toCity?: string;
       pickupDate?: string;
       returnDate?: string;
+      viaCities?: string[];
+      includeTolls?: boolean;
     };
   };
 };
 
 export default function RoundTripScreen({ route }: Props) {
-  const { searchResult, fromCity, toCity, pickupDate, returnDate } = route.params || {};
+  const {
+    searchResult,
+    fromCity,
+    toCity,
+    pickupDate,
+    returnDate,
+    viaCities = [],
+    includeTolls = true,
+  } = route.params || {};
 
-  // 🧠 Build readable route string
-  const routeDisplay =
-    fromCity && toCity
-      ? `${fromCity} → ${toCity} → ${fromCity}`
-      : 'Select cities';
+  const [currentResult, setCurrentResult] = useState(searchResult);
 
-  // 🧠 Format readable time string
+  const itineraryParts = [fromCity, ...viaCities, toCity].filter(Boolean);
+  const routeDisplay = itineraryParts.length > 1 ? itineraryParts.join(' → ') : 'Select cities';
+
   const formatDate = (dateString?: string) => {
     if (!dateString) return '';
-    const date = new Date(dateString);
-    return date.toLocaleString('en-IN', {
+    return new Date(dateString).toLocaleString('en-IN', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
@@ -45,30 +51,26 @@ export default function RoundTripScreen({ route }: Props) {
     });
   };
 
-  const pickupFormatted = formatDate(pickupDate);
-  const returnFormatted = formatDate(returnDate);
-  const timeDisplay =
-    pickupFormatted && returnFormatted
-      ? `${pickupFormatted} - ${returnFormatted}`
-      : '';
+  const timeDisplay = pickupDate && returnDate ? `${formatDate(pickupDate)} - ${formatDate(returnDate)}` : '';
 
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>
       <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
       <ThemedView style={styles.container}>
-        <HeaderSection
-          screen="RoundTrip"
-          countries={[routeDisplay]}
-          time={timeDisplay}
-          subtitle="Round Trip"
-        />
-
-        {searchResult ? (
-          <RoundTripMain searchResult={searchResult} />
+        <HeaderSection screen="RoundTrip" countries={[routeDisplay]} time={timeDisplay} subtitle="Round Trip" />
+        {currentResult ? (
+          <RoundTripMain
+            searchResult={currentResult}
+            fromCity={fromCity}
+            toCity={toCity}
+            pickupDate={pickupDate}
+            returnDate={returnDate}
+            viaCities={viaCities}
+            includeTolls={includeTolls}
+            onUpdateSearch={setCurrentResult}
+          />
         ) : (
-          <ThemedView
-            style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
-          >
+          <ThemedView style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
             <ThemedText>No search results yet.</ThemedText>
           </ThemedView>
         )}
@@ -78,8 +80,5 @@ export default function RoundTripScreen({ route }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: customColors.main,
-  },
+  container: { flex: 1, backgroundColor: customColors.main },
 });

@@ -1,50 +1,81 @@
-// BestPrice.tsx
+// src/component/roundtripdetail/TollState.tsx
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import {  scaleWidth } from '@/shared/theme/scaling.constant';
+import { scaleWidth } from '@/shared/theme/scaling.constant';
 import CarCard from '@/components/CarCard';
-import { cars } from '@/shared/utils/cities.utils';
+import { CabOption } from '@/services/booking/searchCabs';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
-// Define the Car interface
-interface Car {
-  id: number;
-  discount?: string;
-  type?: string;
-  name?: string;
-  priceCurrent?: string;
-  priceOld?: string;
-}
+type RootStackParamList = {
+  RoundTripBuyScreen: {
+    selectedOption: CabOption;
+    pickupDate: string;
+    returnDate: string;
+    fromCity: string;
+    toCity: string;
+  };
+};
 
-export default function TollState() {
-  // Typed state
+type Props = { options: CabOption[] };
 
+export default function TollState({ options }: Props) {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const route = useRoute<any>();
+  const { pickupDate, returnDate, fromCity, toCity } = route.params || {};
 
-  // Typed parameter for handleConfirm
-  const handleConfirm = (car: Car) => {
-    console.log('Confirmed car:', car.name);
-    // API integration can go here
+  const formatDate = (d?: string) => {
+    if (!d) return '';
+    return new Date(d).toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
   };
 
+  const pickupFormatted = formatDate(pickupDate);
+  const returnFormatted = formatDate(returnDate);
+
+  if (!options?.length) return null;
+
   return (
-    <ScrollView
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-      {cars.map((car) => (
+    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+      {options.map((opt, idx) => {
+        const fare = opt.fareDetails;
+        return (
           <CarCard
-                            car={car}
-                            navigationTargetConfirm="RoundTripBuyScreen"  // navigate on Confirm
-                                    navigationTargetModify="Home"       
-                              onConfirm={() => handleConfirm(car)}
-                          />
-      ))}
+            key={idx}
+            car={{
+              type: opt.displayName,
+              model: opt.modelExamples?.join(', ') ?? '',
+              priceCurrent: `₹${fare.finalAmount}`,
+              priceOld: fare.baseFare > 0 ? `₹${fare.baseFare * 2}` : undefined,
+            }}
+            pickupTime={pickupFormatted}
+            returnTime={returnFormatted}
+            fromCity={fromCity}
+            toCity={toCity}
+            navigationTargetConfirm="RoundTripBuyScreen"
+            navigationTargetModify="Home"
+            onConfirm={() => {
+              navigation.navigate('RoundTripBuyScreen', {
+                selectedOption: opt,
+                pickupDate,
+                returnDate,
+                fromCity,
+                toCity,
+              });
+            }}
+          />
+        );
+      })}
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    // paddingVertical: scaleHeight(12),
-    paddingHorizontal: scaleWidth(16),
-  },
+  container: { paddingHorizontal: scaleWidth(16) },
 });
