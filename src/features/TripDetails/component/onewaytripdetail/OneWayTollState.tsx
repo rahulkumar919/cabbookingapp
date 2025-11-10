@@ -39,8 +39,8 @@ export default function OneWayTollState({ options }: Props) {
             car={{
               type: opt.displayName,
               model: opt.modelExamples?.join(', ') ?? '',
-               priceCurrent: `₹${fare.baseFare}`,
-              priceOld: fare.baseFare > 0 ? `₹${fare.baseFare * 2}` : undefined,
+               priceCurrent: `₹${fare.finalAmount}`,
+              priceOld: fare.finalAmount > 0 ? `₹${fare.finalAmount * 2}` : undefined,
             }}
             pickupTime={pickupFormatted}
             fromCity={fromCity}
