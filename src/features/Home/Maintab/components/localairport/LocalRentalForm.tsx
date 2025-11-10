@@ -18,6 +18,7 @@ export default function LocalRentalForm() {
 
   // ----- City + Coordinates -----
   const [pickupCity, setPickupCity] = useState('');
+  const [loading, setLoading] = useState(false); 
   const [pickupCoords, setPickupCoords] = useState<{ lat: number; lng: number } | null>(null);
 
   // ----- Package -----
@@ -88,6 +89,9 @@ export default function LocalRentalForm() {
       console.error('Full Error:', e);
       Alert.alert('Error', e.message || 'Failed to fetch prices');
     }
+    finally {
+    setLoading(false);
+  }
   };
 
   return (
@@ -134,7 +138,7 @@ export default function LocalRentalForm() {
         />
       </View>
 
-      <GetPrices text="Get Prices" onPress={handleGetPrices} />
+<GetPrices text="Get Prices" onPress={handleGetPrices} loading={loading} />
     </ScrollView>
   );
 }

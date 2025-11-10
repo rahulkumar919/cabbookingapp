@@ -22,6 +22,7 @@ const OneWayForm = () => {
   const navigation = useNavigation<any>();
   const [pickupDateTime, setPickupDateTime] = useState<Date>(new Date());
   const [cityData, setCityData] = useState<CityData>({ fromCity: '', toCity: '' });
+  const [loading, setLoading] = useState(false); 
 
   const handleGetPrices = async () => {
     if (!cityData.fromCity || !cityData.toCity) {
@@ -53,6 +54,9 @@ const OneWayForm = () => {
     } catch (e: any) {
       Alert.alert('Error', e.message || 'Failed to fetch prices');
     }
+    finally {
+    setLoading(false);
+  }
   };
 
   return (
@@ -60,7 +64,7 @@ const OneWayForm = () => {
       <ThemedView style={styles.container}>
         <PickupDateTime date={pickupDateTime} onDateChange={setPickupDateTime} />
         <CitySelector onCityDataChange={setCityData} />
-        <GetPrices text="Get Prices" onPress={handleGetPrices} />
+<GetPrices text="Get Prices" onPress={handleGetPrices} loading={loading} />
       </ThemedView>
     </ScrollView>
   );

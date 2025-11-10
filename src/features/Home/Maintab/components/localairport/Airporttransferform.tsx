@@ -19,6 +19,7 @@ export default function AirportTransferForm() {
   const [city, setCity] = useState<string>('');
   const [airportCoords, setAirportCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [cityCoords, setCityCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [loading, setLoading] = useState(false); 
 
   const directionToType: Record<string, string> = {
     'To Airport': 'AIRPORT_DROP',
@@ -104,6 +105,9 @@ export default function AirportTransferForm() {
       console.error('Full Error:', e);
       Alert.alert('Error', e.message || 'Failed to fetch prices');
     }
+    finally {
+    setLoading(false);
+  }
   };
 
   return (
@@ -174,7 +178,7 @@ export default function AirportTransferForm() {
         </View>
       )}
 
-      <GetPrices text="Get Prices" onPress={handleGetPrices} />
+<GetPrices text="Get Prices" onPress={handleGetPrices} loading={loading} />
     </ScrollView>
   );
 }
