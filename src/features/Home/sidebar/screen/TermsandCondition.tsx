@@ -18,6 +18,9 @@ import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import bannerImg from '@/assets/images/joincabhomelogo.png';
 import DrawerMenu from '../../sidebar/screen/Sidebar'; // ensure correct path
 import ThemedView from '@/components/themed/ThemedView';
+import RefundContent from '../component/RefundComponent/RefundContent';
+import { policyData, termsAndConditionData } from '@/shared/utils/cities.utils';
+import TermContent from '../component/TermsCondition/TermsCondition';
 
 
 const { width } = Dimensions.get('window');
@@ -55,7 +58,7 @@ export default function TermsAndConditionScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          {/* <RefundContent lastUpdated="December 23, 2017" data={policyData} /> */}
+          <TermContent lastUpdated="December 23, 2017" data={termsAndConditionData} />
         </ScrollView>
 
         {/* Overlay (to close sidebar when tapped) */}

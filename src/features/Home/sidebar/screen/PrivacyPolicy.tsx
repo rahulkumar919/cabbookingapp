@@ -18,7 +18,7 @@ import { scaleWidth } from '@/shared/theme/scaling.constant';
 import bannerImg from '@/assets/images/joincabhomelogo.png';
 import DrawerMenu from '../../sidebar/screen/Sidebar'; // ensure correct path
 import PrivacyContent from '../component/PrivacyComponeny/PrivacyContent';
-import { policyData } from '@/shared/utils/cities.utils';
+import { policyData, privacyPolicyData } from '@/shared/utils/cities.utils';
 import ThemedView from '@/components/themed/ThemedView';
 
 const { width } = Dimensions.get('window');
@@ -55,7 +55,7 @@ export default function PrivacyPolicyScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <PrivacyContent lastUpdated="December 23, 2017" data={policyData} />
+          <PrivacyContent lastUpdated="December 23, 2017" data={privacyPolicyData} />
         </ScrollView>
 
         {/* Overlay (to close sidebar when tapped) */}

@@ -17,7 +17,7 @@ import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 
 import bannerImg from '@/assets/images/joincabhomelogo.png';
 import DrawerMenu from '../../sidebar/screen/Sidebar'; // ensure correct path
-import { policyData } from '@/shared/utils/cities.utils';
+import { policyData, refundPolicyData } from '@/shared/utils/cities.utils';
 import RefundContent from '../component/RefundComponent/RefundContent';
 import ThemedView from '@/components/themed/ThemedView';
 
@@ -55,7 +55,7 @@ export default function PrivacyPolicyScreen() {
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
-          <RefundContent lastUpdated="December 23, 2017" data={policyData} />
+          <RefundContent lastUpdated="December 23, 2017" data={refundPolicyData} />
         </ScrollView>
 
         {/* Overlay (to close sidebar when tapped) */}
