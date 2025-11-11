@@ -14,7 +14,7 @@ export default function AirportTransferForm() {
   const navigation = useNavigation<any>();
 
   const [pickupDateTime, setPickupDateTime] = useState<Date>(new Date());
-  const [direction, setDirection] = useState<string>('');
+  const [direction, setDirection] = useState<string>('To Airport');
   const [airport, setAirport] = useState<string>('');
   const [city, setCity] = useState<string>('');
   const [airportCoords, setAirportCoords] = useState<{ lat: number; lng: number } | null>(null);

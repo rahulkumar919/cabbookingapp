@@ -22,7 +22,7 @@ export default function LocalRentalForm() {
   const [pickupCoords, setPickupCoords] = useState<{ lat: number; lng: number } | null>(null);
 
   // ----- Package -----
-  const [selectedPackage, setSelectedPackage] = useState<string>('');
+  const [selectedPackage, setSelectedPackage] = useState<string>('2 Hours,20 Km');
 
   // FIXED: Match `name` from `items3` objects
   const packageToType: Record<string, string> = {
