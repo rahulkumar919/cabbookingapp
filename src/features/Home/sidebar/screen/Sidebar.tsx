@@ -106,10 +106,10 @@ export default function DrawerMenu({ onClose }: { onClose: () => void }) {
             </View>
             <View style={styles.modalContent}>
               <TouchableOpacity onPress={handleCall}>
-                <Text style={styles.contactText}>📞 +91-9354864420</Text>
+                <Text style={styles.contactText}>📞 +91-999999XXXXX</Text>
               </TouchableOpacity>
               <TouchableOpacity onPress={handleMail}>
-                <Text style={styles.contactText}>✉️ support@taxibazar.com</Text>
+                <Text style={styles.contactText}>✉️ support@joincab.com</Text>
               </TouchableOpacity>
             </View>
           </View>
