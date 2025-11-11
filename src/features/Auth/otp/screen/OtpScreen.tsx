@@ -29,7 +29,8 @@ export default function OtpScreen() {
 
   const [otp, setOtp] = useState("");
   const [loading, setLoading] = useState(false);
-  const { login } = useAuthStore(); // Use login() instead of setToken()
+const { fcmToken, login } = useAuthStore();
+// Use login() instead of setToken()
 
 const handleVerifyOtp = async () => {
   if (!otp || otp.length < 4) {
@@ -49,7 +50,9 @@ const handleVerifyOtp = async () => {
     if (newUser) {
       // 🆕 New user — no token yet
       Alert.alert("Almost done!", "Please complete your registration.");
-      navigation.navigate("Signup", { phoneNumber: user?.phoneNumber || phoneNumber });
+      navigation.navigate("Signup", { phoneNumber: user?.phoneNumber || phoneNumber,
+            fcmToken: fcmToken || "" 
+       });
       return;
     }
 

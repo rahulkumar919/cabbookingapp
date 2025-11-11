@@ -11,7 +11,8 @@ import customColors from '@/shared/theme/style.constant';
 import ThemedText from '@/components/themed/ThemedText';
 import ThemedView from '@/components/themed/ThemedView';
 
-export default function FormSection({ phoneNumber }: { phoneNumber?: string }) {
+export default function FormSection({ phoneNumber ,  fcmToken,
+}: { phoneNumber?: string;  fcmToken?: string; }) {
   const navigation = useNavigation<any>();
   const { login } = useAuthStore(); // ✅ use login() instead of setToken()
 
@@ -20,6 +21,7 @@ export default function FormSection({ phoneNumber }: { phoneNumber?: string }) {
     phoneNumber: phoneNumber || '',
     email: '',
     referralCode: '',
+    
   });
 
   const [agreed, setAgreed] = useState(false);
@@ -53,6 +55,7 @@ export default function FormSection({ phoneNumber }: { phoneNumber?: string }) {
         phoneNumber: form.phoneNumber,
         email: form.email.trim(),
         referralCode: form.referralCode?.trim() || '',
+              fcmToken: fcmToken || '', 
       });
 
       console.log('✅ Registration success:', response);

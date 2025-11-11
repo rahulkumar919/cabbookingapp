@@ -18,8 +18,8 @@ import { scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import bannerImg from '@/assets/images/joincabhomelogo.png';
 import DrawerMenu from '../../sidebar/screen/Sidebar'; // ensure correct path
 import ThemedView from '@/components/themed/ThemedView';
-import RefundContent from '../component/RefundComponent/RefundContent';
-import { policyData, termsAndConditionData } from '@/shared/utils/cities.utils';
+
+import {termsAndConditionData } from '@/shared/utils/cities.utils';
 import TermContent from '../component/TermsCondition/TermsCondition';
 
 
