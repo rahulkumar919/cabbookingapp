@@ -45,7 +45,7 @@ export default function LocalTripBuyScreen() {
 
   // 🟢 Create booking with selected payment method
   const createBookingWithMethod = useCallback(
-    async (paymentMethod: 'CASH' | 'RAZORPAY') => {
+    async (paymentMethod: 'CASH' | 'RAZORPAY'|'UPI') => {
       if (!option || !fare)
         return Alert.alert('Error', 'No cab selected');
 
@@ -160,10 +160,12 @@ export default function LocalTripBuyScreen() {
                 onBuyNow={() => setModalVisible(true)} // 🟢 Opens Razorpay / Cash Modal
               />
               <TermsAndDiscountSection onApplyCoupon={(c) => Alert.alert('Coupon', c)} />
-              <PaymentSummaryCard
-                amount={fare.finalAmount}
-                onAddressChange={console.log}
-              />
+     <PaymentSummaryCard
+     amount={fare.finalAmount}
+     onAddressChange={console.log}
+     onPaymentSelect={createBookingWithMethod} // 🟢 Pass handler directly
+   />
+   
             </View>
           </ScrollView>
         </ThemedView>

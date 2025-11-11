@@ -7,12 +7,19 @@ import customColors from '@/shared/theme/style.constant';
 interface PaymentSummaryProps {
   amount: number;
   onAddressChange?: (value: string) => void;
+  onPaymentSelect?: (method: 'UPI' | 'RAZORPAY') => void; // 🟢 Add callback prop
 }
 
-export default function PaymentSummaryCard({ amount, onAddressChange }: PaymentSummaryProps) {
+export default function PaymentSummaryCard({
+  amount,
+  onAddressChange,
+  onPaymentSelect,
+}: PaymentSummaryProps) {
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>Pay ₹{amount.toLocaleString()} advance and book</Text>
+      <Text style={styles.heading}>
+        Pay ₹{amount.toLocaleString()} advance and book
+      </Text>
       <Text style={styles.subText}>Enter Complete Pickup address</Text>
 
       <TextInput
@@ -21,8 +28,16 @@ export default function PaymentSummaryCard({ amount, onAddressChange }: PaymentS
         style={styles.input}
         onChangeText={onAddressChange}
       />
-<CustomButton title="Pay via UPI" navigateTo="LoginScreen" />
-<CustomButton title="Pay via Other Modes" navigateTo="LoginScreen" />
+
+      {/* 🟢 Trigger parent’s payment logic directly */}
+      <CustomButton
+        title="Pay via UPI"
+        onPress={() => onPaymentSelect?.('UPI')} // 👈 treat as UPI / CASH
+      />
+      <CustomButton
+        title="Pay via Other Modes"
+        onPress={() => onPaymentSelect?.('RAZORPAY')} // 👈 open Razorpay
+      />
     </View>
   );
 }
@@ -32,9 +47,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#000',
     paddingVertical: scaleHeight(20),
     paddingHorizontal: scaleWidth(16),
-    // borderRadius: scaleWidth(8),
-    // marginHorizontal: scaleWidth(10),
-    // marginTop: scaleHeight(20),
   },
   heading: {
     color: '#fff',

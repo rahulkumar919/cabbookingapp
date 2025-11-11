@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
-import loginpage from '@/assets/images/confirmationpage.png';
+import loginpage from '@/assets/images/buyscrrenbackground.jpeg';
 import BuyHeaderSection from '@/components/BuyHeader';
 import TripPriceCard from '../component/TripPriceCard';
 import FrequentRiderPlanCard from '../component/FrequentRiderCard';
@@ -43,7 +43,7 @@ export default function OneWayBuyTripScreen() {
 
   // 🟢 Booking Creator with Razorpay / Cash
   const createBookingWithMethod = useCallback(
-    async (paymentMethod: 'CASH' | 'RAZORPAY') => {
+    async (paymentMethod: 'CASH' | 'RAZORPAY'|'UPI') => {
       if (!option || !fare) {
         Alert.alert('Error', 'No cab selected');
         return;
@@ -156,7 +156,11 @@ export default function OneWayBuyTripScreen() {
                 onBuyNow={() => setModalVisible(true)} // 🟢 Open Payment Modal
               />
               <TermsAndDiscountSection onApplyCoupon={(c) => Alert.alert('Coupon', c)} />
-              <PaymentSummaryCard amount={fare.finalAmount} onAddressChange={console.log} />
+    <PaymentSummaryCard
+     amount={fare.finalAmount}
+     onAddressChange={console.log}
+     onPaymentSelect={createBookingWithMethod} // 🟢 Pass handler directly
+   />
             </View>
           </ScrollView>
         </ThemedView>

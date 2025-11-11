@@ -9,7 +9,7 @@ import {
   Text,
 } from 'react-native';
 import SafeAreaWrapper from '@/components/SafeAreaWrapper';
-import loginpage from '@/assets/images/confirmationpage.png';
+import loginpage from '@/assets/images/buyscrrenbackground.jpeg';
 import BuyHeaderSection from '@/components/BuyHeader';
 import TripPriceCard from '../component/TripPriceCard';
 import FrequentRiderPlanCard from '../component/FrequentRiderCard';
@@ -33,7 +33,7 @@ export default function AirportTransferBuyScreen() {
   const [loading, setLoading] = useState(false);
 
 const createBookingWithMethod = useCallback(
-  async (paymentMethod: 'CASH' | 'RAZORPAY') => {
+  async (paymentMethod: 'CASH' | 'RAZORPAY'|'UPI') => {
     if (!option || !fare)
       return Alert.alert('Error', 'No cab selected');
 
@@ -168,7 +168,11 @@ const createBookingWithMethod = useCallback(
                 onBuyNow={() => setModalVisible(true)}
               />
               <TermsAndDiscountSection onApplyCoupon={(c) => Alert.alert('Coupon', c)} />
-              <PaymentSummaryCard amount={fare.finalAmount} onAddressChange={console.log} />
+    <PaymentSummaryCard
+     amount={fare.finalAmount}
+     onAddressChange={console.log}
+     onPaymentSelect={createBookingWithMethod} // 🟢 Pass handler directly
+   />
             </View>
           </ScrollView>
         </ThemedView>
