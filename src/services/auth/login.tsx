@@ -4,6 +4,7 @@ import { handleApiError } from "@/shared/utils/errorHandler.utils";
 export interface SendOtpRequest {
   phoneNumber: string;
   fcmToken?: string;
+  deviceId?: string;  
 }
 
 export interface SendOtpResponse {

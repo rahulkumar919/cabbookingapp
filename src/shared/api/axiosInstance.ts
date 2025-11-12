@@ -1,14 +1,12 @@
 // shared/api/axiosInstance.ts
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { storage } from "../utils/storage.utits";
-import { useAuthStore } from "../store/useAuthStore";
 
 // Base URL for all API requests
 // export const apiUrl = "http://192.168.1.16:3000/api";////////////homer
 // export const apiUrl = "http://192.168.1.16:3000/api";
  export const apiUrl = "https://cabbazar-backend-production.up.railway.app/api"
 
-// Create a reusable axios instance
 export const axiosInstance = axios.create({
   baseURL: apiUrl,
   headers: {
@@ -16,11 +14,18 @@ export const axiosInstance = axios.create({
   },
 });
 
-// ---- 🧩 Request Interceptor ----
+// Keep a logout callback (optional, set later)
+let logoutHandler: (() => void) | null = null;
+
+export const registerLogoutHandler = (handler: () => void) => {
+  logoutHandler = handler;
+};
+
+// Request interceptor
 axiosInstance.interceptors.request.use(
   async (config: InternalAxiosRequestConfig) => {
     try {
-      const token = await storage.getToken();
+    const token = await storage.getToken();
 
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
@@ -28,7 +33,7 @@ axiosInstance.interceptors.request.use(
       return config;
     } catch (err) {
       console.error("❌ Error attaching token:", err);
-      return config;
+    return config;
     }
   },
   (error) => {
@@ -37,15 +42,15 @@ axiosInstance.interceptors.request.use(
   }
 );
 
-// ---- 🚨 Response Interceptor ----
+// Response interceptor
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
     const status = error.response?.status;
 
     if (status === 401) {
-      console.warn("🔒 401 Unauthorized → logging out");
-      useAuthStore.getState().logout();
+      console.warn("🔒 401 Unauthorized → triggering logout handler");
+      if (logoutHandler) logoutHandler();
     } else {
       console.error("❌ API Error:", error.message);
     }

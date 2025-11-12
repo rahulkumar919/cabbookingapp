@@ -12,6 +12,7 @@ export interface RegisterRequest {
     zip?: string;
   };
   preferences?: Record<string, any>;
+    deviceId?: string;
 }
 
 export interface RegisterResponse {
