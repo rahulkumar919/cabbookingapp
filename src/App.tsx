@@ -28,7 +28,10 @@ const init = async () => {
   try {
     // 1. Ask for push permission & get token (if granted)
     const fcm = await registerForPushNotificationsAsync();
-    if (fcm) await setFcmToken(fcm);
+     if (fcm) {
+      const { fcmToken, deviceId, deviceName } = fcm;
+      await setFcmToken(fcmToken);
+
 
     // 2. Setup foreground notifications
     unsub = setupForegroundNotificationHandler();
@@ -36,7 +39,12 @@ const init = async () => {
     // 3. Refresh user in background
     if (token) {
       console.log('App start → refreshing user...');
-      console.log('fcm token', fcm);
+  console.log('App registered with FCM & Device Info:', {
+        fcmToken,
+        deviceId,
+        deviceName,
+      });
+    }
       console.log('Auth token', token);
 
       const userPromise = refreshUser();

@@ -1,9 +1,7 @@
-// src/shared/utils/firebase.ts
 import messaging from '@react-native-firebase/messaging';
 import * as Notifications from 'expo-notifications';
-import { Platform, Alert } from 'react-native';
+import { Platform } from 'react-native';
 import * as Device from 'expo-device';
-
 
 // Configure notification behavior
 Notifications.setNotificationHandler({
@@ -14,7 +12,13 @@ Notifications.setNotificationHandler({
   }),
 });
 
-export async function registerForPushNotificationsAsync(): Promise<string | null> {
+export interface DeviceRegistrationInfo {
+  fcmToken: string;
+  deviceId: string;
+  deviceName: string | null;
+}
+
+export async function registerForPushNotificationsAsync(): Promise<DeviceRegistrationInfo | null> {
   try {
     if (!Device.isDevice) {
       console.log('Push notifications only work on physical devices');
@@ -24,30 +28,43 @@ export async function registerForPushNotificationsAsync(): Promise<string | null
     const { status: existingStatus } = await Notifications.getPermissionsAsync();
     let finalStatus = existingStatus;
 
-    // 👇 Ask permission only if not already granted
+    // Ask permission only if not already granted
     if (existingStatus !== 'granted') {
       const { status } = await Notifications.requestPermissionsAsync();
       finalStatus = status;
     }
 
-    // 👇 If user denied, stop and return null
     if (finalStatus !== 'granted') {
       console.log('User denied push notification permissions');
       return null;
     }
 
-    // 👇 Get FCM token (Expo-managed or bare)
+    // ✅ Get FCM token
     const fcmToken = await messaging().getToken();
-    console.log('FCM Token:',fcmToken);
 
+    // ✅ Get Device info
+    const deviceId =
+      Device.osInternalBuildId ||
+      Device.osBuildId ||
+      Device.modelId ||
+      Device.deviceType?.toString() ||
+      'unknown';
+
+    const deviceName = Device.modelName ?? 'unknown';
+
+    console.log('FCM Token:', fcmToken);
+    console.log('Device ID:', deviceId);
+    console.log('Device Name:', deviceName);
+
+    // Android notification channel setup
     if (Platform.OS === 'android') {
-      Notifications.setNotificationChannelAsync('default', {
+      await Notifications.setNotificationChannelAsync('default', {
         name: 'default',
         importance: Notifications.AndroidImportance.MAX,
       });
     }
 
-    return fcmToken;
+    return { fcmToken, deviceId, deviceName };
   } catch (err) {
     console.error('Error registering for push notifications:', err);
     return null;
@@ -61,19 +78,18 @@ export function setupForegroundNotificationHandler() {
 
     const { title, body } = remoteMessage.notification || {};
 
-    // Show notification in foreground
     await Notifications.scheduleNotificationAsync({
       content: {
         title: title || 'New Message',
         body: body || 'Tap to open',
         sound: true,
       },
-      trigger: null, // Show immediately
+      trigger: null,
     });
   });
 }
 
-// Background handler (Android shows FCM notification automatically)
+// BACKGROUND: Android handles FCM notifications automatically
 messaging().setBackgroundMessageHandler(async (remoteMessage) => {
   console.log('FCM Background Message:', remoteMessage);
 });
