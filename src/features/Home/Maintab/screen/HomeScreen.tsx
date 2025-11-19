@@ -10,7 +10,8 @@ import {
   View,
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
-import loginpage from "@/assets/images/joincablogin.jpeg";
+import loginpage from "@/assets/images/newbackgroundimage.jpeg";
+// import loginpage from "@/assets/images/joincablogin.jpeg";
 import SafeAreaWrapper from "@/components/SafeAreaWrapper";
 import { scaleWidth } from "@/shared/theme/scaling.constant";
 import DrawerMenu from "../../sidebar/screen/Sidebar";
@@ -60,6 +61,7 @@ export default function HomeScreen() {
     <SafeAreaWrapper style={{ flex: 1 }}>
       <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
       <ImageBackground source={loginpage} style={styles.background} resizeMode="cover">
+        <View style={styles.overlayBackground} />   
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
           <View style={styles.container}>
             <HeaderBar onMenuPress={() => setDrawerOpen(true)} />
@@ -98,6 +100,11 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, position: "relative", paddingHorizontal: scaleWidth(16) },
+  overlayBackground: {
+  ...StyleSheet.absoluteFillObject,
+  backgroundColor: "rgba(255,255,255,0.50)", // adjust opacity 0.1 - 0.5
+},
+
   background: { flex: 1, width: "100%", height: "100%" },
   drawer: { 
     position: "absolute", 
