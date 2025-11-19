@@ -159,14 +159,18 @@ const createBookingWithMethod = useCallback(
           <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
             <View style={{ marginTop: 1 }}>
               <TripPriceCard
-                oldPrice={`₹${fare.totalFare}`}
-                newPrice={`₹${fare.finalAmount}`}
+                oldPrice={`₹${fare.totalFare+450}`}
+                newPrice={`₹${fare.baseFare}`}
               />
-              <FrequentRiderPlanCard
-                includedKm={`${fare.packageDetails?.km || 0} km`}
-                extraFare={`₹${fare.extraKmRate}/km | ₹${fare.extraHourRate}/hr`}
-                onBuyNow={() => setModalVisible(true)}
-              />
+<FrequentRiderPlanCard
+  includedKm={`${fare.distance} km`}
+  extraFare={
+    fare.fareDetails?.exclusions?.find(item => item.toLowerCase().includes("extra km"))
+  }
+  onBuyNow={() => setModalVisible(true)}
+/>
+
+
               <TermsAndDiscountSection onApplyCoupon={(c) => Alert.alert('Coupon', c)} />
     <PaymentSummaryCard
      amount={fare.finalAmount}
@@ -184,7 +188,7 @@ const createBookingWithMethod = useCallback(
         onSelectPayment={createBookingWithMethod}
         loading={loading}
         optionName={option?.displayName}
-        finalAmount={fare?.finalAmount}
+        finalAmount={fare?.baseFare}
       />
     </SafeAreaWrapper>
   );

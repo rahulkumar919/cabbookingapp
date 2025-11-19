@@ -24,6 +24,7 @@ export interface CreateBookingPayload {
     finalAmount: number;
     driverAllowance?: number;
   };
+    advanceBooking?: boolean;
     paymentMethod?: 'CASH' | 'RAZORPAY'; 
   specialRequests?: string[];
   notes?: string;

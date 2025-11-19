@@ -33,17 +33,17 @@ export default function OneWayBuyTripScreen() {
   const { selectedOption, pickupDate, fromCity, toCity } = route.params || {};
 
   const [option] = useState<CabOption | null>(selectedOption ?? null);
-  console.log('🎯 Selected Option →', option) ;
+  console.log('🎯 Selected Option →', option);
   const fare = option?.fareDetails;
   const [modalVisible, setModalVisible] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [loadingMethod, setLoadingMethod] = useState<'CASH' | 'RAZORPAY' | null>(
-    null
-  );
+  const [loadingMethod, setLoadingMethod] = useState<
+    'CASH' | 'RAZORPAY' | null
+  >(null);
 
   // 🟢 Booking Creator with Razorpay / Cash
   const createBookingWithMethod = useCallback(
-    async (paymentMethod: 'CASH' | 'RAZORPAY'|'UPI') => {
+    async (paymentMethod: 'CASH' | 'RAZORPAY' | 'UPI') => {
       if (!option || !fare) {
         Alert.alert('Error', 'No cab selected');
         return;
@@ -55,7 +55,10 @@ export default function OneWayBuyTripScreen() {
       try {
         const payload: CreateBookingPayload = {
           bookingType: 'ONE_WAY',
-          pickupLocation: { city: fromCity, address: `${fromCity} City Center` },
+          pickupLocation: {
+            city: fromCity,
+            address: `${fromCity} City Center`,
+          },
           dropLocation: { city: toCity, address: `${toCity} City Center` },
           startDateTime: pickupDate,
           vehicleType: option.vehicleType,
@@ -96,7 +99,9 @@ export default function OneWayBuyTripScreen() {
           });
         } else {
           // 💳 Razorpay Flow
-          const amountPaise = Math.round(booking.fareDetails?.finalAmount * 100);
+          const amountPaise = Math.round(
+            booking.fareDetails?.finalAmount * 100
+          );
           if (!amountPaise || amountPaise <= 0) {
             Alert.alert('Payment Error', 'Invalid amount.');
             return;
@@ -129,15 +134,25 @@ export default function OneWayBuyTripScreen() {
   if (!option || !fare) {
     return (
       <SafeAreaWrapper>
-        <Text style={{ padding: 20, textAlign: 'center' }}>No cab selected</Text>
+        <Text style={{ padding: 20, textAlign: 'center' }}>
+          No cab selected
+        </Text>
       </SafeAreaWrapper>
     );
   }
 
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>
-      <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
-      <ImageBackground source={loginpage} style={styles.background} resizeMode="cover">
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="dark-content"
+      />
+      <ImageBackground
+        source={loginpage}
+        style={styles.background}
+        resizeMode="cover"
+      >
         <ThemedView style={styles.container}>
           <View style={styles.headerFixed}>
             <BuyHeaderSection
@@ -147,20 +162,28 @@ export default function OneWayBuyTripScreen() {
             />
           </View>
 
-          <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
+          <ScrollView
+            style={styles.scrollContainer}
+            showsVerticalScrollIndicator={false}
+          >
             <View style={{ marginTop: scaleWidth(1) }}>
-              <TripPriceCard oldPrice={`₹${fare.totalFare}`} newPrice={`₹${fare.finalAmount}`} />
+              <TripPriceCard
+                oldPrice={`₹${fare.totalFare}`}
+                newPrice={`₹${fare.baseFare}`}
+              />
               <FrequentRiderPlanCard
                 includedKm={`${fare.distance} km`}
                 extraFare={`₹${fare.perKmRate}/km`}
                 onBuyNow={() => setModalVisible(true)} // 🟢 Open Payment Modal
               />
-              <TermsAndDiscountSection onApplyCoupon={(c) => Alert.alert('Coupon', c)} />
-    <PaymentSummaryCard
-     amount={fare.finalAmount}
-     onAddressChange={console.log}
-     onPaymentSelect={createBookingWithMethod} // 🟢 Pass handler directly
-   />
+              <TermsAndDiscountSection
+                onApplyCoupon={(c) => Alert.alert('Coupon', c)}
+              />
+              <PaymentSummaryCard
+                amount={fare.finalAmount}
+                onAddressChange={console.log}
+                onPaymentSelect={createBookingWithMethod} // 🟢 Pass handler directly
+              />
             </View>
           </ScrollView>
         </ThemedView>
@@ -173,7 +196,7 @@ export default function OneWayBuyTripScreen() {
         onSelectPayment={createBookingWithMethod}
         loading={loading}
         optionName={option?.displayName}
-        finalAmount={fare?.finalAmount}
+        finalAmount={fare?.baseFare}
       />
     </SafeAreaWrapper>
   );

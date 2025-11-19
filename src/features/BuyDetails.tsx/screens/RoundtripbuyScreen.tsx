@@ -75,6 +75,7 @@ export default function RoundTripBuyScreen() {
             totalFare: fare.totalFare || fare.finalAmount,
             finalAmount: fare.finalAmount,
           },
+            advanceBooking: true,
           paymentMethod,
           specialRequests: ['AC must be working'],
           notes: 'Booked via mobile app',
@@ -92,6 +93,7 @@ export default function RoundTripBuyScreen() {
           //   bookingId: booking.bookingId,
           // });
         } else {
+          // const amountPaise = Math.round(booking.fareDetails?.finalAmount * 100);
           const amountPaise = Math.round(booking.fareDetails?.finalAmount * 100);
           if (!amountPaise || amountPaise <= 0) {
             Alert.alert('Payment Error', 'Invalid amount.');
@@ -144,13 +146,14 @@ export default function RoundTripBuyScreen() {
           <ScrollView showsVerticalScrollIndicator={false}>
             <TripPriceCard
               oldPrice={`₹${fare?.totalFare}`}
-              newPrice={`₹${fare?.finalAmount}`}
+              newPrice={`₹${fare?.baseFare}`}
             />
-            <FrequentRiderPlanCard
-              includedKm={`${fare?.distance} km`}
-              extraFare={`₹${fare?.perKmRate}/km`}
-              onBuyNow={() => setModalVisible(true)}
-            />
+   <FrequentRiderPlanCard
+  includedKm={`${fare?.distance ? Math.ceil(fare.distance / 50) * 50 : 0} km`}
+  extraFare={`₹${fare?.perKmRate}/km`}
+  onBuyNow={() => setModalVisible(true)}
+/>
+
             <TermsAndDiscountSection
               onApplyCoupon={(c) => Alert.alert('Coupon', c)}
             />
@@ -171,7 +174,7 @@ export default function RoundTripBuyScreen() {
         onSelectPayment={createBookingWithMethod}
         loading={loading}
         optionName={option?.displayName}
-        finalAmount={fare?.finalAmount}
+        finalAmount={fare?.baseFare}
       />
     </SafeAreaWrapper>
   );
