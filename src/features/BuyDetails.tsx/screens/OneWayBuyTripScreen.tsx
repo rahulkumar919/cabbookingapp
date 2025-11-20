@@ -43,7 +43,9 @@ export default function OneWayBuyTripScreen() {
 
   // 🟢 Booking Creator with Razorpay / Cash
   const createBookingWithMethod = useCallback(
-    async (paymentMethod: 'CASH' | 'RAZORPAY' | 'UPI') => {
+    async (paymentMethod: 'CASH' | 'RAZORPAY' | 'UPI',
+          isAdvancePayment: boolean = false 
+    ) => {
       if (!option || !fare) {
         Alert.alert('Error', 'No cab selected');
         return;
@@ -82,6 +84,7 @@ export default function OneWayBuyTripScreen() {
             driverAllowance: 300,
           },
           paymentMethod,
+          isAdvancePayment,
           specialRequests: ['AC must be working'],
           notes: 'Booked via mobile app',
         };
@@ -180,9 +183,9 @@ export default function OneWayBuyTripScreen() {
                 onApplyCoupon={(c) => Alert.alert('Coupon', c)}
               />
               <PaymentSummaryCard
-                amount={fare.finalAmount}
+   amount={fare?.advanceAmount}
                 onAddressChange={console.log}
-                onPaymentSelect={createBookingWithMethod} // 🟢 Pass handler directly
+                onPaymentSelect={(method) => createBookingWithMethod(method, true)} // 🟢 Pass handler directly
               />
             </View>
           </ScrollView>
@@ -193,7 +196,7 @@ export default function OneWayBuyTripScreen() {
       <PaymentMethodModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
-        onSelectPayment={createBookingWithMethod}
+  onSelectPayment={(method) => createBookingWithMethod(method, false)} 
         loading={loading}
         optionName={option?.displayName}
         finalAmount={fare?.baseFare}

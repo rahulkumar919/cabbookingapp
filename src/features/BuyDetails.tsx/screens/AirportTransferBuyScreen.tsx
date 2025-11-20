@@ -33,7 +33,7 @@ export default function AirportTransferBuyScreen() {
   const [loading, setLoading] = useState(false);
 
 const createBookingWithMethod = useCallback(
-  async (paymentMethod: 'CASH' | 'RAZORPAY'|'UPI') => {
+  async (paymentMethod: 'CASH' | 'RAZORPAY'|'UPI',          isAdvancePayment: boolean = false ) => {
     if (!option || !fare)
       return Alert.alert('Error', 'No cab selected');
 
@@ -99,6 +99,7 @@ const createBookingWithMethod = useCallback(
         specialRequests,
         notes,
         paymentMethod,
+        isAdvancePayment
       };
 
       console.log('🔹 Booking Payload →', payload);
@@ -173,9 +174,9 @@ const createBookingWithMethod = useCallback(
 
               <TermsAndDiscountSection onApplyCoupon={(c) => Alert.alert('Coupon', c)} />
     <PaymentSummaryCard
-     amount={fare.finalAmount}
+  amount={fare?.advanceAmount}
      onAddressChange={console.log}
-     onPaymentSelect={createBookingWithMethod} // 🟢 Pass handler directly
+  onPaymentSelect={(method) => createBookingWithMethod(method, true)} // 🟢 Pass handler directly
    />
             </View>
           </ScrollView>
@@ -185,7 +186,7 @@ const createBookingWithMethod = useCallback(
       <PaymentMethodModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
-        onSelectPayment={createBookingWithMethod}
+  onSelectPayment={(method) => createBookingWithMethod(method, false)} 
         loading={loading}
         optionName={option?.displayName}
         finalAmount={fare?.baseFare}

@@ -53,7 +53,7 @@ export default function LocalTripBuyScreen() {
 
   // 🟢 Create booking with selected payment method
   const createBookingWithMethod = useCallback(
-    async (paymentMethod: 'CASH' | 'RAZORPAY' | 'UPI') => {
+    async (paymentMethod: 'CASH' | 'RAZORPAY' | 'UPI',          isAdvancePayment: boolean = false ) => {
       if (!option || !fare) return Alert.alert('Error', 'No cab selected');
 
       setLoading(true);
@@ -92,6 +92,7 @@ export default function LocalTripBuyScreen() {
             driverAllowance: 300,
           },
           paymentMethod,
+          isAdvancePayment,
           specialRequests: ['AC must be working'],
           notes: 'Local package booking',
         };
@@ -188,9 +189,9 @@ export default function LocalTripBuyScreen() {
                 onApplyCoupon={(c) => Alert.alert('Coupon', c)}
               />
               <PaymentSummaryCard
-                amount={fare.finalAmount}
+     amount={fare?.advanceAmount}
                 onAddressChange={console.log}
-                onPaymentSelect={createBookingWithMethod} // 🟢 Pass handler directly
+  onPaymentSelect={(method) => createBookingWithMethod(method, true)} // 🟢 Pass handler directly
               />
             </View>
           </ScrollView>
@@ -201,7 +202,7 @@ export default function LocalTripBuyScreen() {
       <PaymentMethodModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
-        onSelectPayment={createBookingWithMethod}
+  onSelectPayment={(method) => createBookingWithMethod(method, false)} 
         loading={loading}
         optionName={option?.displayName}
         finalAmount={fare?.baseFare}

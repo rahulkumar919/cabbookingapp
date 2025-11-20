@@ -41,88 +41,86 @@ export default function RoundTripBuyScreen() {
   );
 
   // 🟢 Reusable booking creator
-  const createBookingWithMethod = useCallback(
-    async (paymentMethod: 'CASH' | 'RAZORPAY'|'UPI') => {
-      if (!option || !fare) {
-        Alert.alert('Error', 'No cab selected');
-        return;
-      }
-      setLoadingMethod(paymentMethod);
-      setLoading(true);
-      try {
-        const payload: CreateBookingPayload = {
-          bookingType: 'ROUND_TRIP',
-          pickupLocation: { city: fromCity, address: fromCity },
-          dropLocation: { city: toCity, address: toCity },
-          startDateTime: pickupDate,
-          endDateTime: returnDate,
-          vehicleType: option.vehicleType,
-          passengerDetails: {
-            name: 'Guest User',
-            phone: '9999999999',
-            email: 'guest@example.com',
-          },
-          fareDetails: {
-            vehicleType: option.vehicleType,
-            bookingType: 'ROUND_TRIP',
-            baseFare: fare.baseFare,
-            distance: fare.distance,
-            perKmRate: fare.perKmRate,
-            nightCharges: fare.nightCharges || 0,
-            subtotal: fare.subtotal || fare.baseFare,
-            gst: fare.gst,
-            gstRate: fare.gstRate || '5%',
-            totalFare: fare.totalFare || fare.finalAmount,
-            finalAmount: fare.finalAmount,
-          },
-            advanceBooking: true,
-          paymentMethod,
-          specialRequests: ['AC must be working'],
-          notes: 'Booked via mobile app',
-        };
+const createBookingWithMethod = useCallback(
+  async (
+    paymentMethod: 'CASH' | 'RAZORPAY' | 'UPI',
+    isAdvancePayment: boolean = false // default false
+  ) => {
+    if (!option || !fare) return Alert.alert('Error', 'No cab selected');
 
-        const booking = await createBooking(payload);
-        console.log('Booking response →', booking);
+    setLoadingMethod(paymentMethod);
+    setLoading(true);
 
-        if (paymentMethod === 'CASH') {
-          Alert.alert(
-            'Booking Confirmed ✅',
-            'Please pay the driver at the end of your trip.'
-          );
-          // navigation.navigate('BookingSuccessScreen', {
-          //   bookingId: booking.bookingId,
-          // });
-        } else {
-          // const amountPaise = Math.round(booking.fareDetails?.finalAmount * 100);
-          const amountPaise = Math.round(booking.fareDetails?.finalAmount * 100);
+    const payload: CreateBookingPayload = {
+      bookingType: 'ROUND_TRIP',
+      pickupLocation: { city: fromCity, address: fromCity },
+      dropLocation: { city: toCity, address: toCity },
+      startDateTime: pickupDate,
+      endDateTime: returnDate,
+      vehicleType: option.vehicleType,
+      passengerDetails: {
+        name: 'Guest User',
+        phone: '9999999999',
+        email: 'guest@example.com',
+      },
+      fareDetails: {
+        vehicleType: option.vehicleType,
+        bookingType: 'ROUND_TRIP',
+        baseFare: fare.baseFare,
+        distance: fare.distance,
+        perKmRate: fare.perKmRate,
+        nightCharges: fare.nightCharges || 0,
+        subtotal: fare.subtotal || fare.baseFare,
+        gst: fare.gst,
+        gstRate: fare.gstRate || '5%',
+        totalFare: fare.totalFare || fare.finalAmount,
+        finalAmount: fare.finalAmount,
+      },
+      paymentMethod,
+      isAdvancePayment, // ✅ pass dynamically
+      specialRequests: ['AC must be working'],
+      notes: 'Booked via mobile app',
+    };
+
+    console.log('🚀 Payload going to API →', payload);
+
+    try {
+      const booking = await createBooking(payload);
+      console.log('Booking response →', booking);
+
+      if (paymentMethod === 'CASH' || paymentMethod === 'UPI') {
+        Alert.alert('Booking Confirmed ✅', 'Please pay the driver at the end of your trip.');
+      } else {
+        const amountPaise = Math.round(booking.fareDetails?.finalAmount * 100);
           if (!amountPaise || amountPaise <= 0) {
             Alert.alert('Payment Error', 'Invalid amount.');
             return;
           }
 
-          navigation.navigate('RazorpayWebViewScreen', {
-            orderId: booking.orderId,
-            bookingId: booking.bookingId,
-            bookingDbId: booking.id,
-            amount: amountPaise,
-            currency: booking.currency || 'INR',
-            prefill: booking.prefill || {
-              name: 'Guest User',
-              email: 'guest@example.com',
-              contact: '9999999999',
-            },
-            razorpayKey: booking.razorpayKey,
-          });
-        }
-      } catch (err: any) {
-        Alert.alert('Booking Failed', err.message || 'Please try again');
-      } finally {
-        setLoading(false);
-        setModalVisible(false);
+        navigation.navigate('RazorpayWebViewScreen', {
+          orderId: booking.orderId,
+          bookingId: booking.bookingId,
+          bookingDbId: booking.id,
+          amount: amountPaise,
+          currency: booking.currency || 'INR',
+          prefill: booking.prefill || {
+            name: 'Guest User',
+            email: 'guest@example.com',
+            contact: '9999999999',
+          },
+          razorpayKey: booking.razorpayKey,
+        });
       }
-    },
-    [option, fare, fromCity, toCity, pickupDate, returnDate, navigation]
-  );
+    } catch (err: any) {
+      Alert.alert('Booking Failed', err.message || 'Please try again');
+    } finally {
+      setLoading(false);
+      setModalVisible(false);
+    }
+  },
+  [option, fare, fromCity, toCity, pickupDate, returnDate, navigation]
+);
+
 
   return (
     <SafeAreaWrapper style={{ flex: 1 }}>
@@ -157,25 +155,27 @@ export default function RoundTripBuyScreen() {
             <TermsAndDiscountSection
               onApplyCoupon={(c) => Alert.alert('Coupon', c)}
             />
-    <PaymentSummaryCard
-  amount={fare.finalAmount}
+<PaymentSummaryCard
+  amount={fare?.advanceAmount}
   onAddressChange={console.log}
-  onPaymentSelect={createBookingWithMethod} // 🟢 Pass handler directly
+  onPaymentSelect={(method) => createBookingWithMethod(method, true)} // ✅ true here
 />
+
 
           </ScrollView>
         </ThemedView>
       </ImageBackground>
 
       {/* 🟢 Reusable Payment Modal */}
-      <PaymentMethodModal
-        visible={modalVisible}
-        onClose={() => setModalVisible(false)}
-        onSelectPayment={createBookingWithMethod}
-        loading={loading}
-        optionName={option?.displayName}
-        finalAmount={fare?.baseFare}
-      />
+<PaymentMethodModal
+  visible={modalVisible}
+  onClose={() => setModalVisible(false)}
+  onSelectPayment={(method) => createBookingWithMethod(method, false)} // ✅ false here
+  loading={loading}
+  optionName={option?.displayName}
+  finalAmount={fare?.finalAmount}
+/>
+
     </SafeAreaWrapper>
   );
 }

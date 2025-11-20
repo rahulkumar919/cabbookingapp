@@ -24,7 +24,7 @@ export interface CreateBookingPayload {
     finalAmount: number;
     driverAllowance?: number;
   };
-    advanceBooking?: boolean;
+    isAdvancePayment?: boolean;
     paymentMethod?: 'CASH' | 'RAZORPAY'; 
   specialRequests?: string[];
   notes?: string;
@@ -65,12 +65,15 @@ export const createBooking = async (
         currency: 'INR',
         razorpayKey: null,
         prefill: booking.passengerDetails
+        
           ? {
               name: booking.passengerDetails.name,
               email: booking.passengerDetails.email,
               contact: booking.passengerDetails.phone,
             }
+            
           : null,
+                 isAdvancePayment: booking.isAdvancePayment ?? false, 
       };
     }
 
@@ -90,6 +93,7 @@ export const createBooking = async (
         currency: data.data.currency,
         razorpayKey: data.data.razorpayKey,
         prefill: data.data.prefill,
+                isAdvancePayment: data.data.isAdvancePayment, 
       };
     }
 
