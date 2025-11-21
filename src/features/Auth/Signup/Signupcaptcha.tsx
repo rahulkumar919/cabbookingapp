@@ -1,38 +1,56 @@
-
+import React, { useState, useEffect } from 'react';
+import { StyleSheet } from 'react-native';
 import ThemedInput from '@/components/themed/ThemedInput';
 import ThemedText from '@/components/themed/ThemedText';
 import ThemedView from '@/components/themed/ThemedView';
 import ThemedTouchable from '@/components/themed/TouchableOpacity';
 import { scaleFont, scaleHeight, scaleWidth } from '@/shared/theme/scaling.constant';
 import customColors from '@/shared/theme/style.constant';
-import React, { useState } from 'react';
-import { StyleSheet } from 'react-native';
 
+type Props = {
+  onCaptchaMatch: (isValid: boolean) => void;
+  refreshCaptchaExternal?: (fn: () => void) => void;
+};
 
-export default function SignupCaptchaInput() {
-  const [numberInput, setNumberInput] = useState('');
-  const [captchaCode, setCaptchaCode] = useState('A7B9');
+export default function SignupCaptchaInput({ onCaptchaMatch, refreshCaptchaExternal }: Props) {
+  const [captchaCode, setCaptchaCode] = useState(generateCaptcha());
+  const [userInput, setUserInput] = useState('');
 
-  const refreshCaptcha = () => {
+  function generateCaptcha() {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
     let newCode = '';
     for (let i = 0; i < 4; i++) {
       newCode += chars.charAt(Math.floor(Math.random() * chars.length));
     }
-    setCaptchaCode(newCode);
-    setNumberInput('');
+    return newCode;
+  }
+
+  const refreshCaptcha = () => {
+    setCaptchaCode(generateCaptcha());
+    setUserInput('');
+    onCaptchaMatch(false);
   };
+
+  useEffect(() => {
+    if (refreshCaptchaExternal) {
+      refreshCaptchaExternal(refreshCaptcha);
+    }
+  }, []);
+
+  useEffect(() => {
+    onCaptchaMatch(userInput.toUpperCase() === captchaCode.toUpperCase());
+  }, [userInput, captchaCode]);
 
   return (
     <ThemedView style={styles.container}>
-      <ThemedText style={styles.label}>Enter number shown in image below </ThemedText>
-
+      <ThemedText style={styles.label}>Enter the code shown below</ThemedText>
       <ThemedInput
         style={styles.input}
-        placeholder="xxxx"
-        value={numberInput}
-        onChangeText={setNumberInput}
-        keyboardType="numeric"
+        placeholder="XXXX"
+        value={userInput}
+        onChangeText={setUserInput}
+        keyboardType="default" // ✅ allow letters + numbers
+        autoCapitalize="characters"
       />
 
       <ThemedView style={styles.captchaContainer}>
@@ -50,42 +68,37 @@ export default function SignupCaptchaInput() {
 
 const styles = StyleSheet.create({
   container: {
-    // marginTop: scaleHeight(30),
     width: '100%',
-    alignItems: 'flex-start', // stays at left
+    alignItems: 'flex-start',
   },
   label: {
     fontSize: scaleFont(13),
     fontWeight: '700',
     color: '#1F1F1F',
-    width: '100%',
-    textAlign: 'left',
+    marginBottom: scaleHeight(8),
   },
   input: {
     borderBottomWidth: 1,
     borderBottomColor: '#141313',
     fontSize: scaleFont(16),
-    paddingVertical: scaleHeight(19),
-    color: '#1F1F1F',
+    paddingVertical: scaleHeight(14),
     width: '100%',
+    color: '#1F1F1F',
   },
   captchaContainer: {
     flexDirection: 'row',
-    alignItems: 'center', // aligned horizontally
-    justifyContent: 'flex-start', // stays at left
+    alignItems: 'center',
     marginTop: scaleHeight(20),
-    width: '100%',
     gap: scaleWidth(12),
   },
   captchaBox: {
     backgroundColor: customColors.main,
     paddingHorizontal: scaleWidth(30),
-    paddingVertical: scaleHeight(2),
+    paddingVertical: scaleHeight(4),
     justifyContent: 'center',
     alignItems: 'center',
   },
   captchaText: {
-    fontFamily: 'DM Sans',
     fontSize: scaleFont(32),
     fontWeight: '700',
     color: '#595858',
@@ -93,12 +106,7 @@ const styles = StyleSheet.create({
     textShadowColor: 'rgba(0, 0, 0, 0.4)',
     textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 3,
-    transform: [
-      { rotate: '-3deg' },
-      { skewX: '3deg' },
-      { skewY: '1deg' },
-    ],
-    opacity: 0.85,
+    transform: [{ rotate: '-3deg' }, { skewX: '3deg' }, { skewY: '1deg' }],
   },
   refreshButton: {
     padding: scaleWidth(8),

@@ -11,23 +11,18 @@ import customColors from '@/shared/theme/style.constant';
 import ThemedText from '@/components/themed/ThemedText';
 import ThemedView from '@/components/themed/ThemedView';
 
-export default function FormSection({ phoneNumber ,  fcmToken,
-}: { phoneNumber?: string;  fcmToken?: string; }) {
+export default function FormSection({ phoneNumber, fcmToken }: { phoneNumber?: string; fcmToken?: string }) {
   const navigation = useNavigation<any>();
-  const { login } = useAuthStore(); // ✅ use login() instead of setToken()
+  const { login } = useAuthStore();
 
-  const [form, setForm] = useState({
-    name: '',
-    phoneNumber: phoneNumber || '',
-    email: '',
-    referralCode: '',
-    
-  });
-
+  const [form, setForm] = useState({ name: '', phoneNumber: phoneNumber || '', email: '', referralCode: '' });
   const [agreed, setAgreed] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [captchaValid, setCaptchaValid] = useState(false);
 
-  const handleChange = (key: string, value: string) => {
+  // Store refreshCaptcha function
+const captchaRef = React.useRef<(() => void) | null>(null);
+    const handleChange = (key: string, value: string) => {
     setForm((prev) => ({ ...prev, [key]: value }));
   };
 
@@ -46,6 +41,11 @@ export default function FormSection({ phoneNumber ,  fcmToken,
       Alert.alert('Agreement Required', 'Please agree to the Terms & Conditions.');
       return;
     }
+if (!captchaValid) {
+  Alert.alert('Invalid CAPTCHA', 'CAPTCHA is incorrect. Try again.');
+  captchaRef.current?.(); // refresh CAPTCHA automatically
+  return;
+}
 
     setLoading(true);
     try {
@@ -55,29 +55,20 @@ export default function FormSection({ phoneNumber ,  fcmToken,
         phoneNumber: form.phoneNumber,
         email: form.email.trim(),
         referralCode: form.referralCode?.trim() || '',
-              fcmToken: fcmToken || '', 
+        fcmToken: fcmToken || '',
       });
 
-      console.log('✅ Registration success:', response);
-
       const token = response?.data?.token;
-
       if (token) {
-        await login(token); // ✅ correct call
+        await login(token);
         Alert.alert('Success', 'Registration successful!');
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'Home' }],
-        });
+        navigation.reset({ index: 0, routes: [{ name: 'Home' }] });
       } else {
         Alert.alert('Error', 'Token missing from server response.');
         console.error('⚠️ Server response missing token:', response);
       }
     } catch (error: any) {
-      const errorMsg =
-        error?.response?.data?.message ||
-        error?.message ||
-        'Registration failed. Please try again.';
+      const errorMsg = error?.response?.data?.message || error?.message || 'Registration failed. Please try again.';
       Alert.alert('Error', errorMsg);
       console.error('❌ Registration Error:', error);
     } finally {
@@ -130,17 +121,18 @@ export default function FormSection({ phoneNumber ,  fcmToken,
         />
       </ThemedView>
 
-      <SignupCaptchaInput />
+<SignupCaptchaInput
+  onCaptchaMatch={setCaptchaValid}
+  refreshCaptchaExternal={(fn) => (captchaRef.current = fn)}
+/>
+
 
       <TouchableOpacity
-        style={styles.termsWrapper}
-        onPress={() => setAgreed(!agreed)}
-        activeOpacity={0.7}
-      >
+style={styles.termsWrapper} onPress={() => setAgreed(!agreed)} activeOpacity={0.7}>
         <Icon
           source={agreed ? 'checkbox-marked' : 'checkbox-blank-outline'}
           size={26}
-          color={agreed ? '#FFD966' : '#999'}
+          color={agreed ? customColors.main : '#999'}
         />
         <View style={styles.textContainer}>
           <ThemedText style={styles.termsText}>
@@ -150,6 +142,7 @@ export default function FormSection({ phoneNumber ,  fcmToken,
         </View>
       </TouchableOpacity>
 
+      {/* Submit */}
       <TouchableOpacity
         style={[styles.button, loading && { opacity: 0.6 }]}
         onPress={handleSubmit}
@@ -160,6 +153,7 @@ export default function FormSection({ phoneNumber ,  fcmToken,
     </ThemedView>
   );
 }
+
 
 
 const styles = StyleSheet.create({
