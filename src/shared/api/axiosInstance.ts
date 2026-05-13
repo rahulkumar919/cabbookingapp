@@ -3,9 +3,7 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { storage } from "../utils/storage.utits";
 
 // Base URL for all API requests
-// export const apiUrl = "http://192.168.1.16:3000/api";////////////homer
-// export const apiUrl = "http://192.168.29.207:3000/api";
- export const apiUrl = "https://cabbazar-backend-production.up.railway.app/api"
+export const apiUrl = "https://joincabbackend.onrender.com/api";
 
 export const axiosInstance = axios.create({
   baseURL: apiUrl,
@@ -25,7 +23,7 @@ export const registerLogoutHandler = (handler: () => void) => {
 axiosInstance.interceptors.request.use(
   async (config: InternalAxiosRequestConfig) => {
     try {
-    const token = await storage.getToken();
+      const token = await storage.getToken();
 
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
@@ -33,7 +31,7 @@ axiosInstance.interceptors.request.use(
       return config;
     } catch (err) {
       console.error("❌ Error attaching token:", err);
-    return config;
+      return config;
     }
   },
   (error) => {

@@ -24,37 +24,36 @@ export default function App() {
   useEffect(() => {
     let unsub: (() => void) | undefined;
 
-const init = async () => {
-  try {
-    // 1. Ask for push permission & get token (if granted)
-    const fcm = await registerForPushNotificationsAsync();
-     if (fcm) {
-      const { fcmToken, deviceId, deviceName } = fcm;
-      await setFcmToken(fcmToken);
+    const init = async () => {
+      try {
+        // 1. Ask for push permission & get token (if granted)
+        const fcm = await registerForPushNotificationsAsync();
+        if (fcm) {
+          const { fcmToken, deviceId, deviceName } = fcm;
+          await setFcmToken(fcmToken);
+          console.log('App registered with FCM & Device Info:', {
+            fcmToken,
+            deviceId,
+            deviceName,
+          });
+        }
 
+        // 2. Setup foreground notifications
+        unsub = setupForegroundNotificationHandler();
 
-    // 2. Setup foreground notifications
-    unsub = setupForegroundNotificationHandler();
+        // 3. Refresh user in background
+        if (token) {
+          console.log('App start → refreshing user...');
+          console.log('Auth token', token);
 
-    // 3. Refresh user in background
-    if (token) {
-      console.log('App start → refreshing user...');
-  console.log('App registered with FCM & Device Info:', {
-        fcmToken,
-        deviceId,
-        deviceName,
-      });
-    }
-      console.log('Auth token', token);
-
-      const userPromise = refreshUser();
-      const timeout = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('User fetch timeout')), 8000)
-      );
-      await Promise.race([userPromise, timeout]).catch(e => {
-        console.warn('User refresh failed/timeout (continuing):', e);
-      });
-    }
+          const userPromise = refreshUser();
+          const timeout = new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('User fetch timeout')), 8000)
+          );
+          await Promise.race([userPromise, timeout]).catch(e => {
+            console.warn('User refresh failed/timeout (continuing):', e);
+          });
+        }
 
         // 4. Logo animation – **always runs to completion**
         Animated.parallel([
@@ -85,12 +84,12 @@ const init = async () => {
             }
           });
         });
-  } catch (e) {
-    console.error('App init error:', e);
-    await SplashScreen.hideAsync().catch(() => {});
-    setReady(true);
-  }
-};
+      } catch (e) {
+        console.error('App init error:', e);
+        await SplashScreen.hideAsync().catch(() => { });
+        setReady(true);
+      }
+    };
 
 
     init();
@@ -104,14 +103,14 @@ const init = async () => {
   if (!ready) {
     return (
       <View style={styles.splashContainer}>
-<Animated.Image
-  source={require('@/assets/images/splash-1242.png')}  // ← Use splash image
-  style={[
-    styles.logo,
-    { opacity, transform: [{ scale }] }
-  ]}
-  resizeMode="contain"
-/>
+        <Animated.Image
+          source={require('@/assets/images/splash-1242.png')}  // ← Use splash image
+          style={[
+            styles.logo,
+            { opacity, transform: [{ scale }] }
+          ]}
+          resizeMode="contain"
+        />
       </View>
     );
   }
@@ -121,10 +120,10 @@ const init = async () => {
   // -----------------------------------------------------------------
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
-            <ErrorBoundary>
-      <AppNavigator />
-            <ToastUI /> 
-            </ErrorBoundary>
+      <ErrorBoundary>
+        <AppNavigator />
+        <ToastUI />
+      </ErrorBoundary>
 
     </GestureHandlerRootView>
   );

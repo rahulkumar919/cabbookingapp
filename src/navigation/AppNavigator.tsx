@@ -40,47 +40,47 @@ export default function AppNavigator() {
   const token = useAuthStore((state) => state.token);
   const isMounted = useRef(false);
 
-useEffect(() => {
-  const unsubscribe = useAuthStore.subscribe(
-    (state) => state.token, // ✅ only listen to token
-    (token, prevToken) => {
-      if (!isMounted.current) return;
-      
-      if (!token) {
-        console.log("🔒 No token — navigating to LoginScreen");
-        navigationRef.navigate("Login");
-      } else if (token !== prevToken) {
-        console.log("🔓 Token found — navigating to HomeScreen");
-        navigationRef.navigate("Home");
+  useEffect(() => {
+    const unsubscribe = useAuthStore.subscribe(
+      (state) => state.token, // ✅ only listen to token
+      (token, prevToken) => {
+        if (!isMounted.current || !navigationRef.isReady()) return;
+
+        if (!token) {
+          console.log("🔒 No token — navigating to LoginScreen");
+          navigationRef.navigate("Login");
+        } else if (token !== prevToken) {
+          console.log("🔓 Token found — navigating to HomeScreen");
+          navigationRef.navigate("Home");
+        }
       }
+    );
+
+    isMounted.current = true;
+    return () => {
+      unsubscribe();
+      isMounted.current = false;
+    };
+  }, [navigationRef]);
+
+
+  useEffect(() => {
+    if (!navigationRef.isReady()) return;
+
+    if (token) {
+      console.log("🔓 Authenticated — navigating to Home");
+      navigationRef.reset({
+        index: 0,
+        routes: [{ name: "Home" }],
+      });
+    } else {
+      console.log("🔒 Not authenticated — navigating to Login");
+      navigationRef.reset({
+        index: 0,
+        routes: [{ name: "Login" }],
+      });
     }
-  );
-
-  isMounted.current = true;
-  return () => {
-    unsubscribe();
-    isMounted.current = false;
-  };
-}, [navigationRef]);
-
-
-useEffect(() => {
-  if (!navigationRef.isReady()) return;
-
-  if (token) {
-    console.log("🔓 Authenticated — navigating to Home");
-    navigationRef.reset({
-      index: 0,
-      routes: [{ name: "Home" }],
-    });
-  } else {
-    console.log("🔒 Not authenticated — navigating to Login");
-    navigationRef.reset({
-      index: 0,
-      routes: [{ name: "Login" }],
-    });
-  }
-}, [token, navigationRef]);
+  }, [token, navigationRef]);
 
 
   return (
@@ -92,11 +92,11 @@ useEffect(() => {
         <Stack.Screen name="Otp" component={OtpScreen} options={{ headerShown: false }} />
 
 
-<Stack.Screen
-  name="RazorpayWebViewScreen"
-  component={RazorpayWebViewScreen}
-  options={{ headerShown: true, title: 'Payment' }}
-/>
+        <Stack.Screen
+          name="RazorpayWebViewScreen"
+          component={RazorpayWebViewScreen}
+          options={{ headerShown: true, title: 'Payment' }}
+        />
 
         {/* /////// Home /////// */}
         <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />

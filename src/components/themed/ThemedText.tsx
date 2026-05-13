@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, TextProps, TextStyle } from 'react-native';
+import { Text, TextProps, TextStyle, Platform } from 'react-native';
 import customColors from '../../shared/theme/style.constant';
 
 export interface ThemedTextProps extends TextProps {
@@ -8,7 +8,12 @@ export interface ThemedTextProps extends TextProps {
 
 const ThemedText: React.FC<ThemedTextProps> = ({ children, style, ...props }) => {
   const defaultStyle: TextStyle = {
-    fontFamily: 'DMSans-Regular',
+    fontFamily: Platform.select({
+      ios: 'System',
+      android: 'Roboto',
+      web: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      default: undefined,
+    }),
     color: customColors.gray800,
   };
 

@@ -1,7 +1,16 @@
-import messaging from '@react-native-firebase/messaging';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import * as Device from 'expo-device';
+
+// Only import Firebase messaging on native platforms
+let messaging: any = null;
+if (Platform.OS !== 'web') {
+  try {
+    messaging = require('@react-native-firebase/messaging').default;
+  } catch (e) {
+    console.warn('Firebase messaging not available:', e);
+  }
+}
 
 // Configure notification behavior
 Notifications.setNotificationHandler({
@@ -20,6 +29,17 @@ export interface DeviceRegistrationInfo {
 
 export async function registerForPushNotificationsAsync(): Promise<DeviceRegistrationInfo | null> {
   try {
+    // Skip Firebase on web platform
+    if (Platform.OS === 'web') {
+      console.log('Push notifications not supported on web');
+      return null;
+    }
+
+    if (!messaging) {
+      console.log('Firebase messaging not available');
+      return null;
+    }
+
     if (!Device.isDevice) {
       console.log('Push notifications only work on physical devices');
       return null;
@@ -73,6 +93,11 @@ export async function registerForPushNotificationsAsync(): Promise<DeviceRegistr
 
 // FOREGROUND: Show local notification using expo-notifications
 export function setupForegroundNotificationHandler() {
+  if (Platform.OS === 'web' || !messaging) {
+    console.log('Foreground notifications not supported on web');
+    return () => { }; // Return empty cleanup function
+  }
+
   return messaging().onMessage(async (remoteMessage) => {
     console.log('FCM Foreground Message:', remoteMessage);
 
@@ -90,6 +115,8 @@ export function setupForegroundNotificationHandler() {
 }
 
 // BACKGROUND: Android handles FCM notifications automatically
-messaging().setBackgroundMessageHandler(async (remoteMessage) => {
-  console.log('FCM Background Message:', remoteMessage);
-});
+if (Platform.OS !== 'web' && messaging) {
+  messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+    console.log('FCM Background Message:', remoteMessage);
+  });
+}
