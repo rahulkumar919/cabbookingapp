@@ -1,0 +1,39 @@
+========================================
+  EXPO LOGIN FIX - QUICK REFERENCE
+========================================
+
+PROBLEM:
+  Wrong Expo account logged in
+
+SOLUTION:
+  1. eas logout
+  2. eas login
+  3. Username: xyzrajabhai
+  4. Password: (xyzrajabhai password)
+  5. eas whoami
+  6. eas build --platform android --profile preview
+
+OR USE AUTOMATED SCRIPT:
+  fix-login-and-build.bat
+
+========================================
+
+FORGOT PASSWORD?
+  → https://expo.dev/login
+  → Click "Forgot Password"
+  → Enter email for xyzrajabhai
+  → Reset password
+
+========================================
+
+VERIFY LOGIN:
+  eas whoami
+  
+  Should show: xyzrajabhai
+  
+========================================
+
+FULL GUIDE:
+  See: EXPO_LOGIN_SOLUTION.md
+
+========================================

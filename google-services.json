@@ -1,36 +1,64 @@
 {
   "project_info": {
-    "project_number": "820719574",
-    "project_id": "ajbike-3c68d",
-    "storage_bucket": "ajbike-3c68d.firebasestorage.app"
+    "project_number": "395978440881",
+    "project_id": "joincab-44b25",
+    "storage_bucket": "joincab-44b25.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:820719574:android:6b338900d5a433f20dfe77",
+        "mobilesdk_app_id": "1:395978440881:android:957287474cc5739e5d6290",
         "android_client_info": {
-          "package_name": "com.joincab.joincabrider"
+          "package_name": "com.joincabs.app"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "820719574-8c76drvjnvevkqmq25c4rtai2nlp1t4f.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyD0H-pBG_A8ZmxmbVm2IpFSmq3JB5uChdU"
+          "current_key": "AIzaSyDt048vFHCM8dvUlkJTOWcHwzoQGhctLBQ"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "820719574-8c76drvjnvevkqmq25c4rtai2nlp1t4f.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:395978440881:android:609ab05e2da5ff865d6290",
+        "android_client_info": {
+          "package_name": "com.rahulkumar.joincab"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDt048vFHCM8dvUlkJTOWcHwzoQGhctLBQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:395978440881:android:d94f1cfe441db2005d6290",
+        "android_client_info": {
+          "package_name": "com.rahul.joincab12"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDt048vFHCM8dvUlkJTOWcHwzoQGhctLBQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
         }
       }
     }

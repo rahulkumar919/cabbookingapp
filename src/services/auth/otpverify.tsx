@@ -26,11 +26,11 @@ export interface VerifyOtpResponse {
 
 export const verifyOtp = async (data: VerifyOtpRequest): Promise<VerifyOtpResponse> => {
   try {
-    const response = await axiosInstance.post<VerifyOtpResponse>("/auth/verify_otp", data);
+    const response = await axiosInstance.post<VerifyOtpResponse>("/auth/verify-otp", data);
     return response.data;
-  }   catch (error: any) {
-      // This will show toast + re-throw a handled error
-      throw handleApiError(error);
-    }
-  
+  } catch (error: any) {
+    // This will show toast + re-throw a handled error
+    throw handleApiError(error);
+  }
+
 };

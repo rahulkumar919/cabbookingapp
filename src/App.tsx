@@ -5,10 +5,6 @@ import { View, Animated, StyleSheet, Easing } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import AppNavigator from '@/navigation/AppNavigator';
 import { useAuthStore } from '@/shared/store/useAuthStore';
-import {
-  registerForPushNotificationsAsync,
-  setupForegroundNotificationHandler,
-} from '@/shared/utils/firebase';
 import ErrorBoundary from './shared/utils/errorBoundary.utils';
 import { ToastUI } from './components/ToastUi';
 
@@ -19,82 +15,88 @@ export default function App() {
   const scale = useRef(new Animated.Value(0.5)).current;
   const opacity = useRef(new Animated.Value(0)).current;
 
-  const { setFcmToken, refreshUser, token } = useAuthStore();
+  const { refreshUser, token } = useAuthStore();
+
+  // Fallback timeout - force app to open after 5 seconds no matter what
+  useEffect(() => {
+    const fallbackTimer = setTimeout(() => {
+      console.warn('Fallback timeout triggered - forcing app to open');
+      SplashScreen.hideAsync().catch(() => { });
+      setReady(true);
+    }, 5000); // 5 second maximum wait
+
+    return () => clearTimeout(fallbackTimer);
+  }, []);
 
   useEffect(() => {
-    let unsub: (() => void) | undefined;
+    let mounted = true;
 
     const init = async () => {
       try {
-        // 1. Ask for push permission & get token (if granted)
-        const fcm = await registerForPushNotificationsAsync();
-        if (fcm) {
-          const { fcmToken, deviceId, deviceName } = fcm;
-          await setFcmToken(fcmToken);
-          console.log('App registered with FCM & Device Info:', {
-            fcmToken,
-            deviceId,
-            deviceName,
-          });
-        }
-
-        // 2. Setup foreground notifications
-        unsub = setupForegroundNotificationHandler();
-
-        // 3. Refresh user in background
-        if (token) {
-          console.log('App start → refreshing user...');
-          console.log('Auth token', token);
-
-          const userPromise = refreshUser();
-          const timeout = new Promise((_, reject) =>
-            setTimeout(() => reject(new Error('User fetch timeout')), 8000)
-          );
-          await Promise.race([userPromise, timeout]).catch(e => {
-            console.warn('User refresh failed/timeout (continuing):', e);
-          });
-        }
-
-        // 4. Logo animation – **always runs to completion**
+        // Start animation immediately (non-blocking)
         Animated.parallel([
           Animated.timing(scale, {
             toValue: 1.2,
-            duration: 4500,
+            duration: 2000, // Reduced from 4500ms to 2000ms
             easing: Easing.out(Easing.cubic),
             useNativeDriver: true,
           }),
           Animated.timing(opacity, {
             toValue: 1,
-            duration: 1000,
+            duration: 800, // Reduced from 1000ms
             easing: Easing.inOut(Easing.ease),
             useNativeDriver: true,
           }),
         ]).start(() => {
+          if (!mounted) return;
+
           Animated.timing(opacity, {
             toValue: 0,
-            duration: 800,
+            duration: 500, // Reduced from 800ms
             useNativeDriver: true,
           }).start(async () => {
+            if (!mounted) return;
+
             try {
               await SplashScreen.hideAsync();
             } catch (e) {
               console.warn('hideAsync error (ignored):', e);
             } finally {
-              setReady(true); // <-- ALWAYS show the app
+              if (mounted) {
+                setReady(true); // <-- ALWAYS show the app
+              }
             }
           });
         });
+
+        // Run user refresh in background (non-blocking)
+        if (token) {
+          Promise.race([
+            refreshUser().catch(e => {
+              console.warn('User refresh failed (continuing):', e);
+            }),
+            new Promise((_, reject) =>
+              setTimeout(() => reject(new Error('User fetch timeout')), 3000)
+            ),
+          ]).catch(e => {
+            console.warn('User refresh timeout (continuing):', e);
+          });
+        }
+
       } catch (e) {
         console.error('App init error:', e);
-        await SplashScreen.hideAsync().catch(() => { });
-        setReady(true);
+        if (mounted) {
+          await SplashScreen.hideAsync().catch(() => { });
+          setReady(true);
+        }
       }
     };
 
-
     init();
 
-    return () => unsub?.();
+    return () => {
+      mounted = false;
+    };
   }, []); // ← run **once**
 
   // -----------------------------------------------------------------

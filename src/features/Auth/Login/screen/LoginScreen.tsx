@@ -21,7 +21,7 @@ import MobileNumberInput from '../component/MobileNumberInput';
 import CaptchaInput from '../component/CaptchaInput';
 import StartButton from '../component/StartButton';
 import loginpage from '@/assets/images/joincablogin.jpeg';
-import { sendOtp } from '@/services/auth/login';
+import { directLogin } from '@/services/auth/directLogin';
 import { useAuthStore } from '@/shared/store/useAuthStore';
 import ThemedText from '@/components/themed/ThemedText';
 import ThemedView from '@/components/themed/ThemedView';
@@ -35,7 +35,7 @@ export default function LoginScreen() {
   const [captchaCode, setCaptchaCode] = useState(generateCaptcha());
   const [userCaptcha, setUserCaptcha] = useState('');
 
-  const { fcmToken } = useAuthStore();
+  const { fcmToken, login } = useAuthStore();
 
   function generateCaptcha() {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -51,44 +51,86 @@ export default function LoginScreen() {
     setUserCaptcha('');
   };
 
-const handleSendOtp = async () => {
-  if (!mobileNumber || mobileNumber.length < 10) {
-    Alert.alert('Invalid Number', 'Please enter a valid mobile number');
-    return;
-  }
+  const handleDirectLogin = async () => {
+    if (!mobileNumber || mobileNumber.length < 10) {
+      Alert.alert('Invalid Number', 'Please enter a valid mobile number');
+      return;
+    }
 
-  // ✅ Extract only the last 10 digits (ignore +91 or any dial code)
-  const cleanNumber = mobileNumber.replace(/\D/g, '').slice(-10);
+    // ✅ Extract only the last 10 digits (ignore +91 or any dial code)
+    const cleanNumber = mobileNumber.replace(/\D/g, '').slice(-10);
 
-  if (cleanNumber.length !== 10) {
-    Alert.alert('Invalid Number', 'Please enter a valid 10-digit number');
-    return;
-  }
+    if (cleanNumber.length !== 10) {
+      Alert.alert('Invalid Number', 'Please enter a valid 10-digit number');
+      return;
+    }
 
-  if (userCaptcha.trim().toUpperCase() !== captchaCode.toUpperCase()) {
-    Alert.alert('Captcha Mismatch', 'Please enter the correct captcha code');
-    handleRefreshCaptcha();
-    return;
-  }
+    if (userCaptcha.trim().toUpperCase() !== captchaCode.toUpperCase()) {
+      Alert.alert('Captcha Mismatch', 'Please enter the correct captcha code');
+      handleRefreshCaptcha();
+      return;
+    }
 
-  try {
-    setLoading(true);
-    const response = await sendOtp({
-      phoneNumber: cleanNumber, // ✅ send only numeric part
-      fcmToken: fcmToken || '',
-    });
+    try {
+      setLoading(true);
 
-    console.log("✅ FCM Token:", fcmToken);
-    console.log("✅ OTP sent to:", cleanNumber);
+      console.log("📱 Attempting direct login for:", cleanNumber);
+      console.log("🔔 FCM Token:", fcmToken);
 
-    Alert.alert('Success', response.message);
-    navigation.navigate('Otp', { phoneNumber: cleanNumber });
-  } catch (error: any) {
-    Alert.alert('Error', error?.message || 'Something went wrong');
-  } finally {
-    setLoading(false);
-  }
-};
+      const response = await directLogin({
+        phoneNumber: cleanNumber,
+        fcmToken: fcmToken || '',
+      });
+
+      console.log("✅ Direct Login Response:", response);
+
+      const { token, user, newUser } = response.data || response;
+
+      if (newUser) {
+        // 🆕 New user - redirect to registration
+        Alert.alert(
+          'Welcome!',
+          'Please complete your profile to continue.',
+          [
+            {
+              text: 'Continue',
+              onPress: () => navigation.navigate('Signup', {
+                phoneNumber: cleanNumber,
+                fcmToken: fcmToken || ''
+              })
+            }
+          ]
+        );
+      } else {
+        // 👤 Existing user - login directly
+        if (token) {
+          await login(token);
+          console.log("✅ User logged in successfully");
+
+          Alert.alert(
+            'Welcome Back!',
+            `Hello ${user?.name || 'User'}!`,
+            [
+              {
+                text: 'Continue',
+                onPress: () => navigation.reset({
+                  index: 0,
+                  routes: [{ name: 'Home' }],
+                })
+              }
+            ]
+          );
+        } else {
+          Alert.alert('Error', 'Login failed. Please try again.');
+        }
+      }
+    } catch (error: any) {
+      console.error("❌ Direct Login Error:", error);
+      Alert.alert('Login Failed', error?.message || 'Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
 
   return (
@@ -96,9 +138,9 @@ const handleSendOtp = async () => {
       <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
       <ImageBackground source={loginpage} style={styles.background} resizeMode="cover">
         <KeyboardAvoidingView
-        behavior="height"
+          behavior="height"
           // style={styles.container}
-  keyboardVerticalOffset={scaleHeight(0)}
+          keyboardVerticalOffset={scaleHeight(0)}
 
         >
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -128,7 +170,7 @@ const handleSendOtp = async () => {
                     userInput={userCaptcha}
                     setUserInput={setUserCaptcha}
                   />
-                  <StartButton onPress={handleSendOtp} loading={loading} />
+                  <StartButton onPress={handleDirectLogin} loading={loading} />
                 </ThemedView>
               </ThemedView>
             </ScrollView>

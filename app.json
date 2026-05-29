@@ -18,20 +18,31 @@
         "foregroundImage": "./src/assets/images/app-icon-1024.png",
         "backgroundColor": "#000000"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.joincab.joincabrider",
-      "versionCode": 1,
-      "googleServicesFile": "./google-services.json"
+      "package": "com.rahul.joincab",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ],
+      "usesCleartextTraffic": false
     },
     "web": {
-      "favicon": "./src/assets/images/favicon.png"
+      "favicon": "./src/assets/images/app-icon-1024.png"
     },
+    "plugins": [
+      "@react-native-community/datetimepicker",
+      "expo-font"
+    ],
     "extra": {
       "eas": {
-        "projectId": "6bb98c79-c815-4756-a9d4-ee915facee61"
+        "projectId": "a9a3789c-4bfc-4d06-a636-b62fc9493de3"
       }
     },
-    "owner": "chetansingh14"
+    "owner": "keshav.v00"
   }
 }

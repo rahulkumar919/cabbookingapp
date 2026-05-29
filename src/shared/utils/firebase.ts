@@ -2,13 +2,39 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import * as Device from 'expo-device';
 
+// ============================================================================
+// FIREBASE MESSAGING - SAFE NO-OP MODULE
+// ============================================================================
+// This module is designed to work whether Firebase plugins are installed or not.
+// If Firebase is not available, all functions return safe defaults.
+// ============================================================================
+
 // Only import Firebase messaging on native platforms
 let messaging: any = null;
+let firebaseAvailable = false;
+
 if (Platform.OS !== 'web') {
   try {
-    messaging = require('@react-native-firebase/messaging').default;
+    // Check if we're in Expo Go or a development build
+    const Constants = require('expo-constants').default;
+    const isExpoGo = Constants.appOwnership === 'expo';
+
+    if (!isExpoGo) {
+      // Only load Firebase in development/production builds, not Expo Go
+      try {
+        messaging = require('@react-native-firebase/messaging').default;
+        firebaseAvailable = true;
+        console.log('✅ Firebase messaging loaded successfully');
+      } catch (e) {
+        console.warn('⚠️ Firebase messaging not available (this is OK for builds without Firebase plugins)');
+        firebaseAvailable = false;
+      }
+    } else {
+      console.log('ℹ️ Running in Expo Go - Firebase messaging disabled');
+    }
   } catch (e) {
-    console.warn('Firebase messaging not available:', e);
+    console.warn('⚠️ Firebase messaging not available:', e);
+    firebaseAvailable = false;
   }
 }
 
@@ -31,17 +57,17 @@ export async function registerForPushNotificationsAsync(): Promise<DeviceRegistr
   try {
     // Skip Firebase on web platform
     if (Platform.OS === 'web') {
-      console.log('Push notifications not supported on web');
+      console.log('ℹ️ Push notifications not supported on web');
       return null;
     }
 
-    if (!messaging) {
-      console.log('Firebase messaging not available');
+    if (!firebaseAvailable || !messaging) {
+      console.log('ℹ️ Firebase messaging not available - skipping push notification registration');
       return null;
     }
 
     if (!Device.isDevice) {
-      console.log('Push notifications only work on physical devices');
+      console.log('ℹ️ Push notifications only work on physical devices');
       return null;
     }
 
@@ -55,7 +81,7 @@ export async function registerForPushNotificationsAsync(): Promise<DeviceRegistr
     }
 
     if (finalStatus !== 'granted') {
-      console.log('User denied push notification permissions');
+      console.log('⚠️ User denied push notification permissions');
       return null;
     }
 
@@ -72,9 +98,9 @@ export async function registerForPushNotificationsAsync(): Promise<DeviceRegistr
 
     const deviceName = Device.modelName ?? 'unknown';
 
-    console.log('FCM Token:', fcmToken);
-    console.log('Device ID:', deviceId);
-    console.log('Device Name:', deviceName);
+    console.log('✅ FCM Token:', fcmToken);
+    console.log('✅ Device ID:', deviceId);
+    console.log('✅ Device Name:', deviceName);
 
     // Android notification channel setup
     if (Platform.OS === 'android') {
@@ -86,37 +112,46 @@ export async function registerForPushNotificationsAsync(): Promise<DeviceRegistr
 
     return { fcmToken, deviceId, deviceName };
   } catch (err) {
-    console.error('Error registering for push notifications:', err);
+    console.error('❌ Error registering for push notifications:', err);
     return null;
   }
 }
 
 // FOREGROUND: Show local notification using expo-notifications
 export function setupForegroundNotificationHandler() {
-  if (Platform.OS === 'web' || !messaging) {
-    console.log('Foreground notifications not supported on web');
+  if (Platform.OS === 'web' || !firebaseAvailable || !messaging) {
+    console.log('ℹ️ Foreground notifications not available - returning no-op cleanup function');
     return () => { }; // Return empty cleanup function
   }
 
-  return messaging().onMessage(async (remoteMessage) => {
-    console.log('FCM Foreground Message:', remoteMessage);
+  try {
+    return messaging().onMessage(async (remoteMessage) => {
+      console.log('📨 FCM Foreground Message:', remoteMessage);
 
-    const { title, body } = remoteMessage.notification || {};
+      const { title, body } = remoteMessage.notification || {};
 
-    await Notifications.scheduleNotificationAsync({
-      content: {
-        title: title || 'New Message',
-        body: body || 'Tap to open',
-        sound: true,
-      },
-      trigger: null,
+      await Notifications.scheduleNotificationAsync({
+        content: {
+          title: title || 'New Message',
+          body: body || 'Tap to open',
+          sound: true,
+        },
+        trigger: null,
+      });
     });
-  });
+  } catch (err) {
+    console.error('❌ Error setting up foreground notification handler:', err);
+    return () => { }; // Return empty cleanup function on error
+  }
 }
 
 // BACKGROUND: Android handles FCM notifications automatically
-if (Platform.OS !== 'web' && messaging) {
-  messaging().setBackgroundMessageHandler(async (remoteMessage) => {
-    console.log('FCM Background Message:', remoteMessage);
-  });
+if (Platform.OS !== 'web' && firebaseAvailable && messaging) {
+  try {
+    messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+      console.log('📨 FCM Background Message:', remoteMessage);
+    });
+  } catch (err) {
+    console.error('❌ Error setting up background message handler:', err);
+  }
 }

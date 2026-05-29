@@ -3,7 +3,9 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { storage } from "../utils/storage.utits";
 
 // Base URL for all API requests
-export const apiUrl = "https://joincabbackend.onrender.com/api";
+// For production, use Render deployment URL
+export const apiUrl = "https://joincabbackend.onrender.com/api"; // Production
+// export const apiUrl = "http://192.168.29.219:3000/api"; // Local development (uncomment for local testing)
 
 export const axiosInstance = axios.create({
   baseURL: apiUrl,
