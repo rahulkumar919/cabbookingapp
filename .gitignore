@@ -7,10 +7,8 @@ node_modules/
 .expo/
 dist/
 web-build/
-expo-env.d.ts
 
 # Native
-.kotlin/
 *.orig.*
 *.jks
 *.p8
@@ -36,9 +34,40 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-# generated native folders
-/ios
-/android
+# APK and AAB files (build artifacts)
+*.apk
+*.aab
+*.ipa
 
+# Build files
+build-*.apk
+build-*.aab
+build-*.ipa
 
+# Android
+android/
+.gradle/
+local.properties
 
+# iOS
+ios/
+Pods/
+
+# Testing
+coverage/
+.nyc_output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
